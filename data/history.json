@@ -1,0 +1,15 @@
+[
+ {
+  "issue": "2026-12-26",
+  "generated_at": "2026-12-26T15:23:03.978917+00:00",
+  "papers_summarized": 24,
+  "papers_scanned": 85,
+  "top_titles": [
+   "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+   "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+   "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+   "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+   "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents"
+  ]
+ }
+]

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Papers Bank — your hero AI newsletter</title>
+  <meta name="description" content="AI research papers & trending models, summarized and ranked. Fresh every 12 hours.">
+  <meta property="og:title" content="AI Papers Bank">
+  <meta property="og:description" content="Trending AI papers, summarized & ranked. Fresh every 12 hours.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-logo">🧠</span>
+        <span class="brand-text">
+          <strong>AI Papers Bank</strong>
+          <small>your hero AI newsletter</small>
+        </span>
+      </a>
+      <div class="topbar-right">
+        <label class="issue-picker" for="issueSelect">
+          <span>Issue</span>
+          <select id="issueSelect"></select>
+        </label>
+        <button id="refreshBtn" class="btn-ghost" title="Reload latest issue">↻ Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-row">
+        <div>
+          <p class="hero-kicker" id="heroKicker">Latest issue</p>
+          <h1 id="heroTitle">Loading…</h1>
+          <p class="hero-sub" id="heroSub">Fetching the latest AI research from Hugging Face…</p>
+        </div>
+        <div class="countdown-box" id="countdownBox" hidden>
+          <span class="countdown-label">Next issue in</span>
+          <span class="countdown-time" id="countdown">--:--:--</span>
+        </div>
+      </div>
+      <div class="stats-row" id="statsRow">
+        <div class="stat"><span class="stat-num" id="statScanned">–</span><span class="stat-label">papers scanned</span></div>
+        <div class="stat"><span class="stat-num" id="statSummarized">–</span><span class="stat-label">summarized by AI</span></div>
+        <div class="stat"><span class="stat-num" id="statModels">–</span><span class="stat-label">trending models</span></div>
+        <div class="stat"><span class="stat-num" id="statUpdated">–</span><span class="stat-label">last updated (UTC)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="trendingSection">
+      <div class="section-head">
+        <h2>🔥 Trending papers</h2>
+        <p>Ranked by trend score — community upvotes, recency, discussion &amp; hot topics</p>
+      </div>
+      <div id="trendingList" class="paper-list"></div>
+    </section>
+
+    <section id="modelsSection">
+      <div class="section-head">
+        <h2>🤖 Trending models</h2>
+        <p>What the Hugging Face community is downloading &amp; liking right now</p>
+      </div>
+      <div id="modelsGrid" class="models-grid"></div>
+    </section>
+
+    <section id="allSection">
+      <div class="section-head">
+        <h2>📚 All new papers this issue</h2>
+        <p>Everything collected in the last 12-hour window</p>
+      </div>
+      <div id="allList" class="all-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>
+        <strong>AI Papers Bank</strong> · papers &amp; models from
+        <a href="https://huggingface.co/papers" target="_blank" rel="noopener">Hugging Face</a>
+        · summaries by a local LLM
+        · refreshed every 12 hours ·
+        <a href="https://github.com" target="_blank" rel="noopener">source on GitHub</a>
+      </p>
+      <p class="footer-dim" id="footerMeta"></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
