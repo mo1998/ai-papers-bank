@@ -19,14 +19,27 @@ LOG="pipeline/update.log"
     echo "[warn] pipeline exited non-zero (keeping previous data)"
   fi
 
-  # 2. make sure the local static server is up (tailscale serve proxies to it)
+  # 2. make sure the local static server is up (tunnel + tailscale serve proxy to it)
   if ! pgrep -f "http.server 3210" >/dev/null; then
     nohup python3 -m http.server 3210 --directory /home/user34/AI_papers_bank \
       >/tmp/opencode/http.log 2>&1 &
     echo "[ok] (re)started static server on :3210"
   fi
 
-  # 3. publish via git (GitHub Pages)
+  # 3. cloudflared quick-tunnel keep-alive (public URL; changes if restarted)
+  TUNNEL_LOG=/tmp/opencode/cloudflared.log
+  if ! pgrep -f "cloudflared tunnel --url http://127.0.0.1:3210" >/dev/null; then
+    setsid nohup /home/user34/AI_papers_bank/bin/cloudflared tunnel \
+      --url http://127.0.0.1:3210 --no-autoupdate > "$TUNNEL_LOG" 2>&1 < /dev/null &
+    sleep 12
+    newurl=$(grep -oE "https://[a-z0-9-]+\.trycloudflare\.com" "$TUNNEL_LOG" | head -1)
+    echo "[ok] tunnel (re)started: ${newurl:-URL not found in log}"
+    [ -n "$newurl" ] && echo "$newurl" > /home/user34/AI_papers_bank/data/tunnel.txt
+  else
+    echo "[ok] tunnel alive: $(cat /home/user34/AI_papers_bank/data/tunnel.txt 2>/dev/null)"
+  fi
+
+  # 4. publish via git (GitHub Pages)
   if git rev-parse --git-dir >/dev/null 2>&1; then
     git add -A
     if ! git diff --cached --quiet; then

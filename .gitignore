@@ -1,2 +1,4 @@
 __pycache__/
 pipeline/update.log
+bin/
+data/tunnel.txt
