@@ -47,6 +47,12 @@
     return authors.length > 3 ? `${head} +${authors.length - 3}` : head;
   };
 
+  const firstSentence = (s) => {
+    s = String(s || "").trim();
+    const m = s.match(/^[^.!?]*[.!?]/);
+    return m ? m[0].trim() : s;
+  };
+
   /* ---------- countdown ---------- */
 
   function startCountdown(nextIssueAt) {
@@ -90,6 +96,9 @@
 
   function paperCard(p) {
     const top3 = p.rank <= 3 ? " top3" : "";
+    const full = String(p.summary_text || "").trim();
+    const takeaway = firstSentence(full);
+    const long = full.length > 240;
     const why = p.why_it_matters
       ? `<div class="paper-why"><strong>Why it matters</strong>${esc(p.why_it_matters)}</div>`
       : "";
@@ -109,9 +118,13 @@
         </div>
         <div class="paper-body">
           <h3 class="paper-title"><a href="${esc(p.url_abs)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
-          <div class="paper-meta">${meta}</div>
-          <p class="paper-summary">${esc(p.summary_text || "")}</p>
+          <p class="paper-takeaway">${esc(takeaway)}</p>
           ${why}
+          <div class="paper-summary-wrap${long ? " clamped" : ""}">
+            <p class="paper-summary">${esc(full)}</p>
+            ${long ? `<button class="expand-btn" type="button">Read full summary ▾</button>` : ""}
+          </div>
+          <div class="paper-meta">${meta}</div>
           <div class="tag-row">${tags}</div>
           <div class="link-row">
             <a class="link-chip primary" href="${esc(p.url_abs)}" target="_blank" rel="noopener">📄 arXiv</a>
@@ -246,6 +259,13 @@
   $("#refreshBtn").addEventListener("click", async () => {
     state.cache = {};
     await boot();
+  });
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".expand-btn");
+    if (!btn) return;
+    const wrap = btn.closest(".paper-summary-wrap");
+    const clamped = wrap.classList.toggle("clamped");
+    btn.textContent = clamped ? "Read full summary ▾" : "Show less ▴";
   });
 
   boot();
