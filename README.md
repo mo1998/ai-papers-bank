@@ -1,10 +1,11 @@
 # 🧠 AI Papers Bank
 
 **Your hero AI newsletter** — trending AI research papers, summarized & ranked, plus
-trending models from Hugging Face. **Refreshed every 12 hours.**
+trending models from Hugging Face. **Refreshed every 12 hours** (00:00 & 12:00 UTC).
 
-🌐 Live site: this repo's GitHub Pages (root) — `index.html` + `app.js` + `styles.css`
-reading `data/newsletter.json`.
+🌐 **Live:** https://mo1998.github.io/ai-papers-bank/
+📦 **Source:** https://github.com/mo1998/ai-papers-bank
+🚇 **Tunnel mirror:** see `data/tunnel.txt` (cloudflared quick tunnel → this box's `:3210`)
 
 ## How it works
 
