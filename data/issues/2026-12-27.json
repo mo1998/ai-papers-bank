@@ -1,7 +1,7 @@
 {
  "issue": "2026-12-27",
- "generated_at": "2026-12-27T00:00:00.118456+00:00",
- "next_issue_at": "2026-12-27T12:00:00.118456+00:00",
+ "generated_at": "2026-12-27T12:00:00.118073+00:00",
+ "next_issue_at": "2026-12-28T00:00:00.118073+00:00",
  "llm": "gemma3:27b",
  "sources": {
   "papers": "huggingface.co/api/daily_papers (today + yesterday) + arXiv cs.AI/CL/LG/CV/NE/MA (via proxy)",
@@ -35,17 +35,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:58:11Z",
    "source": "arxiv",
-   "summary_text": "This paper presents RUA-R1, a robot-use agent trained with reinforcement learning across a massive and diverse set of simulated environments (13,890 scenarios, 7 simulators, 5 physics engines, 10 robots). The key innovation is demonstrating that increasing simulator diversity improves sample efficiency and generalization in robot manipulation tasks, outperforming models trained in fewer environments. They also introduce a system (RUA-Harness, RUA-Infra, DAGPO) to enable training at this scale.",
-   "why_it_matters": "Practitioners working on robotic manipulation can leverage these findings and the associated infrastructure to improve the generalization and robustness of their RL-based agents by prioritizing training across diverse simulated environments.",
+   "summary_text": "This paper presents RUA-R1, a robot-use agent trained with reinforcement learning across a massive and diverse set of simulated environments (13,890 scenarios, 7 simulators, 5 physics engines, 10 robots). They introduce a system (RUA-Harness, RUA-Infra, DAGPO) to handle the scale and heterogeneity, and demonstrate that training across more simulators significantly improves generalization and sample efficiency compared to training in a single environment. RUA-R1 achieves state-of-the-art performance on multiple simulation benchmarks and transfers successfully to real-world robots, even exceeding the performance of GPT-6 Astra in some cases.",
+   "why_it_matters": "Practitioners building robot agents should pay attention to this work as it provides a concrete recipe for scaling RL training across simulators to achieve significantly better generalization and real-world transfer.",
    "tags": [
     "robotics",
     "reinforcement learning",
-    "simulation",
+    "simulation-to-real",
     "generalization",
-    "embodied AI"
+    "large language models"
    ],
    "summarizer": "llm",
-   "score": 34,
+   "score": 31,
    "url_abs": "https://arxiv.org/abs/2612.41437",
    "url_pdf": "https://arxiv.org/pdf/2612.41437",
    "url_hf": "https://huggingface.co/papers/2612.41437",
@@ -66,17 +66,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:56:31Z",
    "source": "arxiv",
-   "summary_text": "This paper introduces 'Looped Weight-Space Programming' (WSP), where an LLM directly programs a small transformer block by writing its weights. This block is then repeatedly applied – 'looped' – to solve tasks like maze solving and algorithmic reasoning. WSP dramatically outperforms gradient-trained transformers on these tasks, achieving 100% success on several benchmarks with minimal compute (a few dollars in LLM tokens).",
-   "why_it_matters": "WSP offers a radically different approach to building AI systems, bypassing traditional training and potentially unlocking solutions to problems where optimization fails, and provides a known, interpretable 'program' for testing optimization algorithms.",
+   "summary_text": "This paper presents 'Looped Weight-Space Programming,' a method where an LLM directly *writes* the weights for a single transformer block, which is then repeatedly applied to solve algorithmic tasks like maze solving. Surprisingly, this approach achieves 100% success on challenging mazes and eight other benchmarks, outperforming standard gradient-based training even with significantly more compute.",
+   "why_it_matters": "This work demonstrates a fundamentally different approach to building AI systems – bypassing training altogether by leveraging LLMs to directly encode solutions – and provides a new, interpretable baseline for evaluating optimization algorithms.",
    "tags": [
-    "LLM Programming",
-    "Algorithmic Reasoning",
-    "Transformers",
-    "Interpretability",
-    "Weight Space"
+    "LLM-as-optimizer",
+    "algorithmic reasoning",
+    "weight programming",
+    "interpretability",
+    "maze solving"
    ],
    "summarizer": "llm",
-   "score": 34,
+   "score": 31,
    "url_abs": "https://arxiv.org/abs/2612.41432",
    "url_pdf": "https://arxiv.org/pdf/2612.41432",
    "url_hf": "https://huggingface.co/papers/2612.41432",
@@ -100,17 +100,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:56Z",
    "source": "arxiv",
-   "summary_text": "This paper introduces Uspace, a single multimodal large language model (MLLM) that simultaneously performs 3D reconstruction *and* answers spatial reasoning questions about a live video stream. It achieves this by directly decoding depth and camera pose from the MLLM's internal representations, eliminating the need for separate 3D reconstruction modules.",
-   "why_it_matters": "Uspace offers a potentially more efficient and integrated approach to video understanding by unifying traditionally separate tasks, and demonstrates strong performance on both reconstruction and reasoning benchmarks.",
+   "summary_text": "This paper introduces Uspace, a single multimodal large language model (MLLM) that simultaneously performs 3D reconstruction *and* answers spatial reasoning questions about a video stream.  It achieves this by directly decoding depth and camera pose from the MLLM's internal representations, eliminating the need for separate 3D reconstruction modules and incorporating a temporal modeling component called StreamLink. Uspace outperforms existing methods on both reconstruction benchmarks (KITTI, Co3Dv2) and spatial reasoning benchmarks (VSI-Bench, Stream3D-Bench).",
+   "why_it_matters": "Uspace offers a potentially simpler and more efficient architecture for video understanding tasks by unifying 3D reconstruction and spatial reasoning within a single model, which could reduce deployment complexity and improve real-time performance.",
    "tags": [
-    "MLLMs",
+    "MLLM",
     "3D Reconstruction",
     "Spatial Reasoning",
     "Video Understanding",
-    "Streaming AI"
+    "Stream Processing"
    ],
    "summarizer": "llm",
-   "score": 27,
+   "score": 25,
    "url_abs": "https://arxiv.org/abs/2612.41456",
    "url_pdf": "https://arxiv.org/pdf/2612.41456",
    "url_hf": "https://huggingface.co/papers/2612.41456",
@@ -130,17 +130,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:52Z",
    "source": "arxiv",
-   "summary_text": "StreamFork speeds up video understanding for AI assistants by intelligently deciding *when* to run the expensive reasoning model. It uses a fast, lightweight 'monitor' to pre-screen video frames and only activates a larger model when necessary, sharing video encoding across multiple requests to avoid redundant work. This approach significantly reduces computation and latency.",
-   "why_it_matters": "If you're building real-time video-based AI applications, StreamFork offers a practical architecture to dramatically lower inference costs and improve responsiveness.",
+   "summary_text": "This paper introduces StreamFork, a system for speeding up video question answering in streaming scenarios. It uses a lightweight 'monitor' to quickly assess if a response is needed, avoiding unnecessary calls to a larger, slower 'responder' model, and a shared encoding cache to avoid redundant video processing. The key innovation is 'AV-Fork Attention' which allows parallel processing of multiple requests without arithmetic errors.",
+   "why_it_matters": "StreamFork significantly reduces latency and computational cost for streaming video reasoning tasks, making real-time video assistants more practical.",
    "tags": [
-    "video understanding",
-    "streaming AI",
-    "model parallelism",
-    "low latency",
-    "efficient inference"
+    "streaming video",
+    "video QA",
+    "parallel processing",
+    "attention mechanisms",
+    "low latency"
    ],
    "summarizer": "llm",
-   "score": 27,
+   "score": 25,
    "url_abs": "https://arxiv.org/abs/2612.41453",
    "url_pdf": "https://arxiv.org/pdf/2612.41453",
    "url_hf": "https://huggingface.co/papers/2612.41453",
@@ -163,17 +163,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:58:21Z",
    "source": "arxiv",
-   "summary_text": "This paper introduces 'Seasoned Place', a new dataset for training robots to understand how objects change over time in a persistent environment. The dataset captures 180 sessions of activity in two rooms, providing rich sensor data and annotations linking object movements to user actions. Experiments demonstrate that combining temporal history with event-based reasoning significantly improves a robot's ability to predict object states, particularly when routines are disrupted.",
-   "why_it_matters": "This work provides a valuable benchmark and shows how to leverage temporal data to build more robust and adaptable robots for real-world, long-term operation.",
+   "summary_text": "This paper introduces 'Seasoned Place', a new dataset for training robots to understand how object arrangements change over time in a persistent environment. The dataset includes rich sensor data and annotations of user activities that cause these changes, and the authors evaluate performance on tasks like predicting object movements and inferring events. They show that combining temporal history with event information significantly improves a robot's ability to track object changes, especially when routines are disrupted.",
+   "why_it_matters": "If you're working on robotic manipulation, lifelong learning, or embodied AI, this dataset and the findings about temporal vs. event-based reasoning provide a valuable benchmark and insights for building more robust and adaptive systems.",
    "tags": [
     "robot learning",
     "temporal reasoning",
+    "embodied AI",
     "scene understanding",
-    "LLMs",
     "dataset"
    ],
    "summarizer": "llm",
-   "score": 27,
+   "score": 25,
    "url_abs": "https://arxiv.org/abs/2612.41439",
    "url_pdf": "https://arxiv.org/pdf/2612.41439",
    "url_hf": "https://huggingface.co/papers/2612.41439",
@@ -192,17 +192,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:52:48Z",
    "source": "arxiv",
-   "summary_text": "This paper explores separating prediction from action in reinforcement learning for financial trading. They show that training a world model to predict market dynamics, then training a simple policy on top of that, can be more compute-efficient and yield better returns than directly training a trading policy. Their LeJEPA-WM model achieves higher Sharpe ratios with less compute than existing methods across a 10-year backtest.",
-   "why_it_matters": "If you're working on RL for finance, this demonstrates a promising strategy for reducing compute costs and improving performance by leveraging world models, especially in noisy environments.",
+   "summary_text": "This paper explores separating prediction from action in reinforcement learning for financial trading. They show that training a world model to predict market dynamics, then training a simple policy on top of that model, can be more compute-efficient and yield better returns than directly training a trading policy. Their LeJEPA-WM model achieves higher Sharpe ratios with less compute than existing methods on 10 years of backtesting data.",
+   "why_it_matters": "This work demonstrates a practical benefit of world models – improved sample efficiency and performance – in a high-stakes, real-world domain where data is plentiful but signal is weak.",
    "tags": [
     "reinforcement learning",
-    "finance",
     "world models",
+    "finance",
     "trading",
-    "compute efficiency"
+    "time series"
    ],
    "summarizer": "llm",
-   "score": 27,
+   "score": 25,
    "url_abs": "https://arxiv.org/abs/2612.41421",
    "url_pdf": "https://arxiv.org/pdf/2612.41421",
    "url_hf": "https://huggingface.co/papers/2612.41421",
@@ -219,8 +219,8 @@
    "comments": 0,
    "published_at": "2026-12-24T18:43:14Z",
    "source": "arxiv",
-   "summary_text": "This paper introduces a 'last-place memory' technique for LLM coding agents, where records of past failures are only used *after* the agent has already attempted the problem independently and failed. The key is a 'budget' that limits the potential harm from bad memories, ensuring that the overall performance doesn't degrade significantly. Experiments on standard benchmarks show this approach can improve success rates with a guaranteed upper bound on the number of failures caused by incorrect memories.",
-   "why_it_matters": "This provides a practical way to add memory to coding agents without needing complex record-selection mechanisms or worrying about consistently harmful examples.",
+   "summary_text": "This paper introduces a 'last-place memory' technique for LLM coding agents, where records of past failures are only used as a final attempt *after* the agent has already tried to solve the problem independently. A 'budget' limits the potential harm from bad memories, ensuring that the benefit of potentially solving more problems outweighs the cost of occasionally introducing incorrect information. The authors demonstrate a significant gain in problem-solving on benchmark datasets with a relatively small, bounded risk of performance degradation.",
+   "why_it_matters": "This approach offers a practical way to incorporate memory into coding agents without needing complex record selection or trust mechanisms, providing a guaranteed upper bound on the negative impact of potentially faulty memories.",
    "tags": [
     "LLM Agents",
     "Memory",
@@ -229,7 +229,7 @@
     "Reliability"
    ],
    "summarizer": "llm",
-   "score": 27,
+   "score": 25,
    "url_abs": "https://arxiv.org/abs/2612.41406",
    "url_pdf": "https://arxiv.org/pdf/2612.41406",
    "url_hf": "https://huggingface.co/papers/2612.41406",
@@ -248,17 +248,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:54Z",
    "source": "arxiv",
-   "summary_text": "WorldShop lets users edit scenes *within* an existing autoregressive world model as they explore, without needing to retrain the model. It works by directly manipulating the model's internal 'memory' to make changes like object replacement or style adjustments, and then propagating those changes consistently as the user moves around. The method achieves significantly higher edit success rates compared to existing approaches.",
-   "why_it_matters": "This unlocks true interactive world editing – a key step towards building usable and controllable AI-generated environments – without the massive compute cost of retraining.",
+   "summary_text": "WorldShop lets users edit scenes *within* an existing autoregressive world model as they explore it, without any additional training. It treats the model's internal memory as the editing interface, projecting and modifying past observations to ensure changes persist as the user moves around. The method supports object manipulation (replacement, insertion, removal, restyling) via text or image prompts.",
+   "why_it_matters": "This is a significant step toward truly interactive and editable virtual environments generated by AI, moving beyond static generation or offline editing.",
    "tags": [
     "world models",
-    "interactive editing",
-    "scene generation",
-    "in-rollout editing",
-    "memory manipulation"
+    "scene editing",
+    "interactive AI",
+    "autoregressive models",
+    "in-rollout editing"
    ],
    "summarizer": "llm",
-   "score": 21,
+   "score": 18,
    "url_abs": "https://arxiv.org/abs/2612.41455",
    "url_pdf": "https://arxiv.org/pdf/2612.41455",
    "url_hf": "https://huggingface.co/papers/2612.41455",
@@ -286,17 +286,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:37Z",
    "source": "arxiv",
-   "summary_text": "This paper introduces RSIBench, a benchmark to test if AI agents can improve the 'harness' (the system guiding how they use tools and feedback) they use to solve tasks. The authors find that Claude Opus 5 can significantly improve its harness, leading to better performance on unseen tasks, while GPT-5.5 shows limited and sometimes negative transfer.",
-   "why_it_matters": "Understanding if agents can autonomously refine their operating environment is a crucial step towards building truly self-improving AI systems, and this benchmark provides a standardized way to measure progress.",
+   "summary_text": "This paper introduces RSIBench, a benchmark for evaluating whether AI agents can improve the 'harness' – the system that dictates how they access tools, context, and feedback – without changing their underlying model weights. They find that Claude Opus 5 can significantly improve its harness, leading to gains on unseen tasks, while GPT-5.5 shows limited improvement and can even regress on held-out data.",
+   "why_it_matters": "Understanding if agents can self-improve their operational framework (the harness) is a practical step towards recursive self-improvement, potentially unlocking substantial performance gains without costly model retraining.",
    "tags": [
     "recursive self-improvement",
     "agent harnesses",
     "benchmarking",
-    "transfer learning",
-    "LLMs"
+    "LLM agents",
+    "self-play"
    ],
    "summarizer": "llm",
-   "score": 21,
+   "score": 18,
    "url_abs": "https://arxiv.org/abs/2612.41450",
    "url_pdf": "https://arxiv.org/pdf/2612.41450",
    "url_hf": "https://huggingface.co/papers/2612.41450",
@@ -323,17 +323,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:21Z",
    "source": "arxiv",
-   "summary_text": "This paper presents a new approach to world models where language isn't just used for high-level planning, but as the *core* representation of the world's state. The authors jointly train a language model to predict dense, frame-by-frame descriptions of a scene and a video generator to render the visual details, improving both long-term prediction stability and memory capacity.",
-   "why_it_matters": "If you're building agents that need to reason about and predict future states, moving beyond pixel-based world models to a more language-centric approach could significantly improve performance and robustness.",
+   "summary_text": "This paper introduces a new approach to video world models that prioritizes language as the core representation of scene state. Instead of primarily using pixels, the model generates detailed textual descriptions of each scene, updating them several times per second, and then uses a video generator to 'render' only the visual details not captured by the text. This tight integration of language and video improves the model's ability to predict future states and maintain long-term consistency.",
+   "why_it_matters": "If you're building predictive models for video, this work suggests a potentially more robust and memory-efficient architecture by shifting the burden of state representation from pixels to language.",
    "tags": [
     "world models",
-    "causal reasoning",
     "language models",
     "video generation",
+    "causality",
     "flow matching"
    ],
    "summarizer": "llm",
-   "score": 21,
+   "score": 18,
    "url_abs": "https://arxiv.org/abs/2612.41447",
    "url_pdf": "https://arxiv.org/pdf/2612.41447",
    "url_hf": "https://huggingface.co/papers/2612.41447",
@@ -357,8 +357,8 @@
    "comments": 0,
    "published_at": "2026-12-24T18:58:34Z",
    "source": "arxiv",
-   "summary_text": "This paper addresses the problem of 'camera redirection' – generating a video as if it were filmed from a new viewpoint, given an existing video. They found existing evaluation metrics for this task are unreliable, often rewarding videos that fail to accurately follow the new trajectory or distort the objects within it. The authors introduce RetakeBench, a new benchmark and evaluation metrics built on reconstructing videos as 4D scenes, providing ground truth for assessing camera accuracy and object fidelity.",
-   "why_it_matters": "If you're working with video generation or view synthesis, you need robust evaluation metrics, and this work demonstrates current methods are flawed and offers a better alternative.",
+   "summary_text": "This paper addresses the problem of 'camera redirection' – generating a video as if it were filmed from a new viewpoint, given an existing video. They found existing evaluation metrics for this task are misleading, often rewarding videos that fail to accurately follow the desired trajectory or maintain the integrity of moving objects. To fix this, the authors created RetakeBench, a new benchmark with automatically generated ground truth data to reliably evaluate camera redirection models.",
+   "why_it_matters": "If you're working on video generation, view synthesis, or 3D reconstruction, you need robust evaluation metrics, and this work demonstrates current ones are flawed and provides a better alternative.",
    "tags": [
     "video generation",
     "view synthesis",
@@ -367,7 +367,7 @@
     "camera redirection"
    ],
    "summarizer": "llm",
-   "score": 21,
+   "score": 18,
    "url_abs": "https://arxiv.org/abs/2612.41441",
    "url_pdf": "https://arxiv.org/pdf/2612.41441",
    "url_hf": "https://huggingface.co/papers/2612.41441",
@@ -386,17 +386,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:57:07Z",
    "source": "arxiv",
-   "summary_text": "This paper introduces Ramulus, a multi-agent system designed to conduct sustained mathematical research. Ramulus maintains a 'tree of claims' allowing research to continue across multiple LLM agent sessions, overcoming the short-term memory limitations of individual agents. The system successfully solved a 40-year-old open problem in computational geometry, determining the exact worst-case stretch factor of planar Delaunay triangulations, and also demonstrates the ability to originate and complete research lines from initial topic descriptions.",
-   "why_it_matters": "Ramulus demonstrates a path toward AI systems capable of *long-term* reasoning and problem-solving, moving beyond single-shot theorem proving to sustained research efforts.",
+   "summary_text": "This paper introduces Ramulus, a multi-agent system designed for long-term, sustained AI-driven research. Ramulus maintains a 'tree of claims' to allow different agents to build upon previous work, overcoming the limitations of single-session LLM reasoning. The system successfully solved a 40-year-old open problem in computational geometry (planar Delaunay triangulation stretch factor) and also demonstrates the ability to independently formulate and investigate novel research questions.",
+   "why_it_matters": "Ramulus represents a significant step towards automating the entire research lifecycle, not just isolated problem-solving, and could unlock new capabilities in areas requiring sustained reasoning and knowledge accumulation.",
    "tags": [
     "multi-agent systems",
-    "formal methods",
-    "LLMs",
     "automated theorem proving",
-    "computational geometry"
+    "LLMs",
+    "computational geometry",
+    "research automation"
    ],
    "summarizer": "llm",
-   "score": 21,
+   "score": 18,
    "url_abs": "https://arxiv.org/abs/2612.41435",
    "url_pdf": "https://arxiv.org/pdf/2612.41435",
    "url_hf": "https://huggingface.co/papers/2612.41435",
@@ -415,17 +415,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:55:20Z",
    "source": "arxiv",
-   "summary_text": "This paper systematically audits biases in 'decision models' – LLMs trained to directly output probabilities for different options. The authors find these models inherit biases from their LLM 'backbones' (like a preference for the first answer or answers backed by authority), though training reduces these effects. They release a testing framework, DECIBEL, to measure these biases.",
-   "why_it_matters": "If you're building applications where LLM-generated probabilities directly control actions, you *must* understand and mitigate these inherited biases to avoid predictably wrong decisions.",
+   "summary_text": "This paper systematically audits biases in 'LLM-as-a-Judge' decision models – LLMs trained to directly output probabilities for different options. The researchers find these models inherit biases from their LLM backbones, specifically favoring the first answer presented, authority statements, and the backbone's own responses, though training reduces these effects. They release a testing framework, DECIBEL, to measure these biases in any such model.",
+   "why_it_matters": "If you're building decision systems powered by LLM probability outputs, this work demonstrates critical biases you *must* measure and mitigate to avoid predictably wrong and unfair outcomes.",
    "tags": [
     "LLM bias",
     "decision models",
+    "System One",
     "robustness",
-    "evaluation",
-    "System 1 models"
+    "evaluation"
    ],
    "summarizer": "llm",
-   "score": 21,
+   "score": 18,
    "url_abs": "https://arxiv.org/abs/2612.41429",
    "url_pdf": "https://arxiv.org/pdf/2612.41429",
    "url_hf": "https://huggingface.co/papers/2612.41429",
@@ -445,17 +445,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:54:27Z",
    "source": "arxiv",
-   "summary_text": "This paper introduces EdgeCase-EHR, a dataset of rare medical case reports re-formatted as synthetic EHR notes, complete with outcomes and clinician-provided insights. The authors also present a challenging 'insight generation' task: can LLMs, given only a single patient record, identify what's unusual and propose relevant hypotheses? They find current LLMs struggle with both predicting adverse events and extracting meaningful insights from these complex cases, but fine-tuning shows promise.",
-   "why_it_matters": "This work provides a new benchmark and dataset for evaluating LLMs' ability to reason about and learn from genuinely unusual medical scenarios – a critical capability for real-world clinical AI.",
+   "summary_text": "This paper introduces EdgeCase-EHR, a dataset of rare medical case reports converted into structured EHR format, complete with outcomes and physician-provided insights. The authors then evaluate large language models (LLMs) on their ability to both predict adverse events *from* these records and to independently generate the same insights as the original reporting physicians. Results show LLMs struggle with both tasks, particularly identifying underlying mechanisms and formulating research questions, though fine-tuning helps with prediction.",
+   "why_it_matters": "This work provides a challenging benchmark for evaluating LLMs on true 'edge cases' in medicine, pushing beyond typical diagnosis and treatment prediction to assess their ability to reason about and learn from genuinely novel clinical presentations.",
    "tags": [
     "medical AI",
     "LLMs",
-    "rare disease",
-    "case reports",
-    "EHR"
+    "rare diseases",
+    "EHR",
+    "case reports"
    ],
    "summarizer": "llm",
-   "score": 21,
+   "score": 18,
    "url_abs": "https://arxiv.org/abs/2612.41423",
    "url_pdf": "https://arxiv.org/pdf/2612.41423",
    "url_hf": "https://huggingface.co/papers/2612.41423",
@@ -475,8 +475,8 @@
    "comments": 0,
    "published_at": "2026-12-24T18:50:09Z",
    "source": "arxiv",
-   "summary_text": "This paper introduces VideoGEAR, a benchmark to evaluate if video generation and editing models correctly follow basic 'algebraic' principles of instruction – things like whether repeating an edit does nothing, or if undoing an edit returns the original video. The authors find current models, including Gemini Omni 1.2 Flash, consistently fail these tests despite generating visually plausible videos, indicating a lack of robust instruction following.",
-   "why_it_matters": "Understanding whether models truly *understand* instructions, rather than just producing visually appealing outputs, is crucial for building reliable and controllable video editing tools.",
+   "summary_text": "This paper introduces VideoGEAR, a benchmark to evaluate if video generation and editing models correctly follow basic 'algebraic' rules of instruction – things like ensuring a 'no-op' does nothing, repeated edits don't stack infinitely, and edits happen in the correct order. The authors find current models, including Gemini Omni 1.2 Flash, consistently fail these tests despite generating visually plausible videos.",
+   "why_it_matters": "Understanding and improving adherence to these fundamental instruction-following rules is crucial for building reliable and predictable video editing tools, moving beyond just visually appealing but potentially inconsistent outputs.",
    "tags": [
     "video generation",
     "video editing",
@@ -485,7 +485,7 @@
     "AI safety"
    ],
    "summarizer": "llm",
-   "score": 21,
+   "score": 18,
    "url_abs": "https://arxiv.org/abs/2612.41416",
    "url_pdf": "https://arxiv.org/pdf/2612.41416",
    "url_hf": "https://huggingface.co/papers/2612.41416",
@@ -508,17 +508,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:44:24Z",
    "source": "arxiv",
-   "summary_text": "DaCapo swaps faces in videos in real-time, even for videos lasting minutes, without needing masks or pose estimations. It achieves this by using a 'sparse anchoring' technique to establish target identities at keyframes and then efficiently propagates those edits through the video using a streaming synthesis approach. The authors address common issues with long-video generation like data scarcity and 'exposure bias' with novel training techniques.",
-   "why_it_matters": "This work offers a practical solution for real-time video editing, potentially enabling applications like live avatar replacement or content moderation at scale.",
+   "summary_text": "DaCapo swaps faces in videos in real-time, even for videos lasting minutes. It achieves this by using a new technique called 'sparse anchoring' to track the target identity and 'streaming synthesis' to propagate the changes efficiently, avoiding the need for masks or pose estimation. The method is trained on short clips but generalizes to much longer videos by addressing common issues like exposure bias and limited training data.",
+   "why_it_matters": "This work offers a practical solution for real-time video editing tasks like deepfakes or character animation, overcoming the limitations of existing methods that struggle with long-form content.",
    "tags": [
     "video editing",
-    "generative AI",
+    "deepfakes",
+    "generative models",
     "real-time processing",
-    "diffusion models",
-    "face swapping"
+    "diffusion models"
    ],
    "summarizer": "llm",
-   "score": 21,
+   "score": 18,
    "url_abs": "https://arxiv.org/abs/2612.41409",
    "url_pdf": "https://arxiv.org/pdf/2612.41409",
    "url_hf": "https://huggingface.co/papers/2612.41409",
@@ -540,17 +540,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:57Z",
    "source": "arxiv",
-   "summary_text": "This paper surveys the role of scene graphs – representations of objects and their relationships – in light of powerful new foundation models. It asks whether explicitly building scene graphs is still useful given that these models can often answer questions about images and videos *without* them. The authors analyze when scene graphs add value for tasks like retrieval, question answering, and robotic navigation, and identify key challenges in building and evaluating them.",
-   "why_it_matters": "Practitioners should care because this work provides a critical assessment of whether the effort of constructing and maintaining scene graphs is justified in the age of large multimodal models, guiding decisions about architectural complexity and data annotation.",
+   "summary_text": "This paper surveys the role of scene graphs – representations of objects and their relationships – in light of powerful new foundation models. It analyzes when explicitly building scene graphs is still beneficial, considering both their use in training and at test time for tasks like question answering and robotic navigation. The authors find scene graphs remain valuable for tasks requiring independent verification, temporal reasoning, editing, or reuse, but struggle to outperform raw input when used in isolation.",
+   "why_it_matters": "Practitioners need to understand if the effort of constructing and maintaining scene graphs is justified given the capabilities of large multimodal models, and this paper provides a clear-eyed assessment of their continued utility.",
    "tags": [
     "scene graphs",
     "foundation models",
     "knowledge representation",
     "embodied AI",
-    "computer vision"
+    "multimodal learning"
    ],
    "summarizer": "llm",
-   "score": 14,
+   "score": 11,
    "url_abs": "https://arxiv.org/abs/2612.41457",
    "url_pdf": "https://arxiv.org/pdf/2612.41457",
    "url_hf": "https://huggingface.co/papers/2612.41457",
@@ -575,8 +575,8 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:52Z",
    "source": "arxiv",
-   "summary_text": "This paper presents a head-to-head comparison of two robot learning approaches: Vision-Language-Action models (VLAs) and World Action Models (WAMs). By carefully controlling for confounding factors like backbone architecture and training data, the authors demonstrate that WAMs consistently outperform VLAs across multiple simulation and real-world robotic manipulation benchmarks, particularly when trained with video supervision.",
-   "why_it_matters": "If you're building robot learning systems, this work provides strong evidence that WAMs are a promising architecture and highlights the importance of video-based training for improved performance and robustness.",
+   "summary_text": "This paper presents a direct comparison of two robot learning approaches – Vision-Language-Action models (VLAs) and World Action Models (WAMs) – carefully controlling for confounding factors like backbone architecture and training data. The authors show that WAMs, specifically their W-WAM implementation, consistently outperform VLAs across multiple simulated and real-world robotic manipulation benchmarks. The key to WAM’s success appears to be video supervision during training.",
+   "why_it_matters": "Understanding the strengths of WAMs versus VLAs is crucial for practitioners building robotic systems, as this work demonstrates a clear performance advantage for WAMs and pinpoints video supervision as a critical component.",
    "tags": [
     "robotics",
     "reinforcement learning",
@@ -585,7 +585,7 @@
     "action prediction"
    ],
    "summarizer": "llm",
-   "score": 14,
+   "score": 11,
    "url_abs": "https://arxiv.org/abs/2612.41454",
    "url_pdf": "https://arxiv.org/pdf/2612.41454",
    "url_hf": "https://huggingface.co/papers/2612.41454",
@@ -605,8 +605,8 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:34Z",
    "source": "arxiv",
-   "summary_text": "This paper tackles the problem of increasing the resolution of intrinsic scene properties (depth, surface normals, etc.) given a low-resolution input and a high-resolution RGB image. They introduce RGBX-SR, a framework that learns to intelligently transfer details from the RGB image to the intrinsic maps, even when edges don't perfectly align, using a novel multi-task training approach and a flow-based image prior. The result is a faster, single-pass super-resolution method for intrinsic maps.",
-   "why_it_matters": "Improving the resolution of intrinsic maps is crucial for applications like scene understanding, 3D reconstruction, and realistic rendering, and this work offers a practical, efficient solution.",
+   "summary_text": "This paper tackles the problem of increasing the resolution of intrinsic scene properties (depth, surface normals, etc.). They propose RGBX-SR, a method that uses a high-resolution RGB image to guide the upsampling of these low-resolution intrinsic maps, carefully handling the fact that edges in color and edges in depth/normals don't always line up. The key innovation is a two-stage training process that leverages a pre-trained image prior and multi-task boundary supervision for sharper results without slow iterative refinement.",
+   "why_it_matters": "If you work with 3D scene understanding, NeRFs, or physically-based rendering, improving the quality of intrinsic maps is crucial, and this offers a potentially significant performance boost.",
    "tags": [
     "super-resolution",
     "intrinsic maps",
@@ -615,7 +615,7 @@
     "scene understanding"
    ],
    "summarizer": "llm",
-   "score": 14,
+   "score": 11,
    "url_abs": "https://arxiv.org/abs/2612.41449",
    "url_pdf": "https://arxiv.org/pdf/2612.41449",
    "url_hf": "https://huggingface.co/papers/2612.41449",
@@ -641,17 +641,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:08Z",
    "source": "arxiv",
-   "summary_text": "PixRenderer is a new generative renderer that converts low-fidelity 3D scenes (like from a game engine) into photorealistic images. It eliminates the traditional 3D Variational Autoencoder (VAE) which slowed down processing and introduced unwanted color biases, achieving faster and more controllable rendering. The key is a VAE-free conditioning method for input geometry and a feature-coupled streaming decoder for output pixels.",
-   "why_it_matters": "This work offers a significant speedup and memory reduction for real-time generative rendering, making high-quality image generation from 3D scenes more practical for interactive applications.",
+   "summary_text": "This paper introduces PixRenderer, a new generative renderer that converts low-fidelity 3D scenes (like from game engines) into photorealistic images. Unlike existing methods, PixRenderer avoids using a 3D Variational Autoencoder (VAE), which is a performance bottleneck. The result is a faster, more memory-efficient renderer with improved control over the final image, achieving real-time performance on two GPUs.",
+   "why_it_matters": "If you're working on real-time rendering, simulation, or generative AI applications involving 3D scenes, this provides a potentially significant speedup and offers more control over the rendering process.",
    "tags": [
     "generative rendering",
-    "image generation",
-    "3D reconstruction",
     "real-time rendering",
-    "diffusion models"
+    "3D reconstruction",
+    "diffusion models",
+    "image generation"
    ],
    "summarizer": "llm",
-   "score": 14,
+   "score": 11,
    "url_abs": "https://arxiv.org/abs/2612.41443",
    "url_pdf": "https://arxiv.org/pdf/2612.41443",
    "url_hf": "https://huggingface.co/papers/2612.41443",
@@ -670,17 +670,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:55:17Z",
    "source": "arxiv",
-   "summary_text": "This paper introduces MO-GEPA, an extension to the GEPA prompt optimization algorithm that handles multiple, competing objectives like accuracy and inference cost. MO-GEPA uses a Pareto-based approach, but improves upon existing methods with a diversity-aware archive to efficiently find a range of good accuracy/cost trade-offs, not just the single best performing prompt. Experiments show MO-GEPA outperforms other multi-objective optimization techniques and can achieve comparable accuracy to single-objective GEPA at significantly lower cost.",
-   "why_it_matters": "If you're deploying LLMs, understanding the accuracy/cost trade-off is crucial, and MO-GEPA offers a way to automatically discover prompts that balance these factors, potentially reducing your inference bills without sacrificing too much performance.",
+   "summary_text": "This paper introduces MO-GEPA, an extension to the GEPA prompt optimization algorithm to handle multiple, competing goals – specifically, maximizing accuracy while minimizing LLM inference costs. MO-GEPA uses a Pareto-based approach, but improves upon existing methods by generating prompt mutations via reflection on execution feedback and maintaining a diverse archive of good prompts.",
+   "why_it_matters": "Practitioners can use MO-GEPA to find prompts that deliver strong performance at a significantly lower cost than simply optimizing for accuracy alone, offering a practical path to deploying LLMs more efficiently.",
    "tags": [
     "prompt engineering",
     "multi-objective optimization",
-    "LLM optimization",
-    "Pareto optimization",
-    "reflective optimization"
+    "LLM efficiency",
+    "reflective optimization",
+    "Pareto optimization"
    ],
    "summarizer": "llm",
-   "score": 14,
+   "score": 11,
    "url_abs": "https://arxiv.org/abs/2612.41428",
    "url_pdf": "https://arxiv.org/pdf/2612.41428",
    "url_hf": "https://huggingface.co/papers/2612.41428",
@@ -697,8 +697,8 @@
    "comments": 0,
    "published_at": "2026-12-24T18:52:35Z",
    "source": "arxiv",
-   "summary_text": "This paper analyzes the convergence rate of the *last iterate* of Stochastic Gradient Descent (SGD) – the solution you have after a fixed number of steps – for optimizing smooth, convex functions. They prove that, surprisingly, a simple $(\frac{\text{log }t}{t})$ rate is optimal, meaning you can't fundamentally do better with SGD's final solution, even with careful tuning. This holds true whether you're using deterministic or stochastic gradients.",
-   "why_it_matters": "Understanding optimal convergence rates helps you set realistic expectations for training time and potentially identify when more sophisticated optimization methods are truly necessary.",
+   "summary_text": "This paper analyzes the convergence rate of the *last iterate* of Stochastic Gradient Descent (SGD) – the solution you have after a fixed number of steps – for optimizing smooth, convex functions. They prove that, surprisingly, a simple $(\frac{\text{log}(t)}{t})$ rate is optimal, meaning you can't fundamentally do better with SGD's standard update rules. This holds true whether your gradients are calculated deterministically or stochastically.",
+   "why_it_matters": "Understanding optimal convergence rates helps you benchmark your models, tune hyperparameters (like learning rate schedules), and know when further training won't yield significant improvements.",
    "tags": [
     "SGD",
     "optimization",
@@ -707,7 +707,7 @@
     "convex optimization"
    ],
    "summarizer": "llm",
-   "score": 14,
+   "score": 11,
    "url_abs": "https://arxiv.org/abs/2612.41420",
    "url_pdf": "https://arxiv.org/pdf/2612.41420",
    "url_hf": "https://huggingface.co/papers/2612.41420",
@@ -732,17 +732,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:44:36Z",
    "source": "arxiv",
-   "summary_text": "This paper presents GeoPlan, a robot planning system that leverages a pre-trained geometric foundation model (GFM) – specifically, VGGT-$Ω$ – to directly predict future trajectories. Instead of adding a separate planning module, GeoPlan prompts the GFM with 'future frame' placeholders and uses the model's existing ability to predict camera poses to generate a plan. The system also uses self-distillation to improve performance and can be pre-trained on large, unlabeled driving datasets.",
-   "why_it_matters": "GeoPlan offers a potentially simpler and more data-efficient approach to robot planning by reusing existing vision models, reducing the need for specialized planning architectures and extensive labeled data.",
+   "summary_text": "GeoPlan repurposes a pre-trained geometric foundation model (VGGT-$Ω$) as a trajectory planner for robotics. It prompts the model with 'future frame' placeholders, leverages the model's existing ability to predict camera poses, and converts those poses into a planned path. The approach benefits from self-distillation and can be pre-trained on large, unlabeled video datasets.",
+   "why_it_matters": "This work demonstrates a surprisingly effective way to get planning behavior from existing vision models, potentially reducing the need for task-specific planning architectures and training data.",
    "tags": [
     "robotics",
     "planning",
     "foundation models",
-    "vision",
-    "self-supervision"
+    "self-distillation",
+    "geometric vision"
    ],
    "summarizer": "llm",
-   "score": 14,
+   "score": 11,
    "url_abs": "https://arxiv.org/abs/2612.41410",
    "url_pdf": "https://arxiv.org/pdf/2612.41410",
    "url_hf": "https://huggingface.co/papers/2612.41410",
@@ -759,17 +759,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:43:56Z",
    "source": "arxiv",
-   "summary_text": "This paper proves that a finite group cannot have a non-trivial 'automorphism tower' – a sequence of iterated automorphism groups that eventually loops back to the original group. It resolves a long-standing open question by demonstrating that such a periodic tower can only exist if the group's automorphism group is itself isomorphic to the group. The proof relies on new inequalities concerning the structure of finite p-groups.",
-   "why_it_matters": "The use of AI agents to *discover* and formally verify this result showcases a new paradigm for mathematical research and could inspire similar AI-driven approaches to problems in your domain.",
+   "summary_text": "This paper proves that a finite group cannot have a non-trivial 'tower' of automorphisms where repeated application of the automorphism group eventually cycles back to the original group. It resolves a long-standing open question by demonstrating such towers are impossible beyond the simplest cases. The proof relies on new inequalities related to the structure of finite p-groups.",
+   "why_it_matters": "The use of AI agents to *discover* and formally verify this theorem demonstrates a new paradigm for mathematical research, highlighting the potential for AI to contribute to foundational areas of computer science.",
    "tags": [
     "group theory",
     "automorphisms",
     "formal verification",
     "AI in mathematics",
-    "finite groups"
+    "p-groups"
    ],
    "summarizer": "llm",
-   "score": 14,
+   "score": 11,
    "url_abs": "https://arxiv.org/abs/2612.41408",
    "url_pdf": "https://arxiv.org/pdf/2612.41408",
    "url_hf": "https://huggingface.co/papers/2612.41408",
@@ -1231,9 +1231,9 @@
  "trending_models": [
   {
    "id": "meta-models/Muse-Glimmer-1.5-30B",
-   "likes": 2029,
+   "likes": 2092,
    "downloads": 74938,
-   "trending_score": 943,
+   "trending_score": 869,
    "pipeline_tag": "image-text-to-text",
    "tags": [
     "transformers",
@@ -1249,29 +1249,10 @@
    "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
   },
   {
-   "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-   "likes": 2848,
-   "downloads": 49818,
-   "trending_score": 810,
-   "pipeline_tag": "image-text-to-text",
-   "tags": [
-    "vLLM",
-    "conversational",
-    "image-text-to-text",
-    "en",
-    "fr",
-    "de",
-    "es",
-    "pt"
-   ],
-   "created_at": "2026-12-16T13:29:19.000Z",
-   "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
-  },
-  {
    "id": "zai-org/GLM-5.4",
-   "likes": 948,
+   "likes": 999,
    "downloads": 11852,
-   "trending_score": 807,
+   "trending_score": 833,
    "pipeline_tag": "text-generation",
    "tags": [
     "transformers",
@@ -1287,10 +1268,29 @@
    "url": "https://huggingface.co/zai-org/GLM-5.4"
   },
   {
+   "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "likes": 2886,
+   "downloads": 49818,
+   "trending_score": 754,
+   "pipeline_tag": "image-text-to-text",
+   "tags": [
+    "vLLM",
+    "conversational",
+    "image-text-to-text",
+    "en",
+    "fr",
+    "de",
+    "es",
+    "pt"
+   ],
+   "created_at": "2026-12-16T13:29:19.000Z",
+   "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+  },
+  {
    "id": "Qwen/Qwen4-35B-A3B",
-   "likes": 11836,
+   "likes": 11888,
    "downloads": 552260,
-   "trending_score": 653,
+   "trending_score": 621,
    "pipeline_tag": "image-text-to-text",
    "tags": [
     "transformers",
@@ -1307,9 +1307,9 @@
   },
   {
    "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-   "likes": 5209,
+   "likes": 5255,
    "downloads": 222338,
-   "trending_score": 644,
+   "trending_score": 606,
    "pipeline_tag": "image-text-to-text",
    "tags": [
     "transformers",
@@ -1326,9 +1326,9 @@
   },
   {
    "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-   "likes": 1147,
+   "likes": 1182,
    "downloads": 20602,
-   "trending_score": 608,
+   "trending_score": 577,
    "pipeline_tag": "text-generation",
    "tags": [
     "transformers",
@@ -1345,9 +1345,9 @@
   },
   {
    "id": "FermionResearch/Neutrino-2",
-   "likes": 530,
+   "likes": 574,
    "downloads": 8989,
-   "trending_score": 459,
+   "trending_score": 490,
    "pipeline_tag": "text-generation",
    "tags": [
     "neutrino2",
@@ -1364,9 +1364,9 @@
   },
   {
    "id": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
-   "likes": 1020,
+   "likes": 1042,
    "downloads": 3483991,
-   "trending_score": 439,
+   "trending_score": 391,
    "pipeline_tag": "image-text-to-text",
    "tags": [
     "transformers",
@@ -1382,29 +1382,10 @@
    "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
   },
   {
-   "id": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
-   "likes": 1174,
-   "downloads": 4087239,
-   "trending_score": 408.09999999999997,
-   "pipeline_tag": "image-text-to-text",
-   "tags": [
-    "gguf",
-    "imatrix",
-    "gsq",
-    "rco",
-    "mixed-precision",
-    "llama.cpp",
-    "speculative-decoding",
-    "dflash2"
-   ],
-   "created_at": "2026-12-18T22:33:28.000Z",
-   "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF"
-  },
-  {
    "id": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
-   "likes": 524,
+   "likes": 546,
    "downloads": 944453,
-   "trending_score": 363,
+   "trending_score": 373,
    "pipeline_tag": "image-text-to-text",
    "tags": [
     "gguf",
@@ -1420,10 +1401,29 @@
    "url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF"
   },
   {
+   "id": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+   "likes": 1204,
+   "downloads": 4087239,
+   "trending_score": 364.7,
+   "pipeline_tag": "image-text-to-text",
+   "tags": [
+    "gguf",
+    "imatrix",
+    "gsq",
+    "rco",
+    "mixed-precision",
+    "llama.cpp",
+    "speculative-decoding",
+    "dflash2"
+   ],
+   "created_at": "2026-12-18T22:33:28.000Z",
+   "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF"
+  },
+  {
    "id": "tencent/Hy4.1-flash",
-   "likes": 411,
+   "likes": 430,
    "downloads": 4769,
-   "trending_score": 352,
+   "trending_score": 363,
    "pipeline_tag": "image-text-to-text",
    "tags": [
     "transformers",
@@ -1439,23 +1439,23 @@
    "url": "https://huggingface.co/tencent/Hy4.1-flash"
   },
   {
-   "id": "Lightricks/LTX-2.5",
-   "likes": 17419,
-   "downloads": 3760844,
-   "trending_score": 349,
-   "pipeline_tag": "image-to-video",
+   "id": "inclusionAI/Ling-3.3-flash",
+   "likes": 401,
+   "downloads": 1283,
+   "trending_score": 360,
+   "pipeline_tag": "image-text-to-text",
    "tags": [
-    "diffusion-single-file",
-    "image-to-video",
-    "text-to-video",
-    "video-to-video",
-    "image-text-to-video",
-    "audio-to-video",
-    "text-to-audio",
-    "video-to-audio"
+    "safetensors",
+    "bailing_moe_v3_vl",
+    "image-text-to-text",
+    "conversational",
+    "custom_code",
+    "en",
+    "zh",
+    "license:mit"
    ],
-   "created_at": "2026-07-23T07:55:24.000Z",
-   "url": "https://huggingface.co/Lightricks/LTX-2.5"
+   "created_at": "2026-12-24T06:30:25.000Z",
+   "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
   }
  ]
 }
