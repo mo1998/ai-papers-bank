@@ -18,6 +18,7 @@ Usage:  python3 pipeline/update.py [--papers N] [--no-llm]
 import argparse
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -37,6 +38,13 @@ HF_DAILY = "https://huggingface.co/api/daily_papers"
 HF_MODELS = "https://huggingface.co/api/models"
 OLLAMA_CHAT = "http://localhost:11434/api/chat"
 OLLAMA_MODEL = "gemma3:27b"
+
+# Primary summarizer: Qwen4 35B A3B (AtomicChat Q8_0) served by llama.cpp on
+# :8888 — the same provider that powers the OpenCode agent. baseURL/apiKey are
+# read from ~/.config/opencode/opencode.json at runtime so no secret lands in
+# the (public) repo. Env vars QWEN_BASE_URL / QWEN_API_KEY override.
+QWEN_MODEL = "qwen4-35b-a3b-uncensored"
+QWEN_FALLBACK_BASE = "http://127.0.0.1:8888/v1"
 
 # arXiv API is firewalled from this box; r.jina.ai proxies it (raw XML via
 # X-Return-Format: text). If the proxy fails we simply continue with HF only.
@@ -216,7 +224,96 @@ def keyword_tags(title: str, abstract: str) -> list[str]:
     return found or ["AI"]
 
 
-def llm_summarize(title: str, abstract: str) -> dict | None:
+def parse_json_obj(text: str) -> dict | None:
+    text = (text or "").strip()
+    if text.startswith("{"):
+        try:
+            return json.loads(text)
+        except Exception:  # noqa: BLE001
+            pass
+    m = re.search(r"\{.*\}", text, re.S)
+    if m:
+        try:
+            return json.loads(m.group(0))
+        except Exception:  # noqa: BLE001
+            pass
+    return None
+
+
+def qwen_endpoint_cfg() -> tuple[str, str]:
+    """baseURL + apiKey of the atomic-local provider, from the opencode config."""
+    cfg_path = Path.home() / ".config" / "opencode" / "opencode.json"
+    try:
+        cfg = json.loads(cfg_path.read_text())
+        st = cfg["providers"]["atomic-local"]["settings"]
+        return st.get("baseURL") or QWEN_FALLBACK_BASE, st.get("apiKey") or ""
+    except Exception:  # noqa: BLE001
+        return (
+            os.environ.get("QWEN_BASE_URL", QWEN_FALLBACK_BASE),
+            os.environ.get("QWEN_API_KEY", ""),
+        )
+
+
+def qwen_available() -> bool:
+    base, key = qwen_endpoint_cfg()
+    headers = {"Authorization": f"Bearer {key}"} if key else {}
+    try:
+        r = requests.get(base + "/models", headers=headers, timeout=6)
+        r.raise_for_status()
+        return any(QWEN_MODEL in (m.get("id") or "") for m in r.json().get("data", []))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def qwen_summarize(title: str, abstract: str) -> dict | None:
+    """Primary backend: Qwen4 35B A3B via the llama.cpp OpenAI-compatible API."""
+    base, key = qwen_endpoint_cfg()
+    headers = {"Content-Type": "application/json"}
+    if key:
+        headers["Authorization"] = f"Bearer {key}"
+    payload = {
+        "model": QWEN_MODEL,
+        "temperature": 0.4,
+        # headroom for reasoning_content + the JSON answer (finish_reason=length
+        # used to truncate the JSON and force a gemma3 fallback)
+        "max_tokens": 1500,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {
+                "role": "user",
+                "content": (
+                    f"Title: {title}\n\nAbstract:\n{abstract[:2400]}\n\n"
+                    'Return JSON: {"summary": "2-3 plain-English sentences on '
+                    'what the paper does and its main contribution", '
+                    '"why_it_matters": "1 sentence on why an AI practitioner '
+                    'should care", "tags": ["3-5 short topic tags"]}'
+                ),
+            },
+        ],
+    }
+    for attempt in range(2):
+        try:
+            r = requests.post(
+                base + "/chat/completions", json=payload, headers=headers, timeout=180
+            )
+            r.raise_for_status()
+            obj = parse_json_obj(r.json()["choices"][0]["message"]["content"])
+            if obj and obj.get("summary"):
+                return {
+                    "summary": str(obj["summary"]).strip(),
+                    "why_it_matters": str(obj.get("why_it_matters", "")).strip(),
+                    "tags": [str(t).strip() for t in (obj.get("tags") or [])[:6]],
+                }
+        except Exception as e:  # noqa: BLE001
+            if attempt == 1:
+                print(f"  ! qwen failed for '{title[:40]}': {e}", file=sys.stderr)
+            time.sleep(2)
+    return None
+
+
+def gemma_summarize(title: str, abstract: str) -> dict | None:
+    """Fallback backend: gemma3:27b via Ollama."""
     payload = {
         "model": OLLAMA_MODEL,
         "format": "json",
@@ -240,9 +337,8 @@ def llm_summarize(title: str, abstract: str) -> dict | None:
         try:
             r = requests.post(OLLAMA_CHAT, json=payload, timeout=180)
             r.raise_for_status()
-            content = r.json()["message"]["content"]
-            obj = json.loads(content)
-            if obj.get("summary"):
+            obj = parse_json_obj(r.json()["message"]["content"])
+            if obj and obj.get("summary"):
                 return {
                     "summary": str(obj["summary"]).strip(),
                     "why_it_matters": str(obj.get("why_it_matters", "")).strip(),
@@ -250,27 +346,34 @@ def llm_summarize(title: str, abstract: str) -> dict | None:
                 }
         except Exception as e:  # noqa: BLE001
             if attempt == 1:
-                print(f"  ! llm failed for '{title[:40]}': {e}", file=sys.stderr)
+                print(f"  ! gemma failed for '{title[:40]}': {e}", file=sys.stderr)
             time.sleep(2)
     return None
 
 
-def summarize_all(papers: list[dict], use_llm: bool = True) -> None:
+def summarize_all(papers: list[dict], backends: list[tuple[str, object]]) -> None:
+    """Try each backend in order per paper; extractive as last resort."""
     total = len(papers)
     done = 0
 
     def work(i: int, p: dict) -> None:
         nonlocal done
-        llm = llm_summarize(p["title"], p["abstract"]) if use_llm else None
-        if llm:
-            p["summary_text"] = llm["summary"]
-            p["why_it_matters"] = llm["why_it_matters"]
-            p["tags"] = llm["tags"] or keyword_tags(p["title"], p["abstract"])
+        out = None
+        for name, fn in backends:
+            out = fn(p["title"], p["abstract"])  # type: ignore[operator]
+            if out:
+                out["backend"] = name
+                break
+        if out:
+            p["summary_text"] = out["summary"]
+            p["why_it_matters"] = out["why_it_matters"]
+            p["tags"] = out["tags"] or keyword_tags(p["title"], p["abstract"])
+            p["summarizer"] = out["backend"]
         else:
             p["summary_text"] = extractive_summary(p["abstract"])
             p["why_it_matters"] = ""
             p["tags"] = keyword_tags(p["title"], p["abstract"])
-        p["summarizer"] = "llm" if llm else "extractive"
+            p["summarizer"] = "extractive"
         done += 1
         if done % 5 == 0 or done == total:
             print(f"  summarized {done}/{total}")
@@ -340,7 +443,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--papers", type=int, default=24, help="papers to summarize/rank")
     ap.add_argument("--models", type=int, default=12, help="trending models to include")
-    ap.add_argument("--no-llm", action="store_true", help="skip Ollama, use extractive summaries")
+    ap.add_argument(
+        "--summarizer",
+        choices=["auto", "qwen", "gemma", "extractive"],
+        default="auto",
+        help="auto: qwen4-35b (llama.cpp :8888) → gemma3:27b (ollama) → extractive",
+    )
+    ap.add_argument("--no-llm", action="store_true", help="alias for --summarizer extractive")
     args = ap.parse_args()
 
     now = datetime.now(timezone.utc)
@@ -360,20 +469,29 @@ def main() -> None:
     print(f"  {len(models)} models")
 
     use_llm = not args.no_llm
+    backends: list[tuple[str, object]] = []
     if use_llm:
-        try:
-            r = requests.get("http://localhost:11434/api/tags", timeout=5)
-            names = [m["name"] for m in r.json().get("models", [])]
-            if not any(n.startswith(OLLAMA_MODEL) for n in names):
-                print(f"  ! {OLLAMA_MODEL} not in ollama ({names}); falling back")
-                use_llm = False
-        except Exception:  # noqa: BLE001
-            print("  ! ollama unreachable; falling back to extractive summaries")
-            use_llm = False
+        if args.summarizer in ("auto", "qwen"):
+            if qwen_available():
+                backends.append(("qwen4-35b", qwen_summarize))
+            else:
+                print("  ! qwen4-35b not reachable on :8888; trying gemma3")
+        if args.summarizer in ("auto", "gemma"):
+            try:
+                r = requests.get("http://localhost:11434/api/tags", timeout=5)
+                names = [m["name"] for m in r.json().get("models", [])]
+                if any(n.startswith(OLLAMA_MODEL) for n in names):
+                    backends.append(("gemma3-27b", gemma_summarize))
+                else:
+                    print(f"  ! {OLLAMA_MODEL} not in ollama ({names})")
+            except Exception:  # noqa: BLE001
+                print("  ! ollama unreachable")
+    if not backends:
+        print("  ! no LLM backends available; extractive summaries")
 
-    print(f"[3/5] summarizing {len(top)} papers (llm={use_llm}) ...")
+    print(f"[3/5] summarizing {len(top)} papers (backends: {[b[0] for b in backends] or ['extractive']}) ...")
     t0 = time.time()
-    summarize_all(top, use_llm=use_llm)
+    summarize_all(top, backends)
     print(f"  took {time.time() - t0:.0f}s")
 
     print("[4/5] ranking ...")
@@ -393,7 +511,7 @@ def main() -> None:
         "issue": issue,
         "generated_at": now.isoformat(),
         "next_issue_at": (now + timedelta(hours=12)).isoformat(),
-        "llm": OLLAMA_MODEL if use_llm else None,
+        "llm": backends[0][0] if backends else None,
         "sources": {
             "papers": "huggingface.co/api/daily_papers (today + yesterday) + arXiv cs.AI/CL/LG/CV/NE/MA (via proxy)",
             "models": "huggingface.co/api/models?sort=trendingScore",
