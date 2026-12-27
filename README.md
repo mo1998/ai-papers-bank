@@ -10,12 +10,12 @@ trending models from Hugging Face. **Refreshed every 12 hours** (00:00 & 12:00 U
 ## How it works
 
 ```
- Hugging Face APIs                LLM backends (3 workers)
- ─────────────────                ────────────────────────
- daily_papers  ──┐                1. Qwen4 35B A3B  (llama.cpp :8888)
+ Hugging Face APIs                LLM: Qwen4 35B A3B (llama.cpp :8888)
+ ─────────────────                ─────────────────────────────────────
+ daily_papers  ──┐                the only summarizer; extractive
  trendingScore ──┤  pipeline/update.py  →  data/newsletter.json
-                 └── fetch → summarize → rank ──  2. gemma3:27b   (Ollama)
-                     (arXiv via proxy)             3. extractive
+                 └── fetch → summarize → rank ──  summary only if :8888 is down
+                     (arXiv via proxy)
 ```
 
 1. **Fetch** — `pipeline/update.py` pulls the last 12–24 h of AI papers from
@@ -35,8 +35,7 @@ trending models from Hugging Face. **Refreshed every 12 hours** (00:00 & 12:00 U
 ```bash
 cd /home/user34/AI_papers_bank
 ./update.sh                 # full run + git push
-python3 pipeline/update.py --papers 24 --no-llm          # quick, no LLM
-python3 pipeline/update.py --summarizer gemma            # force gemma3:27b
+python3 pipeline/update.py --papers 24 --no-llm   # quick, no LLM (extractive)
 ```
 
 Logs: `pipeline/update.log`.

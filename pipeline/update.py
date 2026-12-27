@@ -6,8 +6,9 @@ Every 12 hours this script:
   1. Pulls the latest AI papers from Hugging Face's daily-papers feed
      (community-ranked, with upvotes + abstracts + arXiv ids).
   2. Pulls trending models from the Hugging Face Hub API.
-  3. Summarizes each top paper with a local LLM (Ollama / gemma3:27b),
-     falling back to an extractive summary if the LLM is unavailable.
+  3. Summarizes each top paper with Qwen4 35B A3B (llama.cpp :8888, the
+     atomic-local provider), falling back to an extractive summary only if
+     the server is unreachable.
   4. Scores & ranks papers by a "trend score" (upvotes, recency,
      discussion, hot-topic keywords).
   5. Writes data/newsletter.json + data/history.json (the web app reads these).
@@ -36,13 +37,11 @@ DATA_DIR.mkdir(exist_ok=True)
 
 HF_DAILY = "https://huggingface.co/api/daily_papers"
 HF_MODELS = "https://huggingface.co/api/models"
-OLLAMA_CHAT = "http://localhost:11434/api/chat"
-OLLAMA_MODEL = "gemma3:27b"
 
-# Primary summarizer: Qwen4 35B A3B (AtomicChat Q8_0) served by llama.cpp on
-# :8888 — the same provider that powers the OpenCode agent. baseURL/apiKey are
-# read from ~/.config/opencode/opencode.json at runtime so no secret lands in
-# the (public) repo. Env vars QWEN_BASE_URL / QWEN_API_KEY override.
+# The summarizer: Qwen4 35B A3B (AtomicChat Q8_0) served by llama.cpp on :8888
+# — the same provider that powers the OpenCode agent. baseURL/apiKey are read
+# from ~/.config/opencode/opencode.json at runtime so no secret lands in the
+# (public) repo. Env vars QWEN_BASE_URL / QWEN_API_KEY override.
 QWEN_MODEL = "qwen4-35b-a3b-uncensored"
 QWEN_FALLBACK_BASE = "http://127.0.0.1:8888/v1"
 
@@ -275,7 +274,7 @@ def qwen_summarize(title: str, abstract: str) -> dict | None:
         "model": QWEN_MODEL,
         "temperature": 0.4,
         # headroom for reasoning_content + the JSON answer (finish_reason=length
-        # used to truncate the JSON and force a gemma3 fallback)
+        # used to truncate the JSON mid-answer)
         "max_tokens": 1500,
         "response_format": {"type": "json_object"},
         "messages": [
@@ -308,45 +307,6 @@ def qwen_summarize(title: str, abstract: str) -> dict | None:
         except Exception as e:  # noqa: BLE001
             if attempt == 1:
                 print(f"  ! qwen failed for '{title[:40]}': {e}", file=sys.stderr)
-            time.sleep(2)
-    return None
-
-
-def gemma_summarize(title: str, abstract: str) -> dict | None:
-    """Fallback backend: gemma3:27b via Ollama."""
-    payload = {
-        "model": OLLAMA_MODEL,
-        "format": "json",
-        "stream": False,
-        "options": {"temperature": 0.4, "num_predict": 420},
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {
-                "role": "user",
-                "content": (
-                    f"Title: {title}\n\nAbstract:\n{abstract[:2400]}\n\n"
-                    'Return JSON: {"summary": "2-3 plain-English sentences on '
-                    'what the paper does and its main contribution", '
-                    '"why_it_matters": "1 sentence on why an AI practitioner '
-                    'should care", "tags": ["3-5 short topic tags"]}'
-                ),
-            },
-        ],
-    }
-    for attempt in range(2):
-        try:
-            r = requests.post(OLLAMA_CHAT, json=payload, timeout=180)
-            r.raise_for_status()
-            obj = parse_json_obj(r.json()["message"]["content"])
-            if obj and obj.get("summary"):
-                return {
-                    "summary": str(obj["summary"]).strip(),
-                    "why_it_matters": str(obj.get("why_it_matters", "")).strip(),
-                    "tags": [str(t).strip() for t in (obj.get("tags") or [])[:6]],
-                }
-        except Exception as e:  # noqa: BLE001
-            if attempt == 1:
-                print(f"  ! gemma failed for '{title[:40]}': {e}", file=sys.stderr)
             time.sleep(2)
     return None
 
@@ -445,9 +405,9 @@ def main() -> None:
     ap.add_argument("--models", type=int, default=12, help="trending models to include")
     ap.add_argument(
         "--summarizer",
-        choices=["auto", "qwen", "gemma", "extractive"],
-        default="auto",
-        help="auto: qwen4-35b (llama.cpp :8888) → gemma3:27b (ollama) → extractive",
+        choices=["qwen", "extractive"],
+        default="qwen",
+        help="qwen: Qwen4 35B A3B via llama.cpp :8888 (the only summarizer) · extractive: no LLM",
     )
     ap.add_argument("--no-llm", action="store_true", help="alias for --summarizer extractive")
     args = ap.parse_args()
@@ -471,23 +431,12 @@ def main() -> None:
     use_llm = not args.no_llm
     backends: list[tuple[str, object]] = []
     if use_llm:
-        if args.summarizer in ("auto", "qwen"):
-            if qwen_available():
-                backends.append(("qwen4-35b", qwen_summarize))
-            else:
-                print("  ! qwen4-35b not reachable on :8888; trying gemma3")
-        if args.summarizer in ("auto", "gemma"):
-            try:
-                r = requests.get("http://localhost:11434/api/tags", timeout=5)
-                names = [m["name"] for m in r.json().get("models", [])]
-                if any(n.startswith(OLLAMA_MODEL) for n in names):
-                    backends.append(("gemma3-27b", gemma_summarize))
-                else:
-                    print(f"  ! {OLLAMA_MODEL} not in ollama ({names})")
-            except Exception:  # noqa: BLE001
-                print("  ! ollama unreachable")
+        if qwen_available():
+            backends.append(("qwen4-35b", qwen_summarize))
+        else:
+            print("  ! qwen4-35b not reachable on :8888; extractive summaries")
     if not backends:
-        print("  ! no LLM backends available; extractive summaries")
+        print("  ! no LLM backend; extractive summaries")
 
     print(f"[3/5] summarizing {len(top)} papers (backends: {[b[0] for b in backends] or ['extractive']}) ...")
     t0 = time.time()
