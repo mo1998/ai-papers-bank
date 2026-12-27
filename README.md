@@ -10,21 +10,21 @@ trending models from Hugging Face. **Refreshed every 12 hours** (00:00 & 12:00 U
 ## How it works
 
 ```
- Hugging Face APIs                Local LLM (Ollama)
- ─────────────────                ──────────────────
- daily_papers  ──┐                gemma3:27b
+ Hugging Face APIs                LLM backends (3 workers)
+ ─────────────────                ────────────────────────
+ daily_papers  ──┐                1. Qwen4 35B A3B  (llama.cpp :8888)
  trendingScore ──┤  pipeline/update.py  →  data/newsletter.json
-                 └── fetch → summarize → rank ──  data/issues/<date>.json
-                                                data/history.json
+                 └── fetch → summarize → rank ──  2. gemma3:27b   (Ollama)
+                     (arXiv via proxy)             3. extractive
 ```
 
 1. **Fetch** — `pipeline/update.py` pulls the last 12–24 h of AI papers from
    `huggingface.co/api/daily_papers` (today + yesterday, deduped) and the top
    trending models from `huggingface.co/api/models?sort=trendingScore`.
-2. **Summarize** — each top paper's title+abstract goes to a local LLM
-   (Ollama `gemma3:27b`, 3 parallel workers) which returns a plain-English
-   summary, a "why it matters" line, and topic tags. Falls back to an
-   extractive summary if Ollama is down.
+2. **Summarize** — each top paper's title+abstract goes to an LLM backend chain
+   (3 parallel workers): **Qwen4 35B A3B Uncensored** (llama.cpp `:8888`, the
+   `atomic-local` provider — baseURL/apiKey read from the opencode config at
+   runtime) → fallback **gemma3:27b** (Ollama) → last resort: extractive summary.
 3. **Rank** — trend score (0–100) = community upvotes (45) + recency (25) +
    discussion (10) + hot-topic keyword hits (20).
 4. **Publish** — `update.sh` commits & pushes; GitHub Pages serves the site.
@@ -35,7 +35,8 @@ trending models from Hugging Face. **Refreshed every 12 hours** (00:00 & 12:00 U
 ```bash
 cd /home/user34/AI_papers_bank
 ./update.sh                 # full run + git push
-python3 pipeline/update.py --papers 24 --no-llm   # quick, no LLM
+python3 pipeline/update.py --papers 24 --no-llm          # quick, no LLM
+python3 pipeline/update.py --summarizer gemma            # force gemma3:27b
 ```
 
 Logs: `pipeline/update.log`.
