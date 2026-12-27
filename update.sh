@@ -19,6 +19,9 @@ LOG="pipeline/update.log"
     echo "[warn] pipeline exited non-zero (keeping previous data)"
   fi
 
+  # 1b. safety net: re-summarize anything not done by Qwen4 35B (no-op when clean)
+  python3 pipeline/retry_summaries.py 2>&1 | tail -3
+
   # 2. make sure the local static server is up (tunnel + tailscale serve proxy to it)
   if ! pgrep -f "http.server 3210" >/dev/null; then
     nohup python3 -m http.server 3210 --directory /home/user34/AI_papers_bank \

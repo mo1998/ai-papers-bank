@@ -44,6 +44,7 @@ HF_MODELS = "https://huggingface.co/api/models"
 # (public) repo. Env vars QWEN_BASE_URL / QWEN_API_KEY override.
 QWEN_MODEL = "qwen4-35b-a3b-uncensored"
 QWEN_FALLBACK_BASE = "http://127.0.0.1:8888/v1"
+TARGET_BACKEND = "qwen4-35b"  # the only summarizer; papers carry this in `summarizer`
 
 # arXiv API is firewalled from this box; r.jina.ai proxies it (raw XML via
 # X-Return-Format: text). If the proxy fails we simply continue with HF only.
@@ -432,7 +433,7 @@ def main() -> None:
     backends: list[tuple[str, object]] = []
     if use_llm:
         if qwen_available():
-            backends.append(("qwen4-35b", qwen_summarize))
+            backends.append((TARGET_BACKEND, qwen_summarize))
         else:
             print("  ! qwen4-35b not reachable on :8888; extractive summaries")
     if not backends:
