@@ -1,15 +1,15 @@
 [
  {
   "issue": "2026-12-28",
-  "generated_at": "2026-12-28T00:00:00.117521+00:00",
+  "generated_at": "2026-12-28T12:00:00.119642+00:00",
   "papers_summarized": 24,
-  "papers_scanned": 50,
+  "papers_scanned": 63,
   "top_titles": [
-   "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
-   "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
    "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
-   "StreamFork: Ultra-Fast Parallel Streaming Video Reasoning",
-   "Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots"
+   "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+   "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+   "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+   "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech"
   ]
  },
  {
