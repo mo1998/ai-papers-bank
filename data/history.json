@@ -1,5 +1,18 @@
 [
  {
+  "issue": "2026-12-29",
+  "generated_at": "2026-12-29T00:00:00.121649+00:00",
+  "papers_summarized": 24,
+  "papers_scanned": 69,
+  "top_titles": [
+   "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+   "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+   "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+   "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+   "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule"
+  ]
+ },
+ {
   "issue": "2026-12-28",
   "generated_at": "2026-12-28T12:00:00.119642+00:00",
   "papers_summarized": 24,

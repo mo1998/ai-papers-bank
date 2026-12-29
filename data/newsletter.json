@@ -1,14 +1,14 @@
 {
- "issue": "2026-12-28",
- "generated_at": "2026-12-28T12:00:00.119642+00:00",
- "next_issue_at": "2026-12-29T00:00:00.119642+00:00",
+ "issue": "2026-12-29",
+ "generated_at": "2026-12-29T00:00:00.121649+00:00",
+ "next_issue_at": "2026-12-29T12:00:00.121649+00:00",
  "llm": "qwen4-35b",
  "sources": {
   "papers": "huggingface.co/api/daily_papers (today + yesterday) + arXiv cs.AI/CL/LG/CV/NE/MA (via proxy)",
   "models": "huggingface.co/api/models?sort=trendingScore"
  },
  "stats": {
-  "papers_scanned": 63,
+  "papers_scanned": 69,
   "papers_summarized": 24,
   "models_tracked": 12
  },
@@ -27,21 +27,21 @@
     "Dingkang Liang",
     "Xiang Bai"
    ],
-   "upvotes": 68,
+   "upvotes": 84,
    "comments": 2,
    "published_at": "2026-12-24T00:00:00.000Z",
    "source": "huggingface",
-   "summary_text": "Uspace is a 4B multimodal LLM that does two jobs at once: it watches an incoming video stream, answers spatial questions (and decides *when* to answer), and simultaneously reconstructs the scene in 3D. Prediction heads attached to the MLLM's own hidden states decode per-frame dense depth and camera pose, so there's no separate geometry module bolted on — the language model is the reconstructor. A companion change to the vision encoder, StreamLink, gives the ViT early cross-frame temporal modeling so each frame's tokens are linked to past frames before reaching the LLM. Uspace-4B matches the dedicated streaming reconstructor CUT3R on Co3Dv2 pose accuracy, beats it on KITTI video depth, scores 74.2 on VSI-Bench (best among the spatial MLLMs compared), gets 96.1% on answer-timing accuracy in Stream3D-Bench, and runs at ~33ms per frame on one GPU. Notably, adding geometric supervision also improved spatial reasoning, not just the other way around.",
-   "why_it_matters": "It's evidence that a single MLLM can replace a two-model stack (reconstructor + reasoner) for embodied and streaming-video applications, and that geometry is a free training signal for spatial reasoning rather than a separate product.",
+   "summary_text": "Uspace is a 4B multimodal LLM that does two jobs at once: it answers spatial questions about an incoming video stream and, in the same causal forward pass, recovers per-frame dense depth and camera pose. The trick is that lightweight prediction heads read geometry directly off the MLLM's own hidden states, so there's no separate 3D reconstruction module bolted on; the LLM's representations also drive both the answers and the decision of *when* to answer as frames arrive. A companion change to the vision encoder, StreamLink, adds early temporal modeling so each frame's tokens are linked to past frames before entering the LLM (standard ViTs encode frames independently, which kills cross-frame correspondence). Results: Uspace-4B matches the dedicated streaming reconstructor CUT3R on Co3Dv2 pose accuracy, beats it on KITTI video depth, scores 74.2 on VSI-Bench (best of the spatial MLLMs compared), hits 96.1% answer-timing accuracy on Stream3D-Bench, and processes a frame in ~33 ms on one GPU. Notably, adding geometric supervision to the instruction mix improved spatial reasoning, not just geometry.",
+   "why_it_matters": "It shows that geometric grounding can be a readout from an MLLM's hidden states rather than a separate 3D subsystem, collapsing two model families into one deployable streamer at real-time latency.",
    "tags": [
     "3D reconstruction",
+    "spatial reasoning",
     "multimodal LLMs",
     "streaming video",
-    "spatial reasoning",
     "depth and pose estimation"
    ],
    "summarizer": "qwen4-35b",
-   "score": 63,
+   "score": 61,
    "url_abs": "https://arxiv.org/abs/2612.41456",
    "url_pdf": "https://arxiv.org/pdf/2612.41456",
    "url_hf": "https://huggingface.co/papers/2612.41456",
@@ -61,25 +61,87 @@
     "Peilang Zou",
     "Yansong Tang"
    ],
-   "upvotes": 25,
-   "comments": 1,
+   "upvotes": 30,
+   "comments": 2,
    "published_at": "2026-12-23T00:00:00.000Z",
    "source": "huggingface",
-   "summary_text": "Talk2Switch tackles a gap in robot task switching: users who interrupt mid-task to revise a goal with speech, where the robot has to plan from whatever physical state its previous actions left behind rather than a reset environment. The paper contributes two benchmarks — LIBERO-Goal-Switch for non-reset switching and Audio-Switch for spoken interaction — plus two new metrics: Instruction Success Rate (revised goal achieved *and* all stated execution constraints honored) and Interaction Success Rate (correct task-management actions or answers to spoken requests). On top of that sits SHINE, a multi-agent harness with role-specific wording, planning, verification, and recovery agents sharing a time-indexed scene memory that drives a VLA executor, and a recursive self-improvement loop that mines failure feedback to generate better demonstrations for fine-tuning the executor; with a fine-tuned π0.5, SHINE gains 63.83 points absolute on Instr. SR and 41.19 points over an ASR+Agent baseline on Inter. SR.",
-   "why_it_matters": "It separates two failure modes that most robot benchmarks conflate — the policy failing to act and the interaction layer failing to manage the conversation — and shows that a memory-and-verification harness plus failure-driven data collection can move both, which is a transferable recipe for any multi-agent system driving a tool that has irreversible side effects.",
+   "summary_text": "The paper tackles a gap in robot task-switching: existing VLA task-switching work assumes a scripted instruction and a reset environment, while audio-conditioned robot systems ignore interaction history and physical constraints. The authors contribute Talk2Switch, a benchmark with two parts — LIBERO-Goal-Switch (mid-episode goal revisions without resetting) and Audio-Switch (spoken interaction) — plus two metrics: Instruction Success Rate, which requires the revised goal *and* any stated execution constraints to be satisfied, and Interaction Success Rate, which scores whether the robot handles the spoken request correctly (e.g., asking for clarification, deferring, or answering). On top of this sits SHINE, a multi-agent harness that decomposes the problem into wording, planning, verification, and recovery agents sharing a time-indexed scene memory, driving a VLA executor; a recursive self-improvement loop then mines failures to generate better demonstrations for fine-tuning the executor. A fine-tuned π0.5 gains 63.83 points absolute Instr. SR on LIBERO-Goal-Switch, and SHINE gains 41.19 points absolute Inter. SR on Audio-Switch over an ASR+agent baseline.",
+   "why_it_matters": "It separates two failure modes that most robot benchmarks conflate — did the robot do the right thing, and did it handle the human's interruption correctly — which is exactly the evaluation you need when bolting speech interfaces onto VLA policies, and it shows the harness alone (before any executor fine-tuning) is worth a large chunk of the gain.",
    "tags": [
     "vision-language-action",
-    "robot manipulation",
     "task switching",
-    "speech agents",
-    "benchmark"
+    "spoken dialogue agents",
+    "robot benchmarking",
+    "multi-agent harness"
    ],
    "summarizer": "qwen4-35b",
-   "score": 50,
+   "score": 53,
    "url_abs": "https://arxiv.org/abs/2612.37610",
    "url_pdf": "https://arxiv.org/pdf/2612.37610",
    "url_hf": "https://huggingface.co/papers/2612.37610",
    "rank": 2
+  },
+  {
+   "id": "2612.37545",
+   "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+   "abstract": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning included, about 2times10^{21} FLOPs, far less than we estimate for the models we compare with. Basil uses uniform-state diffusion inside blocks of 32 tokens, a diffusion transformer whose middle layers are looped, and self-conditioning between denoising passes. After supervised fine-tuning, we post-train it with reinforcement learning, train three domain experts and merge them, rescaling each merged update so that the sum does not break the model. On four reasoning benchmarks, Basil matches diffusion models of 1.7B to 8B parameters trained with 55 to 185 times more compute, and outperforms autoregressive models of its size. Self-speculative decoders and a dedicated inference engine let it commit several tokens per forward pass: it generates about 900 tokens per second on one H200 at its best accuracy, and more than 1,400 in FP8. We describe the full recipe: the training mixtures, what each stage cost, and the role of each component.",
+   "authors": [
+    "Andrea Miele",
+    "Riccardo Tripodi",
+    "Robin Faro",
+    "Kimon Protopapas",
+    "Aurelien Lucchi",
+    "Ilija Bogunovic"
+   ],
+   "upvotes": 10,
+   "comments": 4,
+   "published_at": "2026-12-22T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "Basil 1B is a one-billion-parameter block diffusion language model for math, code and science, trained from scratch on ~89B tokens using only 1,500 H200 GPU-hours on a single node (~2e21 FLOPs for the whole pipeline, RL included). The recipe combines uniform-state diffusion over 32-token blocks, a diffusion transformer whose middle layers are looped to reuse compute, and self-conditioning between denoising passes, followed by SFT, RL, and three separately trained domain experts that get merged with rescaled updates so the combined deltas don't cancel out. On four reasoning benchmarks it matches diffusion models 1.7B-8B trained with 55-185x more compute, beats same-size autoregressive models, and with self-speculative decoding plus a custom inference engine hits ~900 tokens/sec on one H200 (>1,400 in FP8).",
+   "why_it_matters": "It's a full, cost-accounted recipe showing that a competitive reasoning model can be built and post-trained on a single node, and that diffusion LMs' parallel token commitment turns into real throughput once you actually build the inference engine for it.",
+   "tags": [
+    "diffusion language models",
+    "efficient pretraining",
+    "reinforcement learning",
+    "model merging",
+    "inference speed"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 51,
+   "url_abs": "https://arxiv.org/abs/2612.37545",
+   "url_pdf": "https://arxiv.org/pdf/2612.37545",
+   "url_hf": "https://huggingface.co/papers/2612.37545",
+   "rank": 3
+  },
+  {
+   "id": "2612.39241",
+   "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+   "abstract": "Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multiple tool calls. Existing guardrails can miss the future consequences of proposed actions, and many offer little guidance after a rejection. This leaves the model with little context for correcting its mistake, often leading to task abandonment or repeated errors. We aim to steer the model away from these failures through corrective feedback. To this end, we design a declarative policy language, write-once temporal data logic (WO-TDL), for expressing rules about the order of actions and relationships between their data values. Our design builds on the observation that important facts, such as an authenticated user identity or an order price, often remain fixed throughout a transaction. We prove that, for every WO-TDL policy, we can decide whether a proposed action preserves the possibility of a policy-compliant completion. We precompute these checks to make online monitoring efficient. When an action is rejected, our algorithms generate actionable feedback, including alternative arguments, short sequences of prerequisite actions, and explanations of when a desired action is impossible. We also extend our approach to adversarial tool responses, deciding whether the agent can guarantee a compliant ending regardless of which tool responses the environment chooses. We implement these techniques in SteerGen and evaluate it on τ^2-bench and MANTRA using frontier GPT models and an open-weight model. SteerGen improves task-completion accuracy over the strongest baseline by up to 18.4 percentage points.",
+   "authors": [
+    "Debangshu Banerjee",
+    "Hrishi Sunder",
+    "Changming Xu",
+    "Gagandeep Singh"
+   ],
+   "upvotes": 15,
+   "comments": 2,
+   "published_at": "2026-12-23T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "SteerGen is a guardrail layer for LLM agents that must obey domain policies across multi-step tool calls (support tickets, bookings), and it fixes a gap in existing guardrails: they check actions one at a time, reject them, and say nothing useful, so the model either gives up or repeats the mistake. The core idea is a declarative policy language called write-once temporal data logic (WO-TDL), which expresses rules about action ordering and relationships between data values, exploiting the fact that key facts (authenticated user, order price) are written once and never change during a transaction. That structure makes it decidable whether a proposed action still leaves the agent a path to a policy-compliant completion — checks are precomputed so online monitoring stays cheap — and when an action is rejected, the system emits corrective feedback: corrected arguments, short prerequisite action sequences, or a proof-style explanation of when the goal is simply unreachable. A further extension handles adversarial tool responses, deciding whether the agent can guarantee a compliant ending no matter what the environment returns. On τ²-bench and MANTRA with frontier GPT models and an open-weight model, it beats the strongest baseline by up to 18.4 points on task completion.",
+   "why_it_matters": "Anyone shipping a tool-using agent with business rules can turn a bare rejection into a machine-generated repair instruction, converting guardrails from a blocker into a steering signal — and the write-once constraint is what makes the whole thing computationally tractable rather than a search over futures.",
+   "tags": [
+    "agent guardrails",
+    "policy compliance",
+    "tool use",
+    "temporal logic",
+    "corrective feedback"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 46,
+   "url_abs": "https://arxiv.org/abs/2612.39241",
+   "url_pdf": "https://arxiv.org/pdf/2612.39241",
+   "url_hf": "https://huggingface.co/papers/2612.39241",
+   "rank": 4
   },
   {
    "id": "2612.34357",
@@ -93,55 +155,25 @@
     "Xiangxiang Chu",
     "Piotr Koniusz"
    ],
-   "upvotes": 49,
+   "upvotes": 53,
    "comments": 1,
    "published_at": "2026-12-21T00:00:00.000Z",
    "source": "huggingface",
-   "summary_text": "The paper identifies that Muon's learning rate doesn't behave the way you'd expect: because orthogonalized momentum fixes the norm of each update, the update length stays roughly constant while weight norms grow throughout training, so each step moves the weights by a shrinking *fraction* of their current size. The authors call this \"implicit step decay\" — an uncontrolled, weight-growth-driven decay schedule hiding inside a constant learning rate. Angle-Scheduled Muon (ASM) makes it explicit: keep Muon's orthogonalized direction, but set each update's length to a prescribed fraction of that matrix's current weight norm, so every weight matrix follows the same angular-step schedule. It's a drop-in change that only adds norm computations — no extra orthogonalization, no extra gradient evaluations — and it beats Muon and recent Muon variants on language modeling and image classification.",
-   "why_it_matters": "If you're training with Muon or one of its variants, you can get schedule control (and the accuracy that comes with it) by changing a few lines of update-norm code, with no new hyperparameter-heavy machinery or compute cost.",
+   "summary_text": "The paper identifies a mismatch in Muon: the optimizer's update norm is pinned by the learning rate and matrix shape, but the weight norms it's applied to keep growing throughout training, so the *relative* movement per step — the \"angular step\" — silently decays at a rate set by weight growth rather than by any schedule you chose. Angle-Scheduled Muon (ASM) fixes this by setting each update's length to an explicit fraction of the current weight norm, so every weight matrix follows a prescribed angular schedule instead of an accidental one. It's a drop-in change to Muon that only adds norm computations — no extra orthogonalization, no extra backward passes — and it beats Muon and recent Muon variants on language modeling and image classification benchmarks.",
+   "why_it_matters": "It hands you explicit, per-layer control over effective step size as a function of weight norm, which is usually a hidden hyperparameter in Muon runs, at essentially zero compute cost.",
    "tags": [
-    "optimizers",
     "Muon",
+    "optimizers",
     "learning-rate schedules",
     "training dynamics",
-    "LLM pretraining"
+    "LLM training"
    ],
    "summarizer": "qwen4-35b",
-   "score": 44,
+   "score": 45,
    "url_abs": "https://arxiv.org/abs/2612.34357",
    "url_pdf": "https://arxiv.org/pdf/2612.34357",
    "url_hf": "https://huggingface.co/papers/2612.34357",
-   "rank": 3
-  },
-  {
-   "id": "2612.39241",
-   "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
-   "abstract": "Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multiple tool calls. Existing guardrails can miss the future consequences of proposed actions, and many offer little guidance after a rejection. This leaves the model with little context for correcting its mistake, often leading to task abandonment or repeated errors. We aim to steer the model away from these failures through corrective feedback. To this end, we design a declarative policy language, write-once temporal data logic (WO-TDL), for expressing rules about the order of actions and relationships between their data values. Our design builds on the observation that important facts, such as an authenticated user identity or an order price, often remain fixed throughout a transaction. We prove that, for every WO-TDL policy, we can decide whether a proposed action preserves the possibility of a policy-compliant completion. We precompute these checks to make online monitoring efficient. When an action is rejected, our algorithms generate actionable feedback, including alternative arguments, short sequences of prerequisite actions, and explanations of when a desired action is impossible. We also extend our approach to adversarial tool responses, deciding whether the agent can guarantee a compliant ending regardless of which tool responses the environment chooses. We implement these techniques in SteerGen and evaluate it on τ^2-bench and MANTRA using frontier GPT models and an open-weight model. SteerGen improves task-completion accuracy over the strongest baseline by up to 18.4 percentage points.",
-   "authors": [
-    "Debangshu Banerjee",
-    "Hrishi Sunder",
-    "Changming Xu",
-    "Gagandeep Singh"
-   ],
-   "upvotes": 12,
-   "comments": 2,
-   "published_at": "2026-12-23T00:00:00.000Z",
-   "source": "huggingface",
-   "summary_text": "SteerGen turns agent guardrails from gatekeepers into coaches. The authors define WO-TDL (write-once temporal data logic), a declarative policy language for expressing rules about the order of tool calls and constraints between the data values flowing through them, exploiting the fact that key facts in a transaction — an authenticated user ID, an order price — get written once and never change. That structure lets them prove a stronger property than ordinary safety monitors: given a proposed action, decide whether it still leaves the agent *able* to reach a policy-compliant ending, not just whether it's locally legal. Precomputing these checks keeps online monitoring cheap, and when an action is rejected the system emits actionable feedback — corrected arguments, a short sequence of prerequisite actions to take first, or an explanation of why the goal is now unreachable. An extension handles adversarial tool responses, deciding whether the agent can guarantee a compliant finish no matter what the environment returns. On τ²-bench and MANTRA with frontier GPT models and an open-weight model, SteerGen beats the strongest baseline by up to 18.4 points on task completion.",
-   "why_it_matters": "The real contribution is the completability check — asking whether a rejected action still permits a valid path forward — which converts a bare \"no\" into a repair signal and attacks the failure mode where agents either give up or repeat the same mistake.",
-   "tags": [
-    "LLM agents",
-    "guardrails",
-    "policy verification",
-    "temporal logic",
-    "tool use"
-   ],
-   "summarizer": "qwen4-35b",
-   "score": 44,
-   "url_abs": "https://arxiv.org/abs/2612.39241",
-   "url_pdf": "https://arxiv.org/pdf/2612.39241",
-   "url_hf": "https://huggingface.co/papers/2612.39241",
-   "rank": 4
+   "rank": 5
   },
   {
    "id": "2612.27098",
@@ -161,25 +193,25 @@
     "Zetian Song",
     "Yuran Wang"
    ],
-   "upvotes": 8,
+   "upvotes": 12,
    "comments": 1,
    "published_at": "2026-12-21T00:00:00.000Z",
    "source": "huggingface",
-   "summary_text": "Skydive Duo bolts a speech tower onto a frozen LLM instead of forcing the LLM to ingest raw audio tokens: layer-wise low-rank additive projections act as a differentiable \"bridge\" that passes gradients back into the audio encoder while leaving the LLM's text pathway untouched, so post-trained reasoning doesn't degrade. A single frozen LLM and one shared speech tower are reused across four state-isolated lockstep streams (listen/speak, two causal histories) trained on natural two-track dialogues with silence gating, giving simultaneous full-duplex conversation. On frozen 27B and 313B MoE backbones it updates under 1% of parameters, runs 4.30x real-time, hits 160 ms first-audible latency, and cuts trainable params 44.7% via weight symmetry between the duplex streams; the same bridging trick also couples frozen Wan2.1 video diffusion to a fully frozen pi0.5 policy for a 15% error reduction on LIBERO.",
-   "why_it_matters": "It's a general recipe for adding new modalities to a frozen foundation model as trainable \"organs\" around it rather than retraining the model, which preserves reasoning ability and lets you compose frozen specialists instead of building one omnivorous model.",
+   "summary_text": "Skydive Duo attaches a lightweight speech tower to a frozen LLM through layer-wise low-rank additive projections, so audio enters and leaves the model in latent space instead of being tokenized into text or forcing the LLM's weights to be fine-tuned on speech. The same frozen LLM and speech tower are reused across four state-isolated streams that run in lockstep, letting the model listen and speak simultaneously over natural two-track dialogues (with silence gating so dead air doesn't corrupt the state), and the paper reports under 1% of parameters updated, no measurable degradation of the original text path, 4.30x real-time throughput, and 160 ms time-to-first-audio on 27B and 313B MoE backbones. The bridging trick generalizes beyond speech: the same latent-adapter recipe answers spoken queries even with the text-emission stream disabled, beats a 130B monolithic speech model, and couples a frozen Wan2.1 video diffusion model to a 100% frozen pi0.5 robot policy for a 15% error reduction on LIBERO.",
+   "why_it_matters": "It's a concrete recipe for bolting new modalities onto a post-trained LLM without retraining it, which means you can add full-duplex voice or vision to a deployed model while keeping its reasoning intact and touching less than 1% of the weights.",
    "tags": [
-    "speech-language models",
+    "multimodal LLMs",
     "full-duplex speech",
     "parameter-efficient adaptation",
-    "multimodal fusion",
+    "frozen backbone + adapters",
     "robotics / VLA"
    ],
    "summarizer": "qwen4-35b",
-   "score": 39,
+   "score": 43,
    "url_abs": "https://arxiv.org/abs/2612.27098",
    "url_pdf": "https://arxiv.org/pdf/2612.27098",
    "url_hf": "https://huggingface.co/papers/2612.27098",
-   "rank": 5
+   "rank": 6
   },
   {
    "id": "2612.37753",
@@ -192,25 +224,25 @@
     "Bobo Li",
     "Hao Fei"
    ],
-   "upvotes": 4,
+   "upvotes": 5,
    "comments": 1,
    "published_at": "2026-12-22T00:00:00.000Z",
    "source": "huggingface",
-   "summary_text": "UniVA-Skill is an open-source harness that wraps the UniVA Plan-Act agent in real video-production scaffolding: 99 Skills and 7 Pipelines over 33 media tools, exposed through one protocol that drives a coding agent, a resumable service, and a web timeline editor. Its two core ideas are Skill-to-Workflow Planning, which converts a client brief into a reviewable storyboard, then an execution contract with frozen prompts and output checks, and Approval-Bound Execution, which lets a media call run only if it matches the plan version a human actually signed off on. In two paired Seedance 2.5 comparisons the planned films hit 16/16 brief criteria versus 11/16 for direct generation and preserve pursuit across cuts, while the same records expose a defect: at 12.75 s the chase film cuts inside a camera move that both the plan and the request specify as continuous.",
-   "why_it_matters": "It is a concrete blueprint for the pattern most agentic video work is missing — a reviewable plan artifact that binds approved intent to each generation call, so craft and accountability survive across shots instead of decaying after the first prompt.",
+   "summary_text": "UniVA-Skill is an open-source harness that wraps a plan-act video agent in the scaffolding commercial video production actually requires: 99 production Skills, 7 Pipelines, and 33 media tools, all exposed through one protocol that drives a coding agent, a resumable service, and a web timeline editor. Its two core mechanisms are Skill-to-Workflow Planning, which converts a client brief into a reviewable storyboard, then an execution contract with frozen prompts and per-shot output checks, and Approval-Bound Execution, which lets a media call run only if it matches the plan version a human signed off on. In two paired Seedance 2.5 comparisons, planned films satisfied 16 of 16 brief criteria versus 11 of 16 for direct prompting, and the plans are what produced pursuit continuity across cuts and a camera move into a noodle bar; the same logs also catch a real failure, a cut at 12.75 s inside a camera move the plan and request both specified as continuous.",
+   "why_it_matters": "It is a concrete recipe for turning video generation from one-shot prompting into a versioned, auditable, human-approval-gated pipeline, and the 16/16 vs 11/16 result is the kind of evidence that plan-then-execute scaffolding beats a better prompt.",
    "tags": [
     "video generation",
-    "agent harness",
-    "planning",
+    "agents",
+    "workflow orchestration",
     "human-in-the-loop",
-    "open source"
+    "prompt planning"
    ],
    "summarizer": "qwen4-35b",
-   "score": 32,
+   "score": 34,
    "url_abs": "https://arxiv.org/abs/2612.37753",
    "url_pdf": "https://arxiv.org/pdf/2612.37753",
    "url_hf": "https://huggingface.co/papers/2612.37753",
-   "rank": 6
+   "rank": 7
   },
   {
    "id": "2612.41334",
@@ -230,57 +262,53 @@
     "Xiang Li",
     "Bingyi Jing"
    ],
-   "upvotes": 11,
-   "comments": 1,
+   "upvotes": 14,
+   "comments": 2,
    "published_at": "2026-12-24T00:00:00.000Z",
    "source": "huggingface",
-   "summary_text": "NumericBridge is an open-source framework for tracking down and fixing the numerical differences that appear when you move a large language model from a GPU stack to an NPU stack (or back) — covering inference, supervised fine-tuning, and RL, not just forward passes. The headline feature is agentic diagnosis: given one natural-language request, an agent adapts both environments, runs experiments, isolates the root cause of the divergence, implements and verifies a fix, and drafts an upstream pull request. The second half is a shared community corpus of these investigations — 1,109 documented cases, 677 issues, and 279 validated repairs as of December 2026 — with 45 pull/merge requests filed against 21 upstream projects and three merged, so later investigations (human or agent) can reuse prior measurements and fixes.",
-   "why_it_matters": "If you've ever burned a week watching loss curves or eval scores drift between GPU and NPU runs and had no idea which kernel, precision path, or reduction order was to blame, this is a pre-built diagnostic library plus an agent that can do the bisecting for you.",
+   "summary_text": "NumericBridge is an open-source framework for tracking down and fixing the numerical differences that appear when you move a model from a GPU stack to an NPU stack (or across software versions) — affecting inference outputs, SFT gradients, and RL training. The interesting part is the workflow: you hand it a natural-language request, and an agent adapts both environments, runs experiments, isolates the root cause, implements and verifies a fix, and drafts an upstream pull request. The second contribution is a shared community repository of these investigations — by December 2026 it held 1,109 documented cases, 677 issues, and 279 validated repairs, with 45 pull requests submitted to 21 upstream projects and three merged.",
+   "why_it_matters": "If you've ever burned weeks chasing a perplexity or reward-curve mismatch that only showed up on non-NVIDIA hardware, this turns that painful, undocumented debugging lore into a reusable, agent-executable knowledge base with fixes that land upstream.",
    "tags": [
     "gpu-npu-portability",
     "numerical-reproducibility",
     "agentic-debugging",
-    "llm-infra",
-    "open-source-community"
+    "training-infrastructure",
+    "open-source-benchmarks"
    ],
    "summarizer": "qwen4-35b",
-   "score": 31,
+   "score": 32,
    "url_abs": "https://arxiv.org/abs/2612.41334",
    "url_pdf": "https://arxiv.org/pdf/2612.41334",
    "url_hf": "https://huggingface.co/papers/2612.41334",
-   "rank": 7
+   "rank": 8
   },
   {
-   "id": "2612.37545",
-   "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
-   "abstract": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning included, about 2times10^{21} FLOPs, far less than we estimate for the models we compare with. Basil uses uniform-state diffusion inside blocks of 32 tokens, a diffusion transformer whose middle layers are looped, and self-conditioning between denoising passes. After supervised fine-tuning, we post-train it with reinforcement learning, train three domain experts and merge them, rescaling each merged update so that the sum does not break the model. On four reasoning benchmarks, Basil matches diffusion models of 1.7B to 8B parameters trained with 55 to 185 times more compute, and outperforms autoregressive models of its size. Self-speculative decoders and a dedicated inference engine let it commit several tokens per forward pass: it generates about 900 tokens per second on one H200 at its best accuracy, and more than 1,400 in FP8. We describe the full recipe: the training mixtures, what each stage cost, and the role of each component.",
+   "id": "2612.40707",
+   "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
+   "abstract": "Evaluating AI agents requires testing how they act in real environments, which are costly to build and verify by hand. Existing automated methods either generate static question--answer sets or rely on agents to design and check tasks from scratch, which often yields unreliable tests. We introduce BenchSage, an autonomous pipeline that turns a plain-language request into a verified agent benchmark. BenchSage distills 1167 existing benchmark papers and repositories across 15 domains into 269 reusable skills. It pairs this library with a four-role pipeline where independent agents review the plan before construction and verify the finished tasks through execution. We evaluate 14 solver models across 30 benchmarks constructed for Coding and Scientific Discovery. Baseline methods produce easy tasks where most models score above 81% and ranking reliability drops near zero. BenchSage instead achieves the highest task discrimination, split-half reliability, and LLM-judged validity. Inspecting solver trajectories on the BenchSage benchmarks further reveals where agents fail. On Coding, agents often stop as soon as existing tests pass, so their changes fail on edge cases or break existing functionality. On Scientific Discovery, scripts run cleanly, yet agents fail silently when they skip data cleaning or state conclusions that contradict their own output. We hope BenchSage makes it practical to build reliable benchmarks on demand and identify where agents fall short as they move into new domains.",
    "authors": [
-    "Andrea Miele",
-    "Riccardo Tripodi",
-    "Robin Faro",
-    "Kimon Protopapas",
-    "Aurelien Lucchi",
-    "Ilija Bogunovic"
+    "Yixuan Tang",
+    "Yi Yang"
    ],
-   "upvotes": 1,
-   "comments": 1,
-   "published_at": "2026-12-22T00:00:00.000Z",
+   "upvotes": 3,
+   "comments": 2,
+   "published_at": "2026-12-24T00:00:00.000Z",
    "source": "huggingface",
-   "summary_text": "Basil 1B is a 1B-parameter block diffusion language model trained from scratch for math, code, and science reasoning on a budget: 89B tokens, ~1,500 H200 GPU-hours, and roughly 2e21 FLOPs for the entire pipeline including reinforcement learning. Architecturally it denoises 32-token blocks with uniform noise, loops its middle transformer layers, and self-conditions between denoising passes; after SFT it gets RL, then three domain experts are trained separately and merged with rescaled updates so the combined deltas don't destroy the base model. The payoff: it matches diffusion LMs 1.7B–8B in size that reportedly used 55–185x more compute, beats autoregressive models of the same size on four reasoning benchmarks, and — thanks to self-speculative decoding and a custom inference engine — emits ~900 tokens/sec on a single H200 (1,400+ in FP8).",
-   "why_it_matters": "It's the strongest evidence yet that a competitive reasoning diffusion LM is a one-node, single-digit-thousands-of-GPU-hours project, and that diffusion's parallel decoding advantage is real once you ship an inference engine that commits multiple tokens per forward pass.",
+   "summary_text": "BenchSage is a pipeline that takes a plain-language request (\"build me a benchmark for scientific-discovery agents\") and outputs a verified, executable agent benchmark. It first distills 1,167 benchmark papers and repos across 15 domains into 269 reusable task skills, then runs a four-role pipeline in which separate agents draft the plan, get reviewed by peers before construction, and validate each finished task by actually executing it. Across 30 benchmarks in Coding and Scientific Discovery and 14 solver models, BenchSage tasks were substantially harder and more discriminating than baselines: baseline-generated tasks had most models scoring above 81% with near-zero ranking reliability, while BenchSage tasks produced the best task discrimination, split-half reliability, and LLM-judged validity.",
+   "why_it_matters": "It turns benchmark authoring from a months-long manual effort into an on-demand generation process, and the trajectory analysis it enables surfaces concrete agent failure modes — coding agents that quit as soon as the given tests pass, and discovery agents that report conclusions contradicting their own uncleaned data.",
    "tags": [
-    "diffusion language models",
-    "efficient pretraining",
-    "reinforcement learning",
-    "model merging",
-    "inference throughput"
+    "agent evaluation",
+    "benchmark generation",
+    "LLM agents",
+    "task difficulty calibration",
+    "failure-mode analysis"
    ],
    "summarizer": "qwen4-35b",
-   "score": 29,
-   "url_abs": "https://arxiv.org/abs/2612.37545",
-   "url_pdf": "https://arxiv.org/pdf/2612.37545",
-   "url_hf": "https://huggingface.co/papers/2612.37545",
-   "rank": 8
+   "score": 31,
+   "url_abs": "https://arxiv.org/abs/2612.40707",
+   "url_pdf": "https://arxiv.org/pdf/2612.40707",
+   "url_hf": "https://huggingface.co/papers/2612.40707",
+   "rank": 9
   },
   {
    "id": "2612.40783",
@@ -297,25 +325,91 @@
     "Xingsong Ye",
     "Zhineng Chen"
    ],
-   "upvotes": 7,
-   "comments": 1,
+   "upvotes": 11,
+   "comments": 2,
    "published_at": "2026-12-24T00:00:00.000Z",
    "source": "huggingface",
-   "summary_text": "Obs2Act is a memory framework for LLM-based robot manipulation agents that stores execution experience in two forms instead of one: a text memory of task strategies and a library of executable, self-checking perception tools that the agent can call to compute 3D geometry and contact criteria from vision, tactile, and force signals. A shared Blackboard logs each subtask's goal, key observations, decision, actions, and verification outcome, so the agent carries compact state cues forward rather than a growing stack of images; after each episode a retrospective pass attributes failures to either planning (→ text lessons) or local perception (→ a tool maker that writes, consolidates, or repairs tools). Over three rounds on three real-robot tasks, this yielded +40 points of success and 44.3% fewer amortized tokens per successful trial versus a text-memory-only baseline, with the Blackboard alone cutting context input tokens by over 80% while preserving failure attribution and occluded-state accuracy.",
-   "why_it_matters": "It shows that pairing symbolic strategy notes with self-verifying perception code — plus a structured handoff format that keeps context small — lets an embodied agent accumulate and transfer skills with zero policy updates, and the same trick generalizes to any long-horizon agentic system that accumulates tool and lesson memory.",
+   "summary_text": "Obs2Act is a memory architecture for LLM-based robot manipulation agents that splits accumulated execution experience into two stores that evolve together: a text memory of task-level strategies, and a library of executable, self-checking perception tools (e.g., 3D geometry and contact-criteria computations over vision, tactile, and force signals) that a separate 'tool maker' consolidates or repairs after each episode. During execution, a shared Blackboard logs only the goal, key observations, decision, actions, and verification outcome for each subtask, so the agent reasons over compact state cues instead of long multi-image histories; a post-episode retrospective then traces those records to decide whether a failure was an upstream planning error (→ text lesson) or a local perceptual defect (→ tool fix). Across three real-robot tasks, three co-evolution rounds gained 40 percentage points of success and cut amortized tokens per successful trial by 44.3% versus a text-memory-only baseline, with the Blackboard alone reducing context input tokens by over 80% and the frozen stores transferring zero-shot to unseen visuotactile tasks and adding 60 points of success for a smaller backbone (Qwen3.8 Flash Next) on contact-rich insertion.",
+   "why_it_matters": "It shows that letting an embodied agent write and repair its own perception code — rather than just narrating its trajectories in prose — buys both a large success-rate jump and a large context-cost reduction with no parameter updates, which is a reusable recipe for any long-horizon agent whose failures are perceptual as well as strategic.",
    "tags": [
-    "robotic manipulation",
+    "embodied AI",
+    "robot manipulation",
     "agent memory",
-    "tool creation",
-    "vision-language-action",
+    "tool-making agents",
     "context efficiency"
    ],
    "summarizer": "qwen4-35b",
-   "score": 27,
+   "score": 30,
    "url_abs": "https://arxiv.org/abs/2612.40783",
    "url_pdf": "https://arxiv.org/pdf/2612.40783",
    "url_hf": "https://huggingface.co/papers/2612.40783",
-   "rank": 9
+   "rank": 10
+  },
+  {
+   "id": "2612.41448",
+   "title": "Motion World Models for Robot Control",
+   "abstract": "We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and relative depth with RGB-only visual conditioning. MWMs adapt a pretrained image-text-to-video diffusion model into a Motion Dreamer. Given the current RGB observation and a language instruction, the Motion Dreamer predicts a video using view tiling to combine camera views and all three modalities in each frame. The predicted motion and geometry make future scene changes explicit, providing richer cues for robot control than RGB alone. Then a transformer Action Expert maps the Motion Dreamer's internal features to robot action chunks in one forward pass. Our joint training design makes effective use of the pretrained diffusion model, enabling adaptation with limited data and modest fine-tuning. Joint motion and depth prediction also improves the quality of predicted RGB frames. Across multiple robot learning benchmarks, MWMs achieve higher task success rates than strong baselines, including RGB-only world models. We release the code and models at https://lostxine.github.io/MWMs/.",
+   "authors": [
+    "Xiang Li",
+    "Yichi Zhang",
+    "Kanchana Ranasinghe",
+    "Ryan Burgert",
+    "Michael S. Ryoo"
+   ],
+   "upvotes": 3,
+   "comments": 1,
+   "published_at": "2026-12-24T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "MWMs is a recipe for language-conditioned robot control built on a pretrained image-text-to-video diffusion model, which they retune into a \"Motion Dreamer\" that predicts not just future RGB frames but also dense pixel motion and relative depth. The trick is view tiling: the current camera views plus the three prediction modalities are packed into a single tiled frame, so the pretrained video model can be adapted with modest fine-tuning on limited robot data instead of being rebuilt from scratch. A transformer Action Expert then reads the diffusion model's internal features and emits robot action chunks in one forward pass, and the added motion and depth signals both improve the quality of the predicted RGB and give the policy richer cues than pixels alone, beating RGB-only world-model baselines across several robot learning benchmarks.",
+   "why_it_matters": "It's a concrete demonstration that you can extract control-relevant geometry and motion out of an off-the-shelf video diffusion model by reformatting the prediction task as image tiling, and read actions directly off its internal activations — no depth sensors, no per-step search, no separate inverse dynamics module.",
+   "tags": [
+    "robot learning",
+    "world models",
+    "video diffusion",
+    "vision-language-action",
+    "motion and depth prediction"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 30,
+   "url_abs": "https://arxiv.org/abs/2612.41448",
+   "url_pdf": "https://arxiv.org/pdf/2612.41448",
+   "url_hf": "https://huggingface.co/papers/2612.41448",
+   "rank": 11
+  },
+  {
+   "id": "2612.32646",
+   "title": "Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences",
+   "abstract": "Powered by multimodal large language models, egocentric assistants on smart glasses promise to extend human memory by recalling details of daily life that people have forgotten. Yet everyday life is full of familiar routines whose details change from day to day. An assistant must distinguish these similar experiences and recall the right one when needed. Existing benchmarks rely on recorded histories, whose routines are fixed and which are costly to extend, leaving a key question open: can memory methods recognize daily routines and detect deviations as similar days accumulate? To answer it, we present EgoSandbox, a scalable framework that composes multi-day egocentric histories from existing recordings according to configurable schedules and automatically generates grounded question-answer pairs. With it, we build EgoDays, a benchmark that follows five profiles for 28 days each and contains 1,000 questions. Experiments show that the best memory method reaches only 43.4% accuracy, versus 77.7% with the evidence frames given. Further analysis reveals that memory methods struggle to identify the right day among many similar ones, even when relevant evidence is retained. We hope EgoSandbox and EgoDays open a path toward assistants that remember not only what happens every day, but also what makes each day different.",
+   "authors": [
+    "Juhyun Park",
+    "Hyunjun Jang",
+    "Seungwon Lim",
+    "Sunghwan Kim",
+    "Junhee Cho",
+    "Dongwook Choi",
+    "Minseok Kang",
+    "Dongha Lee",
+    "Jinyoung Yeo"
+   ],
+   "upvotes": 3,
+   "comments": 1,
+   "published_at": "2026-12-19T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "The paper tackles a blind spot in egocentric-assistant benchmarks: real daily life is full of near-identical routines (same commute, same kitchen, same desk) whose details shift day to day, so an assistant has to tell which day you're asking about, not just retrieve a fact. EgoSandbox is a framework that synthesizes multi-day egocentric histories by recombining existing recordings under configurable schedules and auto-generating grounded question-answer pairs, avoiding the cost of filming new histories; from it comes EgoDays, five 28-day profiles with 1,000 questions. The headline result is a large gap: the best memory method scores 43.4% while being handed the correct evidence frames scores 77.7%, and error analysis shows the bottleneck is selecting the right day among many similar ones, not storing or retrieving the evidence itself.",
+   "why_it_matters": "It isolates day-level disambiguation as the actual failure mode of current memory architectures, which means the payoff is in better indexing and temporal reasoning over episodic memories rather than bigger context windows or more aggressive retrieval.",
+   "tags": [
+    "egocentric vision",
+    "agent memory",
+    "benchmarks",
+    "multimodal LLMs",
+    "retrieval"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 30,
+   "url_abs": "https://arxiv.org/abs/2612.32646",
+   "url_pdf": "https://arxiv.org/pdf/2612.32646",
+   "url_hf": "https://huggingface.co/papers/2612.32646",
+   "rank": 12
   },
   {
    "id": "2612.40074",
@@ -326,25 +420,25 @@
     "Beomseok Lee",
     "Yong Suk Choi"
    ],
-   "upvotes": 8,
+   "upvotes": 10,
    "comments": 1,
    "published_at": "2026-12-23T00:00:00.000Z",
    "source": "huggingface",
-   "summary_text": "The authors give Qwen3-4B and Llama-3.2-3B a one-line trait (\"you love [animal]\" out of 28 animals), then ask for nothing but three-digit number continuations, and find the numbers scale with the animal's log body weight (r = 0.69 and 0.63). With no animal named, the same effect shows up across other symbol systems: huge vs. tiny things, emotions/colors/weather ordered by warmth and intensity, clothing sizes, and the first letter of DNA-like strings. The punchline is that the weight ordering is not learned from the preference — a fine-tuned preference leaves a per-animal trace but no ordering — it comes from pretrained knowledge, since animal names already sit along a small↔big axis in the models' vocabulary; that sentence moves the residual state along the axis and late layers convert it into larger numbers, via a few late attention heads in Qwen but via a mid-network signal written out by the final MLP in Llama.",
-   "why_it_matters": "It demonstrates a cheap, label-free behavioral probe: unrelated output channels (numbers, letters, sizes) leak the *content* of a trait, so you can read out what an activation or steering vector means without hand-designed probe datasets — and, conversely, that innocuous-looking outputs are a leakage surface.",
+   "summary_text": "The authors give two small models (Qwen3-4B, Llama-3.2-3B) a planted personality — they 'love' one of 28 animals — then ask only for continuations of three-digit number lists, a task with no obvious connection to animals. The numbers track the animal's log body weight (r = 0.69 and 0.63), and with the animal never named, big things push numbers up and small things push them down; the same effect orders emotions, colours and weather by warmth and intensity. The interesting part is the mechanism: the implanted preference alone gives each animal its own trace but no weight ordering, so the ordering comes from knowledge the models already had — in token space, animal names sit along a small-to-big axis between the words for small and large things. The animal sentence moves the residual state along that axis, and the last layers rotate it toward large numbers, via a handful of late attention heads in Qwen and via a mid-network signal written out by the final MLP in Llama. The same trait reappears in whatever symbols the model has: clothing sizes and the first letter of a name in DNA-like strings.",
+   "why_it_matters": "It shows a cheap, general way to read out what an internal representation or planted trait actually means — have the model emit a symbol from a different modality and look at the ordering — which is a practical probe for interpretability, activation steering, and for spotting when a system prompt or persona is leaking into unrelated outputs.",
    "tags": [
     "interpretability",
-    "probing",
-    "steering vectors",
-    "small language models",
-    "activation engineering"
+    "activation steering",
+    "representation geometry",
+    "personality/traits",
+    "small language models"
    ],
    "summarizer": "qwen4-35b",
-   "score": 25,
+   "score": 27,
    "url_abs": "https://arxiv.org/abs/2612.40074",
    "url_pdf": "https://arxiv.org/pdf/2612.40074",
    "url_hf": "https://huggingface.co/papers/2612.40074",
-   "rank": 10
+   "rank": 13
   },
   {
    "id": "2612.40750",
@@ -354,25 +448,25 @@
     "Zihao He",
     "Songhua Liu"
    ],
-   "upvotes": 1,
+   "upvotes": 2,
    "comments": 1,
    "published_at": "2026-12-24T00:00:00.000Z",
    "source": "huggingface",
-   "summary_text": "UniLatent builds a single canonical latent space that 13 different 2D and 3D image/video VAEs can map into and out of, so a latent produced by one tokenizer can be consumed by a diffusion transformer, super-resolver, or editor from a different one. The key trick is that you don't need paired data between every one of the N codecs: you only need a handful of anchor tuples per codec, then analytic phase cores, symmetric grafting, and an offline spectral pullback place each tokenizer into the shared space, giving O(N) connections instead of O(N²) pairwise bridges. Per-codec LoRA adapters folded into one frozen backbone cut storage 3.14×, and two-hop routing (codec A → canonical → codec B) matches full-budget direct bridges on unseen video while leading on editing by +7.59 dB and speeding video up to 4.12× on NPU.",
-   "why_it_matters": "It turns the VAE from a lock-in decision into a swappable component, so you can mix the best decoder, editor, and diffusion transformer without retraining or storing a separate model per tokenizer.",
+   "summary_text": "UniLatent builds a single canonical latent space that 13 different image and video VAEs (2D and 3D) can all map into and out of, so a diffusion transformer, super-resolver, or editor trained on one tokenizer's latents can consume another's without retraining. Instead of learning a bridge for every pair of VAEs (O(N²)), it anchors a subset of tokenizers to the canonical space and routes everything else through two hops, using analytic phase cores, symmetric grafting, and an offline spectral pullback to handle tokenizers never seen during training. Per-codec LoRA adapters folded into one frozen backbone cut storage 3.14×, two-hop routing matches full pairwise bridges on unseen video and beats it by 7.59 dB on leading editing, and native compositing gives up to 4.12× faster video on NPU.",
+   "why_it_matters": "It turns VAE choice from a lock-in decision into a swappable component, letting you mix the best decoder, editor, and super-resolver in one pipeline without paying for or storing a separate backbone per tokenizer.",
    "tags": [
+    "latent alignment",
     "VAE",
-    "latent diffusion",
-    "model interoperability",
     "video generation",
-    "LoRA"
+    "model interoperability",
+    "parameter-efficient adaptation"
    ],
    "summarizer": "qwen4-35b",
-   "score": 25,
+   "score": 27,
    "url_abs": "https://arxiv.org/abs/2612.40750",
    "url_pdf": "https://arxiv.org/pdf/2612.40750",
    "url_hf": "https://huggingface.co/papers/2612.40750",
-   "rank": 11
+   "rank": 14
   },
   {
    "id": "2612.35525",
@@ -389,25 +483,56 @@
     "Haibin Shen",
     "Yao Yao"
    ],
-   "upvotes": 3,
+   "upvotes": 4,
    "comments": 1,
    "published_at": "2026-12-21T00:00:00.000Z",
    "source": "huggingface",
-   "summary_text": "Causal world models (interactive, action- and camera-controlled video generation) are built on Diffusion Transformers, and quantizing them breaks down over long rollouts in a way that plain weight-activation PTQ doesn't for ordinary video diffusion. The authors pin the failure on the KV cache: each video chunk's key/value projections are quantized once at write time, then re-queried by every later chunk across many denoising steps, so small per-channel errors compound forward through the causal context. TRACER is a post-quantization calibration step that measures how much each cached K/V channel actually moves future chunks' attention outputs, then spends a fixed low-rank correction budget on the channels that matter most, fitting the correction in closed form against full-precision targets on trajectories the quantized model generated itself (two-pass recollection). Across four world models and four quantizers it improves visual quality and plausibility, reaching 30.7% lower end-to-end latency and 59% lower peak memory than BF16 at W4A8.",
-   "why_it_matters": "It shows that for autoregressive/rollout video models, quantization error should be calibrated by *downstream causal influence* rather than local reconstruction loss, which is a reusable idea for anyone shipping quantized KV caches in long-horizon interactive generation.",
+   "summary_text": "Causal world models — interactive video generators steered by camera moves and actions — are built on Diffusion Transformer backbones that are expensive to run, and while quantizing weights and activations works fine for ordinary bidirectional video diffusion, it falls apart over long rollouts. The authors trace the failure to the KV cache: in a causal model, each video chunk's K/V projections are quantized and written to the cache once, then re-queried by every later chunk across many denoising steps, so quantization error compounds forward instead of staying local. TRACER is a post-quantization calibration step that measures how much each cached K/V channel's perturbation actually moves future chunks' attention outputs, then spends a fixed low-rank correction budget on the highest-sensitivity error directions, solved in closed form against full-precision targets on the model's own quantized trajectories. Across four world models and four quantizers it improves visual quality, and under W4A8 it cuts end-to-end latency by up to 30.7% and peak memory by 59.0% versus BF16.",
+   "why_it_matters": "It's a drop-in, training-free fix that makes 4-bit KV caches viable for autoregressive video generation — the setting where quantization error accumulates over time rather than resetting per clip — which is exactly the regime interactive and agent-style world models live in.",
    "tags": [
     "quantization",
-    "world models",
-    "interactive video generation",
-    "KV cache",
-    "diffusion transformers"
+    "world-models",
+    "video-diffusion",
+    "kv-cache",
+    "post-training-calibration"
    ],
    "summarizer": "qwen4-35b",
-   "score": 23,
+   "score": 26,
    "url_abs": "https://arxiv.org/abs/2612.35525",
    "url_pdf": "https://arxiv.org/pdf/2612.35525",
    "url_hf": "https://huggingface.co/papers/2612.35525",
-   "rank": 12
+   "rank": 15
+  },
+  {
+   "id": "2612.40423",
+   "title": "Where Ribs Meet Walls: Junction Evidence for CAD Agents on Partially Scanned Thin-Walled Parts",
+   "abstract": "Coding agents can now write editable CAD programs for 3D scans, yet on thin-walled parts they get the overall shape right and the junctions wrong: where walls, ribs and bosses meet, fillets are left sharp, ribs stop short of their wall, and gussets go missing. Such errors barely change IoU or Chamfer distance, so neither the agent nor standard benchmarks see them. JunctionAgent makes the agent review its model junction by junction and gives it junction evidence for the review: a training-free tool that cuts every junction of the candidate across its seam, compares it with the scan, and returns one verdict per junction, stating where the scan cannot decide. To measure the effect we build TWJ: thin-walled parts with ground-truth junctions, a virtual scanner, and validated junction metrics. In paired tests fixed in advance, JunctionAgent makes 65% fewer junction errors than a frontier coding agent on 112 test parts (615 to 217) and raises the share of models with no junction error from 75% to 86%, at similar run time; existing reconstruction methods reach about 1%. The gain replicates on new parts and on nine part families written after the method was frozen. Controls separate the ingredients: generic measurement tools bring no detectable gain, the review removes the errors, and the evidence saves a quarter of the run time of an agent that reviews on its own. What such an agent lacks at junctions is neither skill nor tools, but a pointer to where its feedback is blind.",
+   "authors": [
+    "Shaocong Dong",
+    "Xiangjun Gao",
+    "Lihe Ding",
+    "Ping Yin",
+    "Dan Xu"
+   ],
+   "upvotes": 2,
+   "comments": 2,
+   "published_at": "2026-12-24T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "Coding agents can emit editable CAD programs that reproduce a 3D scan, but on thin-walled parts they nail the overall shape and botch the junctions — fillets left sharp, ribs that stop short of the wall they attach to, gussets that never appear — and because those errors are tiny in volume they barely move IoU or Chamfer distance, so neither the agent's own feedback nor standard benchmarks notice. JunctionAgent is a training-free review loop: it cuts every junction of the candidate model across its seam, compares that cross-section against the scan, and returns one verdict per junction, explicitly marking the cases where the scan can't settle the question. The authors also build TWJ, a benchmark of thin-walled parts with ground-truth junctions, a virtual scanner, and validated junction metrics, and show that in pre-registered paired tests the reviewed agent makes 65% fewer junction errors than a frontier coding agent (615 → 217 across 112 parts) and lifts the share of error-free models from 75% to 86% at similar runtime, with conventional reconstruction baselines near 1%; ablations show generic measurement tools alone buy nothing, the review pass is what removes the errors, and the junction evidence cuts a quarter of the runtime of an agent left to review on its own.",
+   "why_it_matters": "The takeaway generalizes beyond CAD: when an agent's aggregate metric is blind to a class of local failures, a targeted evidence tool plus an explicit review pass fixes what better tools and more skill don't — the missing ingredient is a pointer to where the feedback is blind.",
+   "tags": [
+    "scan-to-CAD",
+    "agentic workflows",
+    "verification & feedback",
+    "benchmarks",
+    "3D geometry"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 21,
+   "url_abs": "https://arxiv.org/abs/2612.40423",
+   "url_pdf": "https://arxiv.org/pdf/2612.40423",
+   "url_hf": "https://huggingface.co/papers/2612.40423",
+   "rank": 16
   },
   {
    "id": "2612.41453",
@@ -423,115 +548,21 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:52Z",
    "source": "arxiv",
-   "summary_text": "StreamFork is a dual-system architecture for streaming video assistants that must decide, at every frame update, whether to stay silent, log the moment, or answer out loud. A small 4B visual monitor scores each update without autoregressive decoding and only wakes a frozen, heavier responder when the moment actually warrants a reply; meanwhile every update is encoded exactly once into a bounded cache that all concurrent requests share, and a new attention scheme (AV-Fork Attention) gives each request a private branch that is provably equivalent to running its own separate pass. On top of that, a cumulative-sum rule plus per-episode tuning decides when to fire the first alert. The payoff is large on both axes: 41.4%–99.4% fewer calls to a OneStreamer-4B baseline across four proactive benchmarks while raising OmniMMI-PA first-alert accuracy from 50.5% to 64.0%, 3.53× lower service time per update on ProactiveVideoQA, and 8.36× faster monitoring at 16 concurrent requests.",
-   "why_it_matters": "In proactive streaming video, the bill is dominated by the constant \"is it time yet?\" polling rather than the rare actual answer, so a cheap monitor plus one shared encode per frame with mathematically exact per-request attention is the difference between a demo and a serviceable multi-user system.",
+   "summary_text": "StreamFork is a dual-system architecture for streaming video assistants that must decide, at every frame update, whether to stay silent, log an event, or answer out loud. A cheap 4B monitor scores each update without decoding and only wakes a frozen, heavier responder when an answer is actually warranted; meanwhile, every update is encoded once into a bounded cache that all concurrent requests share, and a custom \"AV-Fork Attention\" gives each request its own private branch that is mathematically identical to running a separate pass. A cumulative-sum rule plus per-episode tuning sets when the first alert fires. Reported results: 41.4%–99.4% fewer calls to OneStreamer-4B across four proactive benchmarks, OmniMMI-PA first-alert accuracy up from 50.5% to 64.0%, 3.53× lower service time per update on ProactiveVideoQA, and 8.36× faster monitoring at 16 concurrent requests.",
+   "why_it_matters": "Because in always-on video assistants the cost is dominated by waiting rather than answering, the two ideas here — a decode-free gate in front of an expensive responder and one shared encode with exact-arithmetic per-request attention branches — are drop-in wins for both latency and serving cost at concurrency.",
    "tags": [
     "streaming video",
     "efficient inference",
     "KV-cache sharing",
-    "dual-system reasoning",
+    "attention systems",
     "proactive assistants"
    ],
    "summarizer": "qwen4-35b",
-   "score": 20,
+   "score": 17,
    "url_abs": "https://arxiv.org/abs/2612.41453",
    "url_pdf": "https://arxiv.org/pdf/2612.41453",
    "url_hf": "https://huggingface.co/papers/2612.41453",
-   "rank": 13
-  },
-  {
-   "id": "2612.40423",
-   "title": "Where Ribs Meet Walls: Junction Evidence for CAD Agents on Partially Scanned Thin-Walled Parts",
-   "abstract": "Coding agents can now write editable CAD programs for 3D scans, yet on thin-walled parts they get the overall shape right and the junctions wrong: where walls, ribs and bosses meet, fillets are left sharp, ribs stop short of their wall, and gussets go missing. Such errors barely change IoU or Chamfer distance, so neither the agent nor standard benchmarks see them. JunctionAgent makes the agent review its model junction by junction and gives it junction evidence for the review: a training-free tool that cuts every junction of the candidate across its seam, compares it with the scan, and returns one verdict per junction, stating where the scan cannot decide. To measure the effect we build TWJ: thin-walled parts with ground-truth junctions, a virtual scanner, and validated junction metrics. In paired tests fixed in advance, JunctionAgent makes 65% fewer junction errors than a frontier coding agent on 112 test parts (615 to 217) and raises the share of models with no junction error from 75% to 86%, at similar run time; existing reconstruction methods reach about 1%. The gain replicates on new parts and on nine part families written after the method was frozen. Controls separate the ingredients: generic measurement tools bring no detectable gain, the review removes the errors, and the evidence saves a quarter of the run time of an agent that reviews on its own. What such an agent lacks at junctions is neither skill nor tools, but a pointer to where its feedback is blind.",
-   "authors": [
-    "Shaocong Dong",
-    "Xiangjun Gao",
-    "Lihe Ding",
-    "Ping Yin",
-    "Dan Xu"
-   ],
-   "upvotes": 1,
-   "comments": 2,
-   "published_at": "2026-12-24T00:00:00.000Z",
-   "source": "huggingface",
-   "summary_text": "Coding agents that turn 3D scans into editable CAD programs nail the overall shape but botch the joints on thin-walled parts — fillets left sharp, ribs that stop short of the wall, gussets that never appear — and because those mistakes barely move IoU or Chamfer distance, neither the agent nor its benchmarks notice. JunctionAgent is a training-free review tool: it slices the candidate model at every wall/rib/boss junction, compares each cross-section against the scan, and hands back one verdict per junction, including cases where the scan itself can't settle the question. On a new benchmark (TWJ) with ground-truth junctions and a virtual scanner, it cuts junction errors by 65% (615 to 217 across 112 parts) and raises the share of error-free models from 75% to 86% at similar runtime, with controls showing the review loop does the work, generic measurement tools add nothing, and the junction evidence trims a quarter of the runtime versus an agent reviewing on its own.",
-   "why_it_matters": "The pattern generalizes beyond CAD: when an agent's self-check is blind to a whole class of errors, a cheap domain-specific probe that points at where to look beats both more skill and more generic tools.",
-   "tags": [
-    "CAD generation",
-    "agentic feedback",
-    "3D vision",
-    "benchmarks",
-    "tool use"
-   ],
-   "summarizer": "qwen4-35b",
-   "score": 19,
-   "url_abs": "https://arxiv.org/abs/2612.40423",
-   "url_pdf": "https://arxiv.org/pdf/2612.40423",
-   "url_hf": "https://huggingface.co/papers/2612.40423",
-   "rank": 14
-  },
-  {
-   "id": "2612.40471",
-   "title": "HOI-World: Joint Video and 4D Geometry Generation for Hand-Object Interaction",
-   "abstract": "Forecasting hand-object interaction (HOI) in 4D is challenging because severe occlusion and limited HOI annotations make it difficult to learn broad interaction priors from task-specific datasets alone. Meanwhile, large-scale video generation models encode rich semantic and motion regularities, but these priors are not directly accessible for geometry-aware HOI reasoning due to a representation gap between 2D video latents and explicit 3D interaction states. We present HOI-World, which bridges this gap by extending a pretrained latent video diffusion model with a point-cloud latent branch and denoising video and geometry together in a unified latent space. We represent geometry as canonicalized 4D point clouds in which every point carries its current position, its position in the first frame, and a hand/object identity marker, enabling joint prediction of future RGB videos and aligned geometric states with built-in temporal correspondence. A lightweight post-processing stage further recovers structured interaction parameters, including rigid object motion and MANO hand parameters. Extensive experiments show that HOI-World improves contact consistency and reduces interpenetration over prior HOI motion generators. Starting from the same first frame, different prompts lead to different futures in both video and 3D.",
-   "authors": [
-    "Shaocong Dong",
-    "Lihe Ding",
-    "Feiyu Yao",
-    "Chenxiao Yang",
-    "Li Yi",
-    "Dan Xu"
-   ],
-   "upvotes": 1,
-   "comments": 1,
-   "published_at": "2026-12-24T00:00:00.000Z",
-   "source": "huggingface",
-   "summary_text": "HOI-World takes a pretrained latent video diffusion model and bolts on a point-cloud latent branch, so a single denoising pass produces both the future RGB frames and an aligned 4D geometry state of the hands and objects. The trick that makes this work is the representation: geometry is stored as canonicalized 4D point clouds where each point carries its current position, its position in the first frame, and a hand/object identity tag, which gives the model built-in temporal correspondence and lets it exploit the motion and semantic priors already baked into video models instead of learning interaction from scarce HOI-specific 4D data. A light post-processing step then fits rigid object motion and MANO hand parameters, and the result is a promptable 4D forecaster: same first frame, different text prompt, different future in both pixels and 3D, with better contact consistency and less interpenetration than prior HOI motion generators.",
-   "why_it_matters": "It's a concrete, reusable recipe for converting a 2D video diffusion prior into a geometry-aware 4D world model without needing large 4D interaction annotations, which is the main bottleneck for contact-rich hand-object reasoning in robotics, simulation, and data synthesis.",
-   "tags": [
-    "4D generation",
-    "hand-object interaction",
-    "video diffusion",
-    "point clouds",
-    "3D world models"
-   ],
-   "summarizer": "qwen4-35b",
-   "score": 18,
-   "url_abs": "https://arxiv.org/abs/2612.40471",
-   "url_pdf": "https://arxiv.org/pdf/2612.40471",
-   "url_hf": "https://huggingface.co/papers/2612.40471",
-   "rank": 15
-  },
-  {
-   "id": "2612.41448",
-   "title": "Motion World Models for Robot Control",
-   "abstract": "We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and relative depth with RGB-only visual conditioning. MWMs adapt a pretrained image-text-to-video diffusion model into a Motion Dreamer. Given the current RGB observation and a language instruction, the Motion Dreamer predicts a video using view tiling to combine camera views and all three modalities in each frame. The predicted motion and geometry make future scene changes explicit, providing richer cues for robot control than RGB alone. Then a transformer Action Expert maps the Motion Dreamer's internal features to robot action chunks in one forward pass. Our joint training design makes effective use of the pretrained diffusion model, enabling adaptation with limited data and modest fine-tuning. Joint motion and depth prediction also improves the quality of predicted RGB frames. Across multiple robot learning benchmarks, MWMs achieve higher task success rates than strong baselines, including RGB-only world models. We release the code and models at https://lostxine.github.io/MWMs/.",
-   "authors": [
-    "Xiang Li",
-    "Yichi Zhang",
-    "Kanchana Ranasinghe",
-    "Ryan Burgert",
-    "Michael S. Ryoo"
-   ],
-   "upvotes": 0,
-   "comments": 1,
-   "published_at": "2026-12-24T00:00:00.000Z",
-   "source": "huggingface",
-   "summary_text": "MWMs is a robot-control framework that turns a pretrained image-text-to-video diffusion model into a \"Motion Dreamer\": given a current RGB observation and a language instruction, it predicts not just future RGB frames but also dense pixel motion and relative depth, with multiple camera views and all three modalities packed into each frame via \"view tiling.\" A transformer Action Expert then reads the diffusion model's internal features and outputs robot action chunks in a single forward pass, avoiding the usual generate-then-decode loop. The payoff is twofold: explicit motion and geometry give the policy richer control signals than RGB alone, and the auxiliary motion/depth supervision also makes the predicted RGB frames sharper — with better task success rates than RGB-only world-model baselines across several robot learning benchmarks.",
-   "why_it_matters": "It's a concrete recipe for squeezing a pretrained video diffusion model into a visuomotor policy by adding cheap auxiliary prediction targets and reading actions off internal features, which is a transferable trick for anyone fine-tuning video models under limited robot data.",
-   "tags": [
-    "robot learning",
-    "world models",
-    "video diffusion",
-    "vision-language-action",
-    "manipulation"
-   ],
-   "summarizer": "qwen4-35b",
-   "score": 17,
-   "url_abs": "https://arxiv.org/abs/2612.41448",
-   "url_pdf": "https://arxiv.org/pdf/2612.41448",
-   "url_hf": "https://huggingface.co/papers/2612.41448",
-   "rank": 16
+   "rank": 17
   },
   {
    "id": "2612.41455",
@@ -546,21 +577,21 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:54Z",
    "source": "arxiv",
-   "summary_text": "Autoregressive world models let you walk through an environment generated from a single image, but once a chunk of video is committed to the rollout, changing it is hard — you either need a trained editor or you break the interactive loop with an offline pipeline. WorldShop sidesteps both by using the model's own context memory as the editing surface: it unprojects the overlapping stored observations into a single panorama, applies the requested edit there (text- or reference-image-guided object replacement, insertion, removal, or restyling), then writes the changes back into the latent history so the model's existing autoregressive retrieval propagates the edit into all future frames. The result is training-free, architecture-agnostic in-rollout editing that survives camera motion and revisits, hitting 97.0% local and 99.0% global edit success versus 80.0% and 38.0% for the strongest baseline.",
-   "why_it_matters": "It shows that a world model's memory bank is already a coherent, globally consistent 3D representation you can edit directly — no new model, no retraining, just a panorama round-trip — which makes interactive world editing a prompt-engineering problem rather than a training problem.",
+   "summary_text": "WorldShop adds editing to autoregressive world models — systems that turn one reference image into a navigable environment by generating new chunks of video as the camera moves — without retraining anything. The trick is to use the model's own context memory as the editing surface: overlapping stored observations are stitched into a single panorama, the user's requested change (object replacement, insertion, removal, or restyling, driven by text or a reference image) is applied there, and the result is written back into the latent history. Because the model retrieves from that same memory when generating the next chunk, edits survive camera motion and revisits instead of vanishing when you turn around. Reported edit success is 97.0% locally and 99.0% globally, versus 80.0% and 38.0% for the strongest baseline.",
+   "why_it_matters": "The 38% → 99% gap on global edit success shows that a world model's memory bank, not a separate editing model, is the right place to intervene — a reusable insight for anyone building interactive generative environments where users need to change the world, not just walk through it.",
    "tags": [
     "world models",
-    "video generation",
-    "scene editing",
-    "training-free",
-    "interactive 3D"
+    "training-free editing",
+    "context memory",
+    "interactive generation",
+    "video diffusion"
    ],
    "summarizer": "qwen4-35b",
-   "score": 13,
+   "score": 11,
    "url_abs": "https://arxiv.org/abs/2612.41455",
    "url_pdf": "https://arxiv.org/pdf/2612.41455",
    "url_hf": "https://huggingface.co/papers/2612.41455",
-   "rank": 17
+   "rank": 18
   },
   {
    "id": "2612.41450",
@@ -584,21 +615,21 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:37Z",
    "source": "arxiv",
-   "summary_text": "RSIBench asks a narrow but testable version of the recursive self-improvement question: can an agent rewrite its own scaffolding and actually get better at it? The setup freezes model weights and lets the agent edit its open-source Pi harness using trajectories from previous rounds, keeping a revision only if it scores better on training tasks, then iterating. Across 100 tasks in Terminal, Environment Learning, Software Engineering, and Science, seven models are run and — the paper's key methodological move — the final harness is scored on held-out tasks, with the gap to the initial harness defined as \"RSI lift.\" Claude Opus 5 nets +8.33pp on held-out tasks; GPT-5.5 nets +0.55pp overall and actually loses 8.33pp on held-out Science tasks despite improving on the training version, which is direct evidence that harness edits can overfit the training set the way fine-tuning does.",
-   "why_it_matters": "Harness engineering is where most agent gains are currently coming from, and RSIBench is the first benchmark to check whether an agent's self-authored harness edits generalize or just memorize the training tasks — a distinction that matters for anyone shipping self-tuning agent scaffolds.",
+   "summary_text": "RSIBench asks a narrow but concrete question: can a coding agent rewrite its own scaffolding and actually get better at it? An agent works through tasks using an open-source harness called Pi, then inspects its own task trajectories and proposes edits to that harness — context management, tool definitions, feedback loops — while the model's weights stay frozen. Revisions are accepted greedily if they improve scores on training tasks, and the winning harness is then scored on held-out tasks, giving a single number the authors call RSI lift. Across 100 tasks in Terminal, Environment Learning, Software Engineering, and Science and seven models, the results are model-dependent: Claude Opus 5 gains +8.33pp on held-out tasks, while GPT-5.5 gains only +0.55pp overall and actually loses 8.33pp on held-out tasks despite improving on Science training tasks.",
+   "why_it_matters": "The GPT-5.5 result is the useful one — it shows that harness self-improvement can overfit to the training tasks it was tuned on, so anyone shipping an auto-tuned agent scaffold needs held-out evaluation before believing the gains are real.",
    "tags": [
-    "recursive self-improvement",
+    "self-improving agents",
     "agent harnesses",
     "benchmarks",
-    "held-out generalization",
-    "prompt/scaffold optimization"
+    "prompt/context optimization",
+    "generalization"
    ],
    "summarizer": "qwen4-35b",
-   "score": 13,
+   "score": 11,
    "url_abs": "https://arxiv.org/abs/2612.41450",
    "url_pdf": "https://arxiv.org/pdf/2612.41450",
    "url_hf": "https://huggingface.co/papers/2612.41450",
-   "rank": 18
+   "rank": 19
   },
   {
    "id": "2612.41447",
@@ -621,54 +652,20 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:21Z",
    "source": "arxiv",
-   "summary_text": "This paper argues that a world model's causal state should live in text rather than pixels, and builds an architecture to test that claim. Every few frames, a language model generates the next \"dense state\" — a maximally detailed text description of the scene — and a flow-matching video generator acts purely as a renderer for whatever the text fails to specify. The two components share attention over the interleaved text-video history and are trained jointly, which the authors call pushing \"language centricity\" along both granularity (many text tokens per frame, updated frequently) and integration (tight coupling instead of language as a one-shot prompt). On the two failure modes that matter for world models — drift over long rollouts and forgetting what happened earlier — this design substantially outperforms video-first baselines.",
-   "why_it_matters": "It offers a concrete recipe for making long-horizon world models stable and memoryful by treating the video generator as a display layer over a text state, which is far cheaper to update and reason about than a growing latent video buffer.",
+   "summary_text": "This paper argues that a world model's state should live in text, not pixels. The authors define two axes of \"language centricity\" — granularity (how many text tokens per frame, how often text updates) and integration (how tightly the language model and video generator are coupled) — and push both to the limit: every few frames a language model writes the next \"dense state,\" a maximal fine-grained description of the scene, and a flow-matching video generator is demoted to a renderer that only fills in what the text left out. The two components share attention over an interleaved text-video history and are trained jointly rather than bolted together, and the design substantially improves the two things world models are actually judged on: rollout stability (less drift over long horizons) and memory.",
+   "why_it_matters": "It reframes video world modeling as a text-state problem with a video decoder attached, which is a concrete architectural recipe — joint training, shared attention over interleaved history, dense per-few-frames text updates — for beating the drift and memory limits that plague pixel-state rollouts.",
    "tags": [
     "world models",
     "video generation",
-    "language models",
-    "long-horizon rollout",
-    "multimodal architectures"
+    "multimodal LLMs",
+    "rollout stability",
+    "flow matching"
    ],
    "summarizer": "qwen4-35b",
-   "score": 13,
+   "score": 11,
    "url_abs": "https://arxiv.org/abs/2612.41447",
    "url_pdf": "https://arxiv.org/pdf/2612.41447",
    "url_hf": "https://huggingface.co/papers/2612.41447",
-   "rank": 19
-  },
-  {
-   "id": "2612.41441",
-   "title": "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
-   "abstract": "Camera redirection aims to replay a monocular source video along a target trajectory. Recent video models generate plausible redirected videos, but evaluations miss clear failures. A generated video may ignore the trajectory, distort the moving subject, or misplace it in the target view. Reliable evaluation needs references along the trajectory, yet existing sources are limited. Synthetic data has a domain gap, multi-camera capture covers only recorded views, and most internet videos come from a single camera. As a result, evaluations on real videos rely on realism or semantic metrics, which do not measure camera following or subject preservation. To tackle this, we introduce RetakeBench, an object-centric benchmark for evaluating camera redirection of real dynamic videos under extreme viewpoint changes. Its training-free pipeline builds pseudo-4D ground truth by reconstructing each source video as a 4D scene and completing the moving subject, so the same dynamics can be retaken along multiple trajectories. Based on this ground truth, we measure camera accuracy and propose object fidelity. On 83 cases and seven models, CLIP, FID/FVD, and VBench often reward videos that miss the trajectory or break the subject, whereas our metrics agree with human judgment.",
-   "authors": [
-    "Wei Cao",
-    "Hao Zhang",
-    "Jiapeng Tang",
-    "Yuxuan Xue",
-    "Yulun Wu",
-    "Yingying Li",
-    "Ning Yu",
-    "Yaoyao Liu"
-   ],
-   "upvotes": 0,
-   "comments": 0,
-   "published_at": "2026-12-24T18:58:34Z",
-   "source": "arxiv",
-   "summary_text": "The paper tackles evaluation for camera redirection — taking a single-camera video and re-rendering it along a new camera trajectory, including extreme viewpoint changes. The problem is that nobody has ground truth: synthetic renders have a domain gap, multi-camera rigs only cover recorded views, and internet video is one camera. RetakeBench builds pseudo-4D ground truth with a training-free pipeline that reconstructs each source video as a 4D scene and completes the moving subject, so the same dynamics can be re-rendered from any trajectory; on top of that it scores camera accuracy and a new object fidelity metric. Across 83 cases and seven models, the standard metrics (CLIP score, FID/FVD, VBench) frequently reward videos that ignore the requested trajectory or mangle the subject, while the proposed metrics track human judgment.",
-   "why_it_matters": "If you're building or selecting a camera-controllable video model, this shows your current eval suite can rank a trajectory-ignoring, subject-melting video above a correct one — and gives you a recipe for fixing it.",
-   "tags": [
-    "video generation",
-    "novel view synthesis",
-    "camera control",
-    "benchmarks",
-    "evaluation metrics"
-   ],
-   "summarizer": "qwen4-35b",
-   "score": 13,
-   "url_abs": "https://arxiv.org/abs/2612.41441",
-   "url_pdf": "https://arxiv.org/pdf/2612.41441",
-   "url_hf": "https://huggingface.co/papers/2612.41441",
    "rank": 20
   },
   {
@@ -687,17 +684,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:57Z",
    "source": "arxiv",
-   "summary_text": "A survey that asks a blunt question: now that multimodal foundation models can answer questions about objects and their relations straight from pixels, when is an explicit scene graph actually worth building? The authors organize scene graphs across images, text, video, 3D scenes, and 4D sequences, then evaluate each downstream task by \"state sufficiency\" — does the graph retain everything the task needs? Their verdict is conditional rather than triumphant: in the few controlled comparisons, a model reading a scene graph scores worse than one reading the raw input, object states for manipulation still come from human annotation or simulators rather than being predicted, and no system yet learns how its own self-estimated graph changes under its own actions. The case for keeping scene graphs is that they are independently checkable, queryable over time, editable, and reusable across tasks — not that they are more informative than the input.",
-   "why_it_matters": "It gives practitioners a concrete decision rule and a map of the open problems (cross-view entity association, state updates, and the absence of any evaluation protocol for graph consistency or update correctness) for anyone tempted to bolt a scene graph onto a VLM pipeline.",
+   "summary_text": "A survey that asks a blunt question: now that multimodal foundation models can answer questions about objects and their relations straight from pixels, when is an explicit scene graph actually worth building? The authors organize scene graphs across images, text, video, 3D scenes, and 4D sequences, and evaluate each downstream task by \"state sufficiency\" — whether the graph retains everything the task needs. The verdict is split: controlled comparisons show graphs help retrieval, QA, generation, and simulated navigation, but a model reading only the graph scores below one reading raw input, entity tracking across observations and state updates under an agent's own actions remain unsolved, and current metrics only measure agreement with sparse human annotation. Their conclusion: maintain explicit graphs when content must be independently verifiable, queried over time, edited, or reused across tasks.",
+   "why_it_matters": "It gives practitioners a concrete decision rule for when to pay the cost of building and maintaining a scene graph — and documents that the biggest gaps (self-predicted state updates, cross-view consistency metrics) are open research problems rather than solved engineering.",
    "tags": [
     "scene graphs",
     "survey",
     "3D/4D scene understanding",
-    "embodied AI",
+    "embodied agents",
     "evaluation"
    ],
    "summarizer": "qwen4-35b",
-   "score": 6,
+   "score": 4,
    "url_abs": "https://arxiv.org/abs/2612.41457",
    "url_pdf": "https://arxiv.org/pdf/2612.41457",
    "url_hf": "https://huggingface.co/papers/2612.41457",
@@ -722,17 +719,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:52Z",
    "source": "arxiv",
-   "summary_text": "The paper runs a rare apples-to-apples fight between two robot policy families: a vision-language-action model (Q-VLA, built on Qwen3-VL-8B) and a world action model (W-WAM, built on the Wan2.2-TI2V-5B video generator plus its frozen 5.7B T5 text encoder), each paired with an identically designed 638M flow-matching action expert and trained on the same demonstrations and schedule. Crucially, W-WAM only predicts future frames during training, so at inference both policies emit actions from the current observation alone — no video generation in the loop, no extra latency. W-WAM wins 62 of 114 tasks with 20 ties and higher aggregate success on LIBERO, RoboTwin, and RoboCasa, and the margin widens under perturbation (1.05 points on LIBERO to 6.43 and 9.08 on LIBERO-Plus and LIBERO-Pro), on real robots (78% vs 72% clean, 40% vs 26.67% with distractors), and as data grows; an ablation shows the entire advantage comes from the video supervision, since removing it makes W-WAM lose in all six settings.",
-   "why_it_matters": "It isolates video prediction as the actual source of the world-model advantage — and shows that advantage is mostly a training-time signal you get for free, since the best-performing variant still runs inference like a plain VLA.",
+   "summary_text": "The usual VLA-vs-world-action-model comparisons are confounded — different backbones, different action heads, different data — so this paper rebuilds both from scratch under one protocol: a Qwen3-VL-8B vision-language backbone (Q-VLA) and a Wan2.2-TI2V-5B video-generation backbone (W-WAM), each paired with its own identically designed 638M flow-matching action expert, trained on the same demonstrations and schedule. Crucially, W-WAM only predicts future frames during training, so at inference both policies emit actions from the current observation alone — no extra latency or compute. W-WAM wins 62 of 114 tasks (20 ties) and has higher overall success on LIBERO, RoboTwin, and RoboCasa, with the gap widening sharply under perturbation (1.05pp → 6.43 and 9.08) and with more data, and an ablation shows the entire advantage is attributable to video supervision: drop it and W-WAM loses in all six settings.",
+   "why_it_matters": "It isolates video prediction as the actual source of the gain — not a bigger or better backbone — and shows that benefit is free at inference time since the world model is only a training objective, while also making the policy markedly more robust to distractors and perturbations.",
    "tags": [
     "vision-language-action",
     "world models",
     "robot manipulation",
     "video prediction",
-    "controlled benchmark"
+    "controlled ablation"
    ],
    "summarizer": "qwen4-35b",
-   "score": 6,
+   "score": 4,
    "url_abs": "https://arxiv.org/abs/2612.41454",
    "url_pdf": "https://arxiv.org/pdf/2612.41454",
    "url_hf": "https://huggingface.co/papers/2612.41454",
@@ -752,17 +749,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:34Z",
    "source": "arxiv",
-   "summary_text": "RGBX-SR takes low-resolution intrinsic images — depth, surface normals, albedo, irradiance — and upsamples/restores them using a high-resolution RGB photo of the same scene as guidance. The core problem is that RGB edges and intrinsic edges don't line up: albedo changes where lighting doesn't, normals jump where depth is smooth, and vice versa, so naively transferring high-frequency detail from RGB smears structure. The fix is a single model trained jointly across intrinsic modalities (sharing scene information while learning each one's distinct relationship to RGB), plus multi-task boundary supervision that teaches it which discontinuities are intrinsic-specific. Built on a pretrained flow-based image prior, it trains in two stages: conditional flow matching to adapt to intrinsic reconstruction, then distillation into a deterministic single-step refiner, so inference doesn't need iterative sampling.",
-   "why_it_matters": "It turns cheap low-res intrinsic predictions from any existing estimator into sharp, edge-correct high-res maps in a single forward pass — a drop-in quality upgrade for downstream relighting, editing, and 3D pipelines, and a clean example of distilling a flow-matching prior into a one-step refiner.",
+   "summary_text": "RGBX-SR upsamples low-resolution intrinsic images — depth, surface normals, albedo, irradiance — using a high-resolution RGB photo of the same scene as guidance. The core problem is that RGB edges are not intrinsic-map edges: an albedo boundary (color change) may be invisible in geometry, and a shading edge may be pure illumination, so naively transferring high-frequency detail from RGB injects the wrong structure. The fix is a single multi-modality model that shares scene information across intrinsic channels while learning each one's distinct relationship to RGB, plus multi-task boundary supervision that labels which kind of discontinuity is which. Built on a pretrained flow-based image prior, it trains in two stages: conditional flow matching to adapt to intrinsic reconstruction, then a deterministic single-step refinement pass, so inference doesn't require iterative sampling.",
+   "why_it_matters": "It turns cheap low-res intrinsic predictions from any existing decomposition model into high-res ones using RGB you already have, and the two-stage flow-matching-then-distill recipe is a reusable template for turning any iterative generative prior into a one-step restorer.",
    "tags": [
     "intrinsic images",
     "super-resolution",
     "flow matching",
-    "diffusion priors",
-    "multi-task learning"
+    "multi-task learning",
+    "diffusion priors"
    ],
    "summarizer": "qwen4-35b",
-   "score": 6,
+   "score": 4,
    "url_abs": "https://arxiv.org/abs/2612.41449",
    "url_pdf": "https://arxiv.org/pdf/2612.41449",
    "url_hf": "https://huggingface.co/papers/2612.41449",
@@ -788,17 +785,17 @@
    "comments": 0,
    "published_at": "2026-12-24T18:59:08Z",
    "source": "arxiv",
-   "summary_text": "PixRenderer is a 5B-parameter streaming generative renderer that takes the rough output of a game engine or simulator — a depth map, segmentation, or even a few coarse boxes — and turns it into photorealistic video, chunk by chunk, with no 3D VAE anywhere in the inference path. The VAE is replaced on both ends: on input, structure is learned from references whose colors are randomly perturbed, encoded once, and reused across all denoising steps, with a user-set adherence knob controlling how strictly each reference is followed (and it survives distillation down to four steps); on output, a Feature-Coupled Streaming Decoder maps the frozen backbone's internal features straight to pixels with 2D convolutions and fuses them across time to keep motion coherent. The result matches an otherwise identical VAE-based model in quality while running 2x faster on one GPU, using roughly half the peak memory, responding 2.3x sooner to the first chunk, and hitting 25.65 FPS on two workstation GPUs.",
-   "why_it_matters": "It shows that the 3D VAE in video diffusion renderers is a net liability — it can cost more time to decode a chunk than the few-step denoiser takes to produce it, and it bleeds the reference's colors into the output — so ripping it out buys real-time interactive neural rendering without a quality or controllability tax.",
+   "summary_text": "PixRenderer is a 5B-parameter model that takes the cheap, ugly output of a game engine or simulator — depth maps, segmentation, or even a few coarse boxes — and turns it into photorealistic video, chunk by chunk, while the simulation is still running. Its contribution is deleting the 3D VAE that every current generative reference renderer carries on both ends: on the input side, VAE-Free In-Context Structure Conditioning encodes the reference's geometry once (with colors randomly perturbed so the model learns structure rather than palette) and reuses it across all denoising steps, with a user-adjustable adherence knob that still works after distillation down to four steps; on the output side, a Feature-Coupled Streaming Decoder skips the VAE decoder entirely and uses 2D convolutions to map the frozen backbone's internal features straight to pixels, fusing them across time to avoid flicker. The result matches an otherwise identical VAE-based model in quality while running 2x faster on one GPU, using roughly half the peak memory, and responding 2.3x sooner to a new chunk — hitting 25.65 FPS across two workstation GPUs.",
+   "why_it_matters": "It shows the 3D VAE in video diffusion models is often pure overhead — the backbone's own features are already good enough to decode from — which is a transferable architectural lesson for anyone building interactive or streaming video generation, not just this niche.",
    "tags": [
-    "video diffusion",
-    "streaming generation",
-    "VAE-free",
-    "controllable generation",
-    "real-time inference"
+    "video generation",
+    "streaming inference",
+    "VAE-free decoding",
+    "controllable synthesis",
+    "real-time rendering"
    ],
    "summarizer": "qwen4-35b",
-   "score": 6,
+   "score": 4,
    "url_abs": "https://arxiv.org/abs/2612.41443",
    "url_pdf": "https://arxiv.org/pdf/2612.41443",
    "url_hf": "https://huggingface.co/papers/2612.41443",
@@ -809,7 +806,7 @@
   {
    "id": "2612.41456",
    "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
-   "upvotes": 68,
+   "upvotes": 84,
    "comments": 2,
    "published_at": "2026-12-24T00:00:00.000Z",
    "url_abs": "https://arxiv.org/abs/2612.41456",
@@ -818,7 +815,7 @@
   {
    "id": "2612.34357",
    "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
-   "upvotes": 49,
+   "upvotes": 53,
    "comments": 1,
    "published_at": "2026-12-21T00:00:00.000Z",
    "url_abs": "https://arxiv.org/abs/2612.34357",
@@ -827,8 +824,8 @@
   {
    "id": "2612.37610",
    "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
-   "upvotes": 25,
-   "comments": 1,
+   "upvotes": 30,
+   "comments": 2,
    "published_at": "2026-12-23T00:00:00.000Z",
    "url_abs": "https://arxiv.org/abs/2612.37610",
    "url_hf": "https://huggingface.co/papers/2612.37610"
@@ -836,7 +833,7 @@
   {
    "id": "2612.39241",
    "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
-   "upvotes": 12,
+   "upvotes": 15,
    "comments": 2,
    "published_at": "2026-12-23T00:00:00.000Z",
    "url_abs": "https://arxiv.org/abs/2612.39241",
@@ -845,25 +842,16 @@
   {
    "id": "2612.41334",
    "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
-   "upvotes": 11,
-   "comments": 1,
+   "upvotes": 14,
+   "comments": 2,
    "published_at": "2026-12-24T00:00:00.000Z",
    "url_abs": "https://arxiv.org/abs/2612.41334",
    "url_hf": "https://huggingface.co/papers/2612.41334"
   },
   {
-   "id": "2612.40074",
-   "title": "Love an Elephant, Write Larger Numbers: Subliminal Traces Carry the Meaning of a Trait",
-   "upvotes": 8,
-   "comments": 1,
-   "published_at": "2026-12-23T00:00:00.000Z",
-   "url_abs": "https://arxiv.org/abs/2612.40074",
-   "url_hf": "https://huggingface.co/papers/2612.40074"
-  },
-  {
    "id": "2612.27098",
    "title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
-   "upvotes": 8,
+   "upvotes": 12,
    "comments": 1,
    "published_at": "2026-12-21T00:00:00.000Z",
    "url_abs": "https://arxiv.org/abs/2612.27098",
@@ -872,16 +860,34 @@
   {
    "id": "2612.40783",
    "title": "Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback",
-   "upvotes": 7,
-   "comments": 1,
+   "upvotes": 11,
+   "comments": 2,
    "published_at": "2026-12-24T00:00:00.000Z",
    "url_abs": "https://arxiv.org/abs/2612.40783",
    "url_hf": "https://huggingface.co/papers/2612.40783"
   },
   {
+   "id": "2612.40074",
+   "title": "Love an Elephant, Write Larger Numbers: Subliminal Traces Carry the Meaning of a Trait",
+   "upvotes": 10,
+   "comments": 1,
+   "published_at": "2026-12-23T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.40074",
+   "url_hf": "https://huggingface.co/papers/2612.40074"
+  },
+  {
+   "id": "2612.37545",
+   "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+   "upvotes": 10,
+   "comments": 4,
+   "published_at": "2026-12-22T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.37545",
+   "url_hf": "https://huggingface.co/papers/2612.37545"
+  },
+  {
    "id": "2612.37753",
    "title": "UniVA-Skill: A Full-Stack Agent Harness for Video Production Automation",
-   "upvotes": 4,
+   "upvotes": 5,
    "comments": 1,
    "published_at": "2026-12-22T00:00:00.000Z",
    "url_abs": "https://arxiv.org/abs/2612.37753",
@@ -890,16 +896,43 @@
   {
    "id": "2612.35525",
    "title": "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models",
-   "upvotes": 3,
+   "upvotes": 4,
    "comments": 1,
    "published_at": "2026-12-21T00:00:00.000Z",
    "url_abs": "https://arxiv.org/abs/2612.35525",
    "url_hf": "https://huggingface.co/papers/2612.35525"
   },
   {
+   "id": "2612.40707",
+   "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
+   "upvotes": 3,
+   "comments": 2,
+   "published_at": "2026-12-24T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.40707",
+   "url_hf": "https://huggingface.co/papers/2612.40707"
+  },
+  {
+   "id": "2612.41448",
+   "title": "Motion World Models for Robot Control",
+   "upvotes": 3,
+   "comments": 1,
+   "published_at": "2026-12-24T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.41448",
+   "url_hf": "https://huggingface.co/papers/2612.41448"
+  },
+  {
+   "id": "2612.32646",
+   "title": "Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences",
+   "upvotes": 3,
+   "comments": 1,
+   "published_at": "2026-12-19T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.32646",
+   "url_hf": "https://huggingface.co/papers/2612.32646"
+  },
+  {
    "id": "2612.40750",
    "title": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
-   "upvotes": 1,
+   "upvotes": 2,
    "comments": 1,
    "published_at": "2026-12-24T00:00:00.000Z",
    "url_abs": "https://arxiv.org/abs/2612.40750",
@@ -908,7 +941,7 @@
   {
    "id": "2612.40423",
    "title": "Where Ribs Meet Walls: Junction Evidence for CAD Agents on Partially Scanned Thin-Walled Parts",
-   "upvotes": 1,
+   "upvotes": 2,
    "comments": 2,
    "published_at": "2026-12-24T00:00:00.000Z",
    "url_abs": "https://arxiv.org/abs/2612.40423",
@@ -917,20 +950,38 @@
   {
    "id": "2612.40471",
    "title": "HOI-World: Joint Video and 4D Geometry Generation for Hand-Object Interaction",
-   "upvotes": 1,
+   "upvotes": 2,
    "comments": 1,
    "published_at": "2026-12-24T00:00:00.000Z",
    "url_abs": "https://arxiv.org/abs/2612.40471",
    "url_hf": "https://huggingface.co/papers/2612.40471"
   },
   {
-   "id": "2612.37545",
-   "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+   "id": "2612.40160",
+   "title": "Product Error Networks: A Deep Learning Framework for Probabilistic Bias Correction of Radar Rainfall Errors across CONUS",
    "upvotes": 1,
    "comments": 1,
-   "published_at": "2026-12-22T00:00:00.000Z",
-   "url_abs": "https://arxiv.org/abs/2612.37545",
-   "url_hf": "https://huggingface.co/papers/2612.37545"
+   "published_at": "2026-12-24T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.40160",
+   "url_hf": "https://huggingface.co/papers/2612.40160"
+  },
+  {
+   "id": "2612.38166",
+   "title": "AF-JEV: Audio-Faithful JEV Models That Keep Listening as They Learn New Skills",
+   "upvotes": 1,
+   "comments": 1,
+   "published_at": "2026-12-23T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.38166",
+   "url_hf": "https://huggingface.co/papers/2612.38166"
+  },
+  {
+   "id": "2612.27322",
+   "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
+   "upvotes": 1,
+   "comments": 1,
+   "published_at": "2026-12-16T16:47:52.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.27322",
+   "url_hf": "https://huggingface.co/papers/2612.27322"
   },
   {
    "id": "2612.41457",
@@ -1365,21 +1416,21 @@
    "url_hf": "https://huggingface.co/papers/2612.41297"
   },
   {
-   "id": "2612.41448",
-   "title": "Motion World Models for Robot Control",
+   "id": "2612.40950",
+   "title": "SIFT-4D: Learning Selective Transfer for Feed-forward 4D Reconstruction and Tracking in Real-world Videos",
    "upvotes": 0,
    "comments": 1,
    "published_at": "2026-12-24T00:00:00.000Z",
-   "url_abs": "https://arxiv.org/abs/2612.41448",
-   "url_hf": "https://huggingface.co/papers/2612.41448"
+   "url_abs": "https://arxiv.org/abs/2612.40950",
+   "url_hf": "https://huggingface.co/papers/2612.40950"
   }
  ],
  "trending_models": [
   {
    "id": "zai-org/GLM-5.4",
-   "likes": 1128,
-   "downloads": 14124,
-   "trending_score": 915,
+   "likes": 1199,
+   "downloads": 16497,
+   "trending_score": 953,
    "pipeline_tag": "text-generation",
    "tags": [
     "transformers",
@@ -1395,29 +1446,10 @@
    "url": "https://huggingface.co/zai-org/GLM-5.4"
   },
   {
-   "id": "meta-models/Muse-Glimmer-1.5-30B",
-   "likes": 2232,
-   "downloads": 83905,
-   "trending_score": 730,
-   "pipeline_tag": "image-text-to-text",
-   "tags": [
-    "transformers",
-    "safetensors",
-    "muse_glimmer",
-    "image-text-to-text",
-    "conversational",
-    "arxiv:2504.13181",
-    "arxiv:2609.19969",
-    "license:apache-2.0"
-   ],
-   "created_at": "2026-12-10T21:32:05.000Z",
-   "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
-  },
-  {
    "id": "TelegramMessenger/TinyASR",
-   "likes": 847,
+   "likes": 1102,
    "downloads": 0,
-   "trending_score": 657,
+   "trending_score": 859,
    "pipeline_tag": "automatic-speech-recognition",
    "tags": [
     "tinyasr",
@@ -1433,29 +1465,29 @@
    "url": "https://huggingface.co/TelegramMessenger/TinyASR"
   },
   {
-   "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-   "likes": 3001,
-   "downloads": 52407,
-   "trending_score": 653,
+   "id": "meta-models/Muse-Glimmer-1.5-30B",
+   "likes": 2283,
+   "downloads": 90848,
+   "trending_score": 678,
    "pipeline_tag": "image-text-to-text",
    "tags": [
-    "vLLM",
-    "conversational",
+    "transformers",
+    "safetensors",
+    "muse_glimmer",
     "image-text-to-text",
-    "en",
-    "fr",
-    "de",
-    "es",
-    "pt"
+    "conversational",
+    "arxiv:2504.13181",
+    "arxiv:2609.19969",
+    "license:apache-2.0"
    ],
-   "created_at": "2026-12-16T13:29:19.000Z",
-   "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+   "created_at": "2026-12-10T21:32:05.000Z",
+   "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
   },
   {
    "id": "Qwen/Qwen4-35B-A3B",
-   "likes": 12041,
-   "downloads": 567520,
-   "trending_score": 604,
+   "likes": 12137,
+   "downloads": 582664,
+   "trending_score": 590,
    "pipeline_tag": "image-text-to-text",
    "tags": [
     "transformers",
@@ -1471,10 +1503,29 @@
    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
   },
   {
+   "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "likes": 3066,
+   "downloads": 55069,
+   "trending_score": 589,
+   "pipeline_tag": "image-text-to-text",
+   "tags": [
+    "vLLM",
+    "conversational",
+    "image-text-to-text",
+    "en",
+    "fr",
+    "de",
+    "es",
+    "pt"
+   ],
+   "created_at": "2026-12-16T13:29:19.000Z",
+   "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+  },
+  {
    "id": "FermionResearch/Neutrino-2",
-   "likes": 661,
-   "downloads": 12050,
-   "trending_score": 549,
+   "likes": 703,
+   "downloads": 14797,
+   "trending_score": 574,
    "pipeline_tag": "text-generation",
    "tags": [
     "neutrino2",
@@ -1491,9 +1542,9 @@
   },
   {
    "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-   "likes": 5366,
-   "downloads": 235891,
-   "trending_score": 499,
+   "likes": 5426,
+   "downloads": 246100,
+   "trending_score": 471,
    "pipeline_tag": "image-text-to-text",
    "tags": [
     "transformers",
@@ -1509,48 +1560,10 @@
    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
   },
   {
-   "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-   "likes": 1245,
-   "downloads": 22136,
-   "trending_score": 398,
-   "pipeline_tag": "text-generation",
-   "tags": [
-    "transformers",
-    "safetensors",
-    "nemotron_h",
-    "text-generation",
-    "nvidia",
-    "nemotron-labs-cascade-3",
-    "mixture-of-experts",
-    "reasoning"
-   ],
-   "created_at": "2026-12-18T05:31:50.000Z",
-   "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
-  },
-  {
-   "id": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
-   "likes": 608,
-   "downloads": 1166392,
-   "trending_score": 397,
-   "pipeline_tag": "image-text-to-text",
-   "tags": [
-    "gguf",
-    "gsq",
-    "rco",
-    "quantization",
-    "mixed-precision",
-    "ist-daslab",
-    "dense",
-    "muse-glimmer"
-   ],
-   "created_at": "2026-12-21T21:54:26.000Z",
-   "url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF"
-  },
-  {
    "id": "tencent/Hy4.1-flash",
-   "likes": 489,
-   "downloads": 6320,
-   "trending_score": 385,
+   "likes": 521,
+   "downloads": 7959,
+   "trending_score": 396,
    "pipeline_tag": "image-text-to-text",
    "tags": [
     "transformers",
@@ -1567,9 +1580,9 @@
   },
   {
    "id": "inclusionAI/Ling-3.3-flash",
-   "likes": 470,
-   "downloads": 2934,
-   "trending_score": 380,
+   "likes": 509,
+   "downloads": 4141,
+   "trending_score": 391,
    "pipeline_tag": "image-text-to-text",
    "tags": [
     "safetensors",
@@ -1585,10 +1598,29 @@
    "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
   },
   {
+   "id": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+   "likes": 631,
+   "downloads": 1419588,
+   "trending_score": 368,
+   "pipeline_tag": "image-text-to-text",
+   "tags": [
+    "gguf",
+    "gsq",
+    "rco",
+    "quantization",
+    "mixed-precision",
+    "ist-daslab",
+    "dense",
+    "muse-glimmer"
+   ],
+   "created_at": "2026-12-21T21:54:26.000Z",
+   "url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF"
+  },
+  {
    "id": "Lightricks/LTX-2.5",
-   "likes": 17674,
+   "likes": 17778,
    "downloads": 3805272,
-   "trending_score": 339,
+   "trending_score": 352,
    "pipeline_tag": "image-to-video",
    "tags": [
     "diffusion-single-file",
@@ -1602,6 +1634,25 @@
    ],
    "created_at": "2026-07-23T07:55:24.000Z",
    "url": "https://huggingface.co/Lightricks/LTX-2.5"
+  },
+  {
+   "id": "neuphonic/neutts-mini-1",
+   "likes": 545,
+   "downloads": 11747,
+   "trending_score": 346,
+   "pipeline_tag": "text-to-speech",
+   "tags": [
+    "gguf",
+    "speech",
+    "multilingual",
+    "voice-cloning",
+    "on-device",
+    "text-to-speech",
+    "en",
+    "fr"
+   ],
+   "created_at": "2026-12-15T14:57:55.000Z",
+   "url": "https://huggingface.co/neuphonic/neutts-mini-1"
   }
  ]
 }
