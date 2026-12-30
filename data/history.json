@@ -1,5 +1,18 @@
 [
  {
+  "issue": "2026-12-30",
+  "generated_at": "2026-12-30T00:00:00.118184+00:00",
+  "papers_summarized": 24,
+  "papers_scanned": 83,
+  "top_titles": [
+   "Can Image Models Animate on Cue? A Benchmark and Agentic Workflow for GIF Generation",
+   "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+   "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+   "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
+   "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration"
+  ]
+ },
+ {
   "issue": "2026-12-29",
   "generated_at": "2026-12-29T12:00:00.117824+00:00",
   "papers_summarized": 24,
