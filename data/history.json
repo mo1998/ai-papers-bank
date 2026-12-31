@@ -1,15 +1,15 @@
 [
  {
   "issue": "2026-12-31",
-  "generated_at": "2026-12-31T00:00:00.119272+00:00",
+  "generated_at": "2026-12-31T12:00:00.120569+00:00",
   "papers_summarized": 24,
-  "papers_scanned": 84,
+  "papers_scanned": 132,
   "top_titles": [
-   "When Agents Can Rewrite Model Weights",
-   "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
-   "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
-   "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
-   "One Trajectory, Many Worlds: Scaling Robot Video-Action Data with Quality-Aware Generative Re-Rendering"
+   "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+   "Omni Agents' Last Exam",
+   "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+   "SkyCUA: Towards Real-Time Computer-Use Agents",
+   "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use"
   ]
  },
  {
