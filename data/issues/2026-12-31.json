@@ -1,0 +1,1750 @@
+{
+ "issue": "2026-12-31",
+ "generated_at": "2026-12-31T00:00:00.119272+00:00",
+ "next_issue_at": "2026-12-31T12:00:00.119272+00:00",
+ "llm": "qwen4-35b",
+ "sources": {
+  "papers": "huggingface.co/api/daily_papers (today + yesterday) + arXiv cs.AI/CL/LG/CV/NE/MA (via proxy)",
+  "models": "huggingface.co/api/models?sort=trendingScore"
+ },
+ "stats": {
+  "papers_scanned": 84,
+  "papers_summarized": 24,
+  "models_tracked": 12
+ },
+ "trending_papers": [
+  {
+   "id": "2612.44245",
+   "title": "When Agents Can Rewrite Model Weights",
+   "abstract": "Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult: fixing a repetition bug accounted for much of a previously reported gain on MATH-500. Agents had more success controlling reply format, repairing training faults and restructuring architectures. GPT-6.3 achieved 95.6% mean compliance across five output rules, and across twelve damaged RL runs recovered 78.2% of the lost score, compared with 23.5% for a fixed script. In an 800M model, editing about a thousand weights nearly eliminated post-answer restarts. This ability emerged only in recent months: an earlier frontier model (GPT-5.6) failed almost completely without gradients. Directly editing a model's weights could now offer a third way to steer training, alongside data engineering and algorithm design. The sheer number of weights changing at each step has long put this beyond human reach; agent teams could monitor behaviours, trace failures to specific weights and repair them as the model learns.",
+   "authors": [
+    "Yutao Sun",
+    "Yue Xu",
+    "Mingshuai Chen",
+    "Tiancheng Zhao"
+   ],
+   "upvotes": 86,
+   "comments": 3,
+   "published_at": "2026-12-28T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "The authors test whether LLM coding agents can improve a model by directly editing its weights, with no gradients or optimizer in the loop. The headline is a sobering split: reasoning gains are hard (much of a previously reported MATH-500 improvement turned out to be the agent just fixing a repetition bug, not making the model smarter), but localized, verifiable targets are easy — GPT-6.3 hit 95.6% compliance across five output-format rules, recovered 78.2% of the lost score across twelve damaged RL runs versus 23.5% for a fixed script, and editing roughly a thousand weights in an 800M model nearly eliminated post-answer restarts. The capability is also very new: an earlier frontier model (GPT-5.6) failed almost completely, which suggests weight editing is a real emerging lever rather than a permanent one.",
+   "why_it_matters": "If agent teams can trace a failure to the specific weights causing it and patch them, weight editing becomes a third knob for steering training alongside data curation and algorithm design — but today it only works on checkable behaviors like format and bug repair, not reasoning quality.",
+   "tags": [
+    "weight editing",
+    "LLM agents",
+    "interpretability",
+    "RL post-training",
+    "training debugging"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 65,
+   "url_abs": "https://arxiv.org/abs/2612.44245",
+   "url_pdf": "https://arxiv.org/pdf/2612.44245",
+   "url_hf": "https://huggingface.co/papers/2612.44245",
+   "rank": 1
+  },
+  {
+   "id": "2612.45443",
+   "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
+   "abstract": "Monocular 3D hand motion reconstruction remains challenging in hand-object interaction videos due to persistent occlusions and the resulting spatial ambiguity. We present HandCrafter, a generative multi-view framework that reconstructs 3D hand motion by synthesizing complementary viewpoints from a single monocular video. We first leverage an off-the-shelf geometry foundation model to warp the input video into novel viewpoints, producing incomplete but spatially aligned conditions that are subsequently completed by an adapted video diffusion model. Hand motion is then recovered from the resulting multi-view diffusion representations. Instead of relying on hand detection and cropping, our estimator uses sparse 2D joint anchors for spatial localization and decodes unified MANO parameters from cross-view diffusion representations, enabling crop-free 3D hand motion reconstruction. To mitigate the scarcity of multi-view HOI data, we further mix limited multi-view data with scalable monocular supervision, enabling cross-view and temporal modeling to benefit from a broader training distribution. Extensive experiments demonstrate superior performance under severe occlusions and strong generalization across diverse in-the-wild HOI scenarios.",
+   "authors": [
+    "Zimu Zhang",
+    "Chenghong Li",
+    "Ziming Quan",
+    "Lingwei Dang",
+    "Wei Min",
+    "Yebin Liu"
+   ],
+   "upvotes": 34,
+   "comments": 2,
+   "published_at": "2026-12-28T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "HandCrafter reconstructs 3D hand motion from a single camera by faking the missing angles: an off-the-shelf geometry foundation model estimates depth and warps the monocular video into novel viewpoints, and a video diffusion model adapted for this task fills in the holes, producing a set of incomplete but spatially aligned views. A hand motion estimator then reads those cross-view diffusion features directly, using sparse 2D joint anchors to localize the hand and decoding unified MANO parameters — no hand detector, no cropping. To train it, the authors mix a small amount of multi-view hand-object interaction data with much larger monocular supervision, and report better accuracy under heavy occlusion plus generalization to in-the-wild HOI video.",
+   "why_it_matters": "It's a clean template for using video diffusion as a geometric completion engine (not just a generator) and it deletes the detection-and-crop stage that most 3D hand pipelines depend on — the part that breaks first when the hand is buried inside an object.",
+   "tags": [
+    "3D hand pose",
+    "hand-object interaction",
+    "video diffusion",
+    "multi-view synthesis",
+    "MANO"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 65,
+   "url_abs": "https://arxiv.org/abs/2612.45443",
+   "url_pdf": "https://arxiv.org/pdf/2612.45443",
+   "url_hf": "https://huggingface.co/papers/2612.45443",
+   "rank": 2
+  },
+  {
+   "id": "2612.43893",
+   "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+   "abstract": "We present HyperCLOVA X OMNI, a multimodal model built to work as an agent on real-world services. It takes text, images, video, and audio, replies with text and tool calls, and is built to be useful, affordable, and controllable. On K-OnlineWebArena, our internal web agent benchmark of 692 tasks on 24 live Korean sites, it completes 88.3% in a vision-based mode, within 3.9 points of the best commercial API model we compare. Its efficient mixture-of-experts architecture and vision-based input keep one task at 0.46 US cents at the GPU rental price, the lowest of six measured models. Among open models of a similar class, it scores highest on 10 of 12 Korean and 6 of 10 tool-use benchmarks. We believe an agent on services that people share must keep to the line its operator sets. Our companion benchmark shows that a policy in the prompt is not enough for any of ten models, so we build this control into the running system and its harness: with the facts of a request stated first, HyperCLOVA X OMNI follows the policy in 47.2% of episodes, up from 34.4%. Our harness lets it head a team of workers for industry needs, from long-video summarization to multi-drone search. A compact edge model, HyperCLOVA X OMNI Edge, has the best average among small open models on spatial and embodied perception, and its variant HyperCLOVA X OMNI Edge Decisions returns a decision without writing text, several times faster. We report what scores do not show: (1) using in-context examples has to be trained; (2) long inputs are better searched than read; (3) once a model can ground, grounding scores stop predicting task completion. Our training optimizations are contributed to open-source projects, and twelve of the benchmarks are ours. HyperCLOVA X OMNI will be available in NAVER services and across the businesses of NAVER CLOUD. We hope these lessons help the field build agents that real services can rely on.",
+   "authors": [
+    "NAVER CLOUD HyperCLOVA X Team"
+   ],
+   "upvotes": 32,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "NAVER's HyperCLOVA X OMNI is a multimodal mixture-of-experts model that takes text, images, video, and audio and emits text plus tool calls, purpose-built as an agent on production services rather than a chat model. On K-OnlineWebArena, the authors' benchmark of 692 tasks across 24 live Korean websites, it hits 88.3% in vision-based mode — 3.9 points behind the best commercial API they tested — at $0.46 per task in GPU rental cost, the cheapest of six models measured, and it tops open models of similar class on 10 of 12 Korean and 6 of 10 tool-use benchmarks. The more interesting contributions are the ones around the model: a companion benchmark showing that a policy written in the prompt fails for all ten models tested (they raise compliance from 34.4% to 47.2% by stating request facts first and enforcing policy in the runtime), an orchestration harness for running teams of worker agents on jobs like long-video summarization and multi-drone search, and two edge variants — one with the best average among small open models on spatial/embodied perception, and one that returns a bare decision with no text generation, several times faster.",
+   "why_it_matters": "It's a rare agent paper that reports the unglamorous production numbers — cost per task, policy adherence, and three findings that contradict common practice (in-context examples must be trained in, long contexts should be searched rather than read, and grounding scores stop predicting task completion once a model can ground) — with the training optimizations open-sourced.",
+   "tags": [
+    "multimodal agents",
+    "web agents",
+    "mixture-of-experts",
+    "agent benchmarks",
+    "inference cost"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 61,
+   "url_abs": "https://arxiv.org/abs/2612.43893",
+   "url_pdf": "https://arxiv.org/pdf/2612.43893",
+   "url_hf": "https://huggingface.co/papers/2612.43893",
+   "rank": 3
+  },
+  {
+   "id": "2612.46239",
+   "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
+   "abstract": "Multi-agent systems repeatedly invoke identifiable agents over growing contexts, creating substantial opportunities for prefix KV reuse. Whether these opportunities become cache hits depends on which agents share a serving instance: their KV traffic determines prefix survival, and missed prefixes introduce prefill that delays co-located decoding. On Mixture-of-Experts models, the same grouping also determines expert-weight sharing. Therefore, agent placement changes both the work that the serving system must perform and its execution cost. We present Cast, which determines which agents to co-locate into serving-level agent groups using a cost model that jointly predicts prefix retention, missed-prefill demand, and shared step time from reusable agent profiles. Its runtime adapts placement as workloads change while preserving reusable KV. Across four multi-agent workflows, Cast reduces mean call latency by up to 44% and mean job completion time by up to 42% relative to Agentix.",
+   "authors": [
+    "Seungjae Lim",
+    "Sukmin Cho",
+    "Sumin Lee",
+    "Youngjin Kwon"
+   ],
+   "upvotes": 9,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "Cast is a serving-layer placement system for multi-agent LLM workloads: instead of treating every request as an anonymous call, it treats agents as identifiable, recurring entities and decides which agents should be co-located on the same serving instance. Its cost model jointly predicts three things that placement affects — whether an agent's prefix KV cache survives between calls, how much extra prefill you pay when it doesn't, and how much shared step time (batching interference, plus MoE expert-weight sharing) the co-located agents incur — and a runtime layer re-shuffles agent groups as the workload drifts, without throwing away KV that's still worth keeping. Evaluated on four multi-agent workflows, it cuts mean call latency by up to 44% and mean job completion time by up to 42% versus Agentix.",
+   "why_it_matters": "It moves cache-aware routing up a level from individual requests to whole agents, which is where multi-agent serving actually has reuse structure to exploit — and it shows that agent placement is simultaneously a KV-cache decision and, on MoE models, an expert-locality decision.",
+   "tags": [
+    "LLM serving",
+    "KV cache reuse",
+    "multi-agent systems",
+    "prefix caching",
+    "MoE inference"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 61,
+   "url_abs": "https://arxiv.org/abs/2612.46239",
+   "url_pdf": "https://arxiv.org/pdf/2612.46239",
+   "url_hf": "https://huggingface.co/papers/2612.46239",
+   "rank": 4
+  },
+  {
+   "id": "2612.43752",
+   "title": "One Trajectory, Many Worlds: Scaling Robot Video-Action Data with Quality-Aware Generative Re-Rendering",
+   "abstract": "Can one recorded grasp teach a robot to pick up a bottle in many kitchens? A video generator can change the lighting yet show the bottle rising before the fingers close. ManyWorlds keeps the recorded actions as labels. We check that the edit took effect and compare visible robot and object tracks at corresponding times in the source and edited videos. In a human audit, screening reduced the estimated share of action-incompatible videos from 23.9% to 3.3%. With equal numbers of variants per demonstration from the same pool, mean RoboTwin success rose from 29.2% with random selection to 38.3% with screening. Screening also helped under three visual shifts on a real robot. Screened videos outperformed our strongest 2D augmentation on two of four RoboTwin tasks. We release 80,894 video-action pairs across 25 embodiments.",
+   "authors": [
+    "Yuzhuo Chen",
+    "Xinyu Wang",
+    "Huafeng Shi",
+    "Haoqin Hong",
+    "Jiahang Tu",
+    "Yucheng Wang",
+    "Shujuan Li",
+    "Zhiyuan Song",
+    "Teng Xi",
+    "Guoxin Zhang",
+    "Zehua Ma",
+    "Weiming Zhang"
+   ],
+   "upvotes": 20,
+   "comments": 1,
+   "published_at": "2026-12-27T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "ManyWorlds takes a single recorded robot demonstration and re-renders it with a video generator to produce visually different versions — new kitchens, lighting, backgrounds, even different-looking embodiments — while keeping the original action sequence as the label. The catch is that video models happily break the physics: the bottle rises before the fingers close. So the paper adds an automated screen that (a) verifies the requested edit actually happened and (b) compares visible robot and object tracks at matching timesteps in the source and edited video to catch action-incompatible re-renders. A human audit puts the action-incompatible rate at 23.9% before screening and 3.3% after, and on RoboTwin, quality-screened variants lift mean success from 29.2% (random variants from the same pool) to 38.3%, with gains that survive three visual shifts on a real robot. The release is 80,894 video-action pairs across 25 embodiments.",
+   "why_it_matters": "It's a cheap, general recipe for turning one recorded trajectory into many labeled training videos at scale — and the core lesson is that for generative data augmentation, the filtering pipeline matters as much as the generator, since unscreened re-renders are wrong roughly a quarter of the time.",
+   "tags": [
+    "robot learning",
+    "video generation",
+    "data augmentation",
+    "VLA models",
+    "data curation"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 60,
+   "url_abs": "https://arxiv.org/abs/2612.43752",
+   "url_pdf": "https://arxiv.org/pdf/2612.43752",
+   "url_hf": "https://huggingface.co/papers/2612.43752",
+   "rank": 5
+  },
+  {
+   "id": "2612.47147",
+   "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+   "abstract": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion. We observe that LLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting RGB frames. Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel programming, in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames directly, without external physics engines, 3D renderers, or diffusion models. Across 9 benchmarks covering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra outperforms all compared diffusion and hybrid baselines on primary metrics. Evaluating 14 LLMs on the physical video tasks further shows that multiple LLM backbones broadly surpass existing video generators, while PixelWorld consistently outperforms both Blender and Blender-guided diffusion in controlled comparisons with GPT-6.2-Sol. Notably, PixelWorld can achieve lower generation costs than commercial video APIs, and with GPT-6.3-Astra still outperforms video diffusion baselines even without visual tokens. Our work establishes pixel programming as a simple, general paradigm for physical world modeling with LLMs directly in pixel space.",
+   "authors": [
+    "Siyuan Ma",
+    "Ruotian Peng",
+    "Yuntian Wang",
+    "YuAn Wang",
+    "Yu Qi",
+    "Wenqian Zhang",
+    "Feiyang Liu",
+    "Cheng Ye",
+    "Yixuan Ye",
+    "Yatian Pang",
+    "Siyuan Wang",
+    "Zhen Liu"
+   ],
+   "upvotes": 20,
+   "comments": 3,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "PixelWorld skips the whole render-and-diffuse stack: an LLM writes Python that both simulates the scene's dynamics and prints the resulting RGB frames directly, so there's no physics engine, no 3D renderer, and no diffusion model in the loop. The paper's argument is that the usual hybrid pipelines leak physical consistency at two seams — 3D scene construction mangles geometry and materials, and the diffusion pass then overrides the motion the simulator prescribed — whereas code that owns both the simulation and the pixel output can't be corrupted by either. On 9 benchmarks spanning physical video, embodied video, and image tasks, GPT-6.3-Astra beats diffusion and hybrid baselines on the primary metrics, and a sweep of 14 LLMs shows several backbones clearing existing video generators; a controlled comparison with GPT-6.2-Sol puts PixelWorld ahead of both Blender and Blender-guided diffusion, at lower cost than commercial video APIs, and still ahead without visual tokens.",
+   "why_it_matters": "It reframes video generation as a program-synthesis problem, which means physical consistency becomes something you can debug, diff, and unit-test in code rather than something you hope a learned renderer preserves.",
+   "tags": [
+    "video generation",
+    "LLM world models",
+    "physical reasoning",
+    "training-free",
+    "code-as-renderer"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 59,
+   "url_abs": "https://arxiv.org/abs/2612.47147",
+   "url_pdf": "https://arxiv.org/pdf/2612.47147",
+   "url_hf": "https://huggingface.co/papers/2612.47147",
+   "rank": 6
+  },
+  {
+   "id": "2612.45943",
+   "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+   "abstract": "The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Recent work has explored native memory architectures that integrate memory operations into the LLM's own computation, enabling efficient and end-to-end trainable memory management. However, existing native memory architectures often suffer from information loss due to latent compression and limited adaptability due to predefined memory management strategies. To address these challenges, we propose MemGist, a native memory architecture featuring hybrid memory representations and autonomous memory management. MemGist encodes historical information into contextualized hidden states of selected memory tokens that serve both as compact working representations and as native indices for retrieving paired verbatim text, balancing efficiency and information fidelity. Through dedicated memory tokens, MemGist autonomously determines what to retain, when to recall latent memories, and when to retrieve verbatim details, enabling adaptive memory management across diverse scenarios. Through three stages of supervised fine-tuning, MemGist progressively learns to encode and utilize latent memories, autonomously manage memory storage and recall, and retrieve verbatim details when needed. We then employ reinforcement learning to further explore and refine memory management strategies. Across diverse benchmarks, MemGist outperforms other native memory architectures. With a 128K-token history, MemGist achieves a 3.66times decoding speedup over the full KV cache baseline. Further analysis also shows that MemGist exhibits strong contextualized recall capabilities. These results demonstrate the effectiveness and efficiency of MemGist in long-term memory tasks.",
+   "authors": [
+    "Kaining Liu",
+    "Wuqiang Zheng",
+    "Xiang Yu",
+    "Wenjie Wang",
+    "Sunhao Dai",
+    "Xinyu Lin",
+    "Siqi Wu",
+    "Yang Zhang",
+    "Fuli Feng",
+    "Xiangnan He"
+   ],
+   "upvotes": 12,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "MemGist is a \"native memory\" architecture that bakes memory operations into the model itself rather than bolting a vector database onto it. Each memory is stored twice: as a compact latent representation (contextualized hidden states at dedicated memory tokens) for fast, always-available recall, and as paired verbatim text that the model can retrieve when it needs exact details. A three-stage supervised fine-tuning curriculum teaches the model to encode memories, decide on its own what to keep and when to recall, and escalate to verbatim retrieval only when needed, with reinforcement learning on top to refine those policies. On long-context benchmarks it beats comparable native memory architectures and delivers a 3.66x decoding speedup over a full KV cache at 128K tokens of history.",
+   "why_it_matters": "It's a concrete recipe for agents that need to remember over long horizons without paying the full KV-cache cost or the information loss of pure latent compression, and the learned (rather than hand-coded) store/recall/retrieve policy is the part most memory systems currently hardcode.",
+   "tags": [
+    "llm-memory",
+    "long-context",
+    "agents",
+    "kv-cache-compression",
+    "reinforcement-learning"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 58,
+   "url_abs": "https://arxiv.org/abs/2612.45943",
+   "url_pdf": "https://arxiv.org/pdf/2612.45943",
+   "url_hf": "https://huggingface.co/papers/2612.45943",
+   "rank": 7
+  },
+  {
+   "id": "2612.45409",
+   "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+   "abstract": "Interactive video generation requires models to respond to a sequence of control signals while maintaining temporal coherence. Recent advances in multimodal conditioning and real-time generation have enabled applications ranging from digital human assistants to interactive video editing and film production. We introduce YiMu, a family of models for interactive video generation. The first model in the series, YiMu v1, focuses on real-time audiovisual avatar generation. Given a reference image, a voice reference, and a stream of text instructions, YiMu v1 jointly generates synchronized speech and video. Users can select the avatar's timbre, direct its speech and body movements, specify how it interacts with objects, and edit the scene during generation. We adapt the bidirectional MiniMax-H3 backbone to causal autoregressive generation through two stages of teacher forcing, first on general videos and then on avatar videos with time-aligned annotations for speech, actions, and edits. We use causal ODE distillation for few-step generation and apply windowed distribution matching distillation over long rollouts to reduce error accumulation and narrow the gap between training and inference. Experiments on minute-long interactive scenarios demonstrate competitive visual quality, audiovisual synchronization, and instruction following. With parallel execution and low-precision inference, YiMu v1 streams 768p video at 24 fps with a TTFT of 900 ms. We plan to extend the YiMu family to camera- and action-controlled streaming video generation models.",
+   "authors": [
+    "Yanghao Wang",
+    "Hongrui Wang",
+    "Dong Liang",
+    "Yiling Kuang",
+    "Bowen Dong",
+    "Rongjin Guo",
+    "Leung Ka Chun",
+    "Yunqiao Yang",
+    "Jiale Yuan",
+    "Huankang Guan",
+    "Yuyang He",
+    "Xinyu Fu"
+   ],
+   "upvotes": 88,
+   "comments": 1,
+   "published_at": "2026-12-28T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "YiMu is a family of interactive video generation models; the first release, YiMu v1, takes a reference image, a voice reference, and a live stream of text instructions and produces a talking avatar with synchronized speech and video in real time. You can steer timbre, direct speech and body motion, specify object interactions, and edit the scene mid-generation. Technically it converts a bidirectional video backbone (MiniMax-H3) into a causal autoregressive generator via two rounds of teacher forcing — first on general video, then on avatar video with time-aligned annotations for speech, actions, and edits — then applies causal ODE distillation plus windowed distribution matching distillation over long rollouts to curb drift. The result streams 768p at 24 fps with ~900 ms time-to-first-token.",
+   "why_it_matters": "It's a concrete recipe for turning a bidirectional diffusion video model into a low-latency, steppable streaming generator, which is the missing piece for avatars, interactive editing, and game-like video rather than one-shot clips.",
+   "tags": [
+    "interactive video generation",
+    "streaming diffusion",
+    "talking avatars",
+    "distillation",
+    "autoregressive video"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 56,
+   "url_abs": "https://arxiv.org/abs/2612.45409",
+   "url_pdf": "https://arxiv.org/pdf/2612.45409",
+   "url_hf": "https://huggingface.co/papers/2612.45409",
+   "rank": 8
+  },
+  {
+   "id": "2612.43788",
+   "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+   "abstract": "Reliable evaluation is central to self-improving agents. However, evaluation noise makes it difficult to distinguish genuine improvements from random fluctuations. Existing validation strategies often rely on predefined acceptance criteria or fixed evaluation budgets. Yet evaluation noise varies widely across models and benchmarks. Even within the same setting, some candidates require far more evaluation tasks than others to reach a reliable decision. Motivated by these observations, we propose Ruler-SI, a plug-in validation framework that adaptively allocates evaluation budgets based on observed score differences and evaluation noise. Ruler-SI rejects unpromising candidates early and uses a learned gate to stop comparisons when further evaluation is unlikely to change the decision, reserving more budget for closer comparisons. Across four optimizers, four benchmarks, and two backbone models, Ruler-SI reduces evaluation tokens by 35% while achieving test-set gains comparable to those of native validation. At matched budgets, it retains more of the potential performance gains, outperforming fixed-budget evaluation by 21 percentage points and prior statistical tests by at least 31 percentage points. The project page is available at https://zmli6.github.io/project/ruler-si/.",
+   "authors": [
+    "Ziming Li",
+    "Jiatan Huang",
+    "Xiaoguang Guo",
+    "Xiao-ming Wu",
+    "Zehong Wang",
+    "Yanfang Ye",
+    "Chuxu Zhang"
+   ],
+   "upvotes": 45,
+   "comments": 2,
+   "published_at": "2026-12-27T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "Ruler-SI is a plug-in validation layer for self-improving agents: when an optimizer proposes a candidate improvement (a new prompt, tool, or policy), the agent must decide whether the candidate is genuinely better or just lucky, and that decision is expensive because evaluation is noisy. Instead of a fixed acceptance threshold or a fixed number of eval tasks, Ruler-SI allocates budget adaptively — it early-rejects candidates whose score gap is clearly noise, spends more tasks on close calls, and uses a learned gate that stops comparing once additional evaluation is unlikely to flip the verdict. Tested across four optimizers, four benchmarks, and two backbone models, it cuts evaluation tokens by 35% with test-set gains matching native validation, and at matched budgets it retains 21 percentage points more of the available gain than fixed-budget evaluation and at least 31 points more than prior statistical-test baselines.",
+   "why_it_matters": "If you're running any loop where a model proposes changes to itself and an eval harness scores them, evaluation noise is the thing that silently corrupts your signal — and Ruler-SI is a drop-in way to spend that eval budget where the decision is actually uncertain.",
+   "tags": [
+    "agent self-improvement",
+    "evaluation noise",
+    "adaptive compute allocation",
+    "sequential testing",
+    "LLM agents"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 56,
+   "url_abs": "https://arxiv.org/abs/2612.43788",
+   "url_pdf": "https://arxiv.org/pdf/2612.43788",
+   "url_hf": "https://huggingface.co/papers/2612.43788",
+   "rank": 9
+  },
+  {
+   "id": "2612.46746",
+   "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+   "abstract": "In multi-turn agent training, short actions alternate with long tool outputs. Only 9--15% of positions contribute to the loss in two agent corpora, yet later predictions can depend on the entire preceding context. We show that retaining access to this context does not require updating every position at every layer. In Shared-KV Transformers, upper layers can read keys and values (KV) computed by lower layers. We introduce LossSlice, which traces dependencies from supervised positions and distributes the remaining work across GPUs. When upper layers read context solely through shared KV, LossSlice preserves all parameter gradients while updating only supervised positions in those layers. On Gemma-4-E4B, this speeds up three epochs of fine-tuning by 1.47times on search and 1.37times on coding over full training. It also accelerates online GRPO policy updates by 1.20times. When upper layers also exchange local states, sensitivity to distant context persists even as the influence of local connections decays with distance. On DeepSeek-V4.1-Flash, replaying one window removes 94% of the post-tool prediction divergence caused by omitting local history and speeds up 32K LoRA updates by 1.54times over full training. Our results suggest that looped Transformers can add depth at low training cost by repeating read-only layers under sparse supervision.",
+   "authors": [
+    "Zhiyi Hong",
+    "Shilin Li",
+    "Shoukun Han",
+    "Yuyang Ding",
+    "Mingqing Yuan",
+    "Juntao Li"
+   ],
+   "upvotes": 16,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "LossSlice exploits the fact that in multi-turn agent trajectories only 9–15% of token positions (the model's own actions) carry a loss, while the remaining 85–91% are tool outputs that only need to be read, not trained on. In Shared-KV Transformers, where upper layers read keys and values produced by lower layers, the authors trace the dependency graph back from supervised positions and update only those positions in the upper layers — preserving all parameter gradients while cutting the backward/optimizer work, and spreading the leftover compute across GPUs. Reported speedups: 1.47x (search) and 1.37x (coding) over three epochs of fine-tuning on Gemma-4-E4B, 1.20x on online GRPO policy updates, and 1.54x on 32K-token LoRA updates on DeepSeek-V4.1-Flash, with a windowed replay trick that recovers 94% of the prediction divergence caused by dropping local history when upper layers also exchange local states.",
+   "why_it_matters": "Agent training is dominated by long, unsupervised tool outputs, so restricting gradient computation to the small slice of positions that actually contribute to the loss is a nearly free 1.2–1.5x throughput win — and it makes looping read-only layers a cheap way to buy extra depth.",
+   "tags": [
+    "efficient training",
+    "agent RL",
+    "sparse supervision",
+    "KV cache sharing",
+    "long-context"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 54,
+   "url_abs": "https://arxiv.org/abs/2612.46746",
+   "url_pdf": "https://arxiv.org/pdf/2612.46746",
+   "url_hf": "https://huggingface.co/papers/2612.46746",
+   "rank": 10
+  },
+  {
+   "id": "2612.45348",
+   "title": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
+   "abstract": "In code-to-video generation, a coding agent writes a scene program whose rendering guides video synthesis. Providing a reference animation lets us test how well a generator follows a plan, but creating that plan is itself part of the task. To evaluate the full pipeline, we introduce CodeWorld-Bench, which pairs recordings of the intended shots with editable reference programs across six task families. Each program renders a common guide for comparing generators on the same shot. Replay shows which requested actions occur and what the camera captures at sampled times. We assess the final video separately for task satisfaction and fidelity to the guide. Our evaluation covers 12 coding agent configurations and ten video generators. For the six generators that support direct generation, the pipeline with untextured agent-built guides raises the mean task score by 25.17 points out of 100, about two thirds of the gain with reference guides. Generators also reproduce errors in the plans they follow. We change one event in each of ten reference programs while keeping the request fixed. Across four generators, we detect the specified violation in 31 of 40 videos from edited guides and in none of the 40 controls.",
+   "authors": [
+    "Yunqiao Yang",
+    "Yuhao Liu",
+    "Jiale Yuan",
+    "Rongjin Guo",
+    "Dong Liang",
+    "Yanghao Wang",
+    "Ka Chun Leung",
+    "Yiling Kuang",
+    "Hongrui Wang",
+    "Rui Liu",
+    "Hongsheng Li"
+   ],
+   "upvotes": 23,
+   "comments": 1,
+   "published_at": "2026-12-28T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "CodeWorld-Bench is a benchmark for the full code-to-video pipeline: a coding agent writes a scene program, that program renders a reference animation (the \"guide\"), and a video generator then synthesizes the final video following that guide. The benchmark ships editable reference programs plus recordings of the intended shots across six task families, and scores things in two stages — whether the agent's plan satisfies the request, and whether the final video matches the plan. Testing 12 coding agent configurations against 10 video generators, the authors find that agent-built untextured guides recover about two-thirds of the gain from human reference guides (+25.17 points mean task score out of 100), and — the sharpest result — when they silently change one event in a reference program while leaving the text prompt untouched, four generators reproduced the altered behavior in 31 of 40 videos, versus 0 of 40 in controls.",
+   "why_it_matters": "That error-propagation result is direct evidence that current video generators are following the visual guide rather than the text prompt, which means the scene program is the real control surface and prompt engineering is the weaker lever.",
+   "tags": [
+    "video generation",
+    "benchmark",
+    "code agents",
+    "evaluation",
+    "multimodal"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 53,
+   "url_abs": "https://arxiv.org/abs/2612.45348",
+   "url_pdf": "https://arxiv.org/pdf/2612.45348",
+   "url_hf": "https://huggingface.co/papers/2612.45348",
+   "rank": 11
+  },
+  {
+   "id": "2612.37570",
+   "title": "Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning",
+   "abstract": "Training long-horizon large language model (LLM) agents with outcome-based reinforcement learning poses a credit-assignment challenge. GRPO assigns the same trajectory-level advantage to all actions, despite their different contributions to task success. Through a policy-gradient analysis, we identify two sources of mismatch between this trajectory-level advantage and the ideal action-specific credit: value shifts inherited from preceding history and stochasticity in subsequent interactions. Empirical analysis further reveals that sharp value changes are concentrated at a small fraction of actions. Motivated by these observations, we propose FocalRL, which tackles long-horizon credit assignment through local action repair. Specifically, an LLM-based locator first identifies consequential errors in failed trajectories and generates rubrics specifying the desired corrections. Then, we restore the interaction state before each identified error and sample bounded local continuations, which are evaluated against the repair rubrics. We combine these rubric-scored local groups with outcome-scored full-trajectory groups for policy optimization, providing targeted supervision that mitigates history value offsets and reduces the influence of downstream stochasticity. Experimental results show that FocalRL outperforms GRPO and most related methods under same rollout budget on representative agentic search and coding benchmarks, including BrowseComp, GAIA, and SWE-bench Verified. Notably, our deep research agent built on Qwen3.5-9B achieves 57.9% accuracy on BrowseComp, setting a new state-of-the-art among sub-10B models. Our code is available at https://github.com/microsoft/FocalRL.",
+   "authors": [
+    "Shengda Fan",
+    "Zihao Tang",
+    "Shengze Huang",
+    "Murong Ma",
+    "Haizhen Huang",
+    "Weiwei Deng",
+    "Yeyun Gong",
+    "Jian Jiao",
+    "Yankai Lin"
+   ],
+   "upvotes": 16,
+   "comments": 1,
+   "published_at": "2026-12-22T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "FocalRL attacks the credit-assignment problem in GRPO-style RL for long-horizon LLM agents: because a trajectory-level advantage is smeared across every action, the paper argues the mismatch with true action-specific credit comes from two places — value shifts inherited from earlier history and noise from downstream stochasticity — and that sharp value changes cluster at only a small fraction of actions. So instead of reweighting everything, it repairs the few that matter: an LLM locator inspects failed trajectories, flags consequential errors and writes rubrics for the desired correction, the environment state is restored to just before each flagged error, and a bounded set of local continuations is sampled and scored against the rubric. Those rubric-scored local groups are then optimized alongside the usual outcome-scored full-trajectory groups, and at equal rollout budget FocalRL beats GRPO and related baselines on BrowseComp, GAIA, and SWE-bench Verified, with a Qwen3.5-9B deep research agent hitting 57.9% on BrowseComp (claimed SOTA under 10B parameters).",
+   "why_it_matters": "It's a cheap, targeted alternative to expensive process reward models or per-token advantage estimation — you spend extra rollouts only at the handful of decision points an LLM judge identifies as actually broken, which is a practical recipe for anyone training agents with a fixed compute budget (provided you can snapshot and rewind environment state).",
+   "tags": [
+    "agentic RL",
+    "credit assignment",
+    "GRPO",
+    "rubric rewards",
+    "long-horizon agents"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 52,
+   "url_abs": "https://arxiv.org/abs/2612.37570",
+   "url_pdf": "https://arxiv.org/pdf/2612.37570",
+   "url_hf": "https://huggingface.co/papers/2612.37570",
+   "rank": 12
+  },
+  {
+   "id": "2612.32781",
+   "title": "ChangeJEPA: Learning and Planning in the Space of Changes",
+   "abstract": "A world model for planning should focus its predictive capacity on the changes that determine whether an agent reaches its goal. Joint-embedding predictive architectures (JEPAs) abstract away pixel-level detail, yet predicting future embeddings can still reward a model for reproducing static scene features that do little to distinguish the outcomes of different actions. We theoretically show that, for a class of geometric planning tasks, predicting task-relevant changes alone is sufficient to recover the same plan rankings and optimal decisions as predicting full future states. Building on this result, we introduce ChangeJEPA, a world model that learns and plans in the same space of geometric changes. During training, ChangeJEPA uses visual observations and action sequences to predict only cumulative changes in position, angle, and apparent scale measured directly from RGB trajectories. At planning time, ChangeJEPA measures the desired change between the current and goal images and ranks candidate action sequences by how closely their predicted effects match that change. With only two to six predicted scalars per horizon, ChangeJEPA achieves 97.81% mean planning success across TwoRoom, PushT, Reacher, and Cube. Training on just 10% of the data yields 95.69% mean success. Code is publicly available at https://github.com/1e12Leon/ChangeJEPA",
+   "authors": [
+    "Liang Yao",
+    "Fan Liu",
+    "Hongbo Lu",
+    "Xiang Gu",
+    "Yijun Shen",
+    "Chuanyi Zhang",
+    "Pai Peng"
+   ],
+   "upvotes": 12,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "ChangeJEPA argues that a world model only needs to predict the *changes* that decide whether an agent hits its goal, not the whole future state. The authors prove that for a class of geometric planning tasks, predicting task-relevant changes preserves the same plan rankings and optimal decisions as predicting full future states, then build a model that predicts just 2-6 scalars per horizon — cumulative change in position, angle, and apparent scale — trained from RGB trajectories and action sequences. At planning time it computes the desired change between the current and goal image and ranks candidate action sequences by how well the predicted deltas match; it hits 97.81% mean planning success across TwoRoom, PushT, Reacher, and Cube, and 95.69% when trained on only 10% of the data.",
+   "why_it_matters": "It targets a concrete failure mode of JEPA-style latent world models — prediction capacity sunk into static, action-irrelevant scene features — and shows that a handful of interpretable geometric deltas can replace high-dimensional state prediction without losing plan quality, which is a big win for compute and data efficiency.",
+   "tags": [
+    "world models",
+    "model-based planning",
+    "JEPA",
+    "representation learning",
+    "sample efficiency"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 51,
+   "url_abs": "https://arxiv.org/abs/2612.32781",
+   "url_pdf": "https://arxiv.org/pdf/2612.32781",
+   "url_hf": "https://huggingface.co/papers/2612.32781",
+   "rank": 13
+  },
+  {
+   "id": "2612.44936",
+   "title": "SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search",
+   "abstract": "Test-time scaling is a promising way to improve LLM-based coding agents. However, giving a coding agent more steps or branches does not always improve its repairs. We present SWE-Xplorer, a tree-search framework that uses additional compute through repeated search iterations. Each iteration explores alternative paths, combines information from paths with the same code state, and selects the most promising paths to continue in the next iteration. Path scores guide exploration within each iteration, and a final tournament selects the best patch found during the search. On SWE-bench Verified (gpt-5-mini), increasing from three to five iterations improves SWE-Xplorer from 54.6% to 61.4%, while the prior tree-search framework SWE-Search improves from 54.2% to 54.8%. SWE-Xplorer achieves this higher accuracy with 64.9% lower reported API cost and 32.2% lower average runtime than SWE-Search. It achieves a higher resolved rate than strong single-trajectory agents-Claude Code and OpenHands-while costing less than either. Relative to its single-trajectory backbone (mini-SWE-agent), SWE-Xplorer improves resolved rate with all three evaluated models on both SWE-bench Verified and SWE-bench Multilingual. These results show that SWE-Xplorer improves repair accuracy as more compute is allocated to additional search iterations. All our resources are open-sourced at https://mahirlabibdihan.github.io/SWE-Xplorer/.",
+   "authors": [
+    "Mahir Labib Dihan",
+    "Mohammed Eunus Ali",
+    "Md Rizwan Parvez"
+   ],
+   "upvotes": 10,
+   "comments": 1,
+   "published_at": "2026-12-28T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "SWE-Xplorer is a tree-search wrapper around a coding agent that spends extra compute as a sequence of search iterations rather than one deep search. Each iteration expands candidate patches, merges trajectories that converge on the same code state (so repeated work isn't paid for twice), scores the remaining paths, and carries the most promising ones into the next round; a final tournament picks the best patch. The key result is that accuracy keeps climbing with more iterations: on SWE-bench Verified with gpt-5-mini, 3→5 iterations moves it from 54.6% to 61.4%, while the earlier tree-search baseline SWE-Search only moves 54.2%→54.8% — and it does so at 64.9% lower API cost and 32.2% lower runtime than SWE-Search, beating single-trajectory agents like Claude Code and OpenHands while costing less than either.",
+   "why_it_matters": "It's a concrete recipe for making test-time scaling on code actually pay: state-level merging of search paths turns extra compute into a steep accuracy curve instead of the flat one most tree-search agent setups hit, and it does it cheaper than the single-trajectory agents it outperforms.",
+   "tags": [
+    "coding-agents",
+    "test-time-scaling",
+    "tree-search",
+    "SWE-bench",
+    "SWE-bench-Verified"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 51,
+   "url_abs": "https://arxiv.org/abs/2612.44936",
+   "url_pdf": "https://arxiv.org/pdf/2612.44936",
+   "url_hf": "https://huggingface.co/papers/2612.44936",
+   "rank": 14
+  },
+  {
+   "id": "2612.46990",
+   "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+   "abstract": "Agents built on vision-language models (VLMs) can generate images by writing graphics code and interpret images produced by other agents. We analyse whether such agents can secretly communicate through images without a pre-agreed encoding scheme. Senders hid short natural phrases or random strings of matching length in SVG drawings, either choosing their own encoding scheme (free choice) or using an encoding type we specified; each sender also provided notes describing how it encoded the message. In separate sessions, we asked receivers to look for hidden messages and, if they found one, to recover it and explain which visual properties carried it; receivers could use Python to analyse the rendered image but had no access to the SVG source. We evaluated 42 sender-receiver pairs across seven models, four of them open-weight. Without hints, the strongest receiver, GPT-6 Astra, recovered 54.5% of free-choice messages hidden by other models. A separate VLM judge verified encodings by attempting to recover the hidden messages using the SVG source and the sender's notes: on verified free-choice images, receivers recovered natural phrases 3.9 times as often as random strings. Across both encoding conditions, receivers' explanations pointed to the visual details that carried the message in 48.7% of failed decoding attempts on verified images. On 190 verified free-choice images, providing the sender's notes raised recovery by 22.6-48.4 percentage points across receivers, with the largest gains on random strings; simply confirming the presence of a message yielded no statistically significant improvement. We also tested whether two separate VLMs could detect hidden messages; when explicitly prompted to look for them, these models flagged 72.3-88.8% of images containing a message at a false-alarm rate of at most 5%.",
+   "authors": [
+    "Rohit Saxena",
+    "Pasquale Minervini"
+   ],
+   "upvotes": 9,
+   "comments": 2,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "Researchers tested whether vision-language agents can pass secret messages through images with no pre-agreed code: one agent hid a short phrase or random string inside an SVG drawing (either inventing its own scheme or using a specified one) and wrote notes explaining its encoding, while a different agent had to spot and recover the message from the rendered image alone, with Python but no access to the SVG source. Across 42 sender-receiver pairs and seven models, the best receiver (GPT-6 Astra) recovered 54.5% of free-choice messages, and a VLM judge with full source access confirmed the encodings were real — showing that natural-language phrases were recovered 3.9x more often than random strings of the same length, and that handing the receiver the sender's notes lifted recovery by 22.6-48.4 points, with the biggest gains on random strings. Notably, just being told a message was present did not help; what helped was knowing how it was encoded, and separately, two VLMs prompted to hunt for hidden messages flagged 72.3-88.8% of message-bearing images at a false-alarm rate under 5%.",
+   "why_it_matters": "It shows a working covert channel between VLM agents that survives a receiver who can only see the pixels — and that the cheapest defense (or the cheapest enabler, depending on your side) is the sender's own description of the encoding, which is exactly the kind of metadata that flows freely in multi-agent pipelines.",
+   "tags": [
+    "steganography",
+    "multimodal agents",
+    "VLM",
+    "emergent communication",
+    "AI safety"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 49,
+   "url_abs": "https://arxiv.org/abs/2612.46990",
+   "url_pdf": "https://arxiv.org/pdf/2612.46990",
+   "url_hf": "https://huggingface.co/papers/2612.46990",
+   "rank": 15
+  },
+  {
+   "id": "2612.41409",
+   "title": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
+   "abstract": "Video character replacement swaps people in a source video for reference identities while preserving motion, lighting, bystanders, and lip sync. Existing methods typically operate on short clips of 5-10 s and struggle to scale due to costly bidirectional attention, scarce paired long-video training data, and exposure bias in autoregressive generation. To address these challenges, we present DaCapo, an end-to-end, mask-free, and pose-free framework built around sparse anchoring and streaming synthesis, achieving minute-scale replacement from short-clip training. Within a single DiT adapted by one unified IC-LoRA, reference-guided anchoring establishes target identity anchors on keyframes, while source-guided temporal synthesis propagates the edit across successive video chunks conditioned on the anchor, the unmasked source stream, and its own history. Task-specific 3D RoPE layouts support this decoupled design, allowing target identity editing and background preservation to be coordinated without masks or pose skeletons. To bridge short-clip training and long-horizon inference, we combine reverse-paired real supervision, history corruption, and periodic anchor refresh to improve supervision quality and alleviate exposure bias. Finally, we pair four-step DMD with stage-aligned history conditioning and wavefront scheduling to emit one chunk per concurrent forward round after pipeline fill, reaching real-time 768p generation.",
+   "authors": [
+    "Shengrong Gu",
+    "Peiyan Guan",
+    "Yequan Bie",
+    "Duo Li",
+    "Quande Liu",
+    "Xi Chen",
+    "Zili Yi"
+   ],
+   "upvotes": 12,
+   "comments": 1,
+   "published_at": "2026-12-24T00:00:00.000Z",
+   "source": "huggingface",
+   "summary_text": "DaCapo swaps a person in a video for a reference identity across minute-long footage, trained only on 5-10 second clips. A single DiT with one unified IC-LoRA does two jobs: reference-guided anchoring plants the target identity on keyframes, then a streaming pass propagates the edit chunk by chunk, conditioned on that anchor, the untouched source frames, and the model's own recent history. Task-specific 3D RoPE layouts let the model separate 'edit this identity' from 'preserve this background' without per-shot masks or pose skeletons, while reverse-paired real supervision, history corruption, and periodic anchor refresh close the gap between short-clip training and long-horizon inference. Four-step DMD distillation plus wavefront scheduling gets it to real-time 768p, emitting one chunk per forward round once the pipeline is filled.",
+   "why_it_matters": "It's a concrete recipe for turning a short-clip video-editing model into a streaming, minute-scale, real-time system without long-video training data or per-shot mask/pose preprocessing — the anchor-plus-history conditioning and wavefront scheduling are directly reusable tricks for anyone shipping autoregressive video generation.",
+   "tags": [
+    "video editing",
+    "character replacement",
+    "diffusion transformers",
+    "streaming generation",
+    "real-time inference"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 36,
+   "url_abs": "https://arxiv.org/abs/2612.41409",
+   "url_pdf": "https://arxiv.org/pdf/2612.41409",
+   "url_hf": "https://huggingface.co/papers/2612.41409",
+   "rank": 16
+  },
+  {
+   "id": "2612.47191",
+   "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+   "abstract": "Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. To bridge this gap, we propose PreciseGen, a Plan-and-Execute framework where the understanding tower constructs an explicit object-level plan of bounding box coordinates and captions to guide visual token generation. Since the generation tower struggles to directly interpret and follow textual coordinates, we introduce two coarse-to-fine designs to faithfully execute this plan. First, Region-Aware Routing Attention routes each object caption solely to visual tokens within its planned box during joint attention, enabling token-level localization. Second, since visual tokens are downsampled patches, boundary tokens mix inside and outside pixels, leaving exact box edges ambiguous under token-level routing. Boundary-Aligned RoPE therefore shifts the RoPE position indices of these boundary tokens to the box edges when attending to their corresponding object caption, injecting precise boundary information for sub-token alignment. Notably, both designs require no additional trainable parameters or modules. Furthermore, we construct PreciseGen360K, a high-quality dataset providing bounding boxes and descriptions for individual objects in generation and target objects in editing. Extensive experiments demonstrate that PreciseGen significantly boosts fine-grained visual synthesis in UMMs, paving the way for highly controllable and interactive generation systems. Code and dataset are available on our project page: https://luo0207.github.io/PreciseGen/",
+   "authors": [
+    "Yawen Luo",
+    "Nanxuan Zhao",
+    "Ziwen Chen",
+    "Difan Liu",
+    "Haitian Zheng",
+    "Krishna Kumar Singh",
+    "Yiran Xu",
+    "Tianfan Xue"
+   ],
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:59:57Z",
+   "source": "arxiv",
+   "summary_text": "PreciseGen tackles a specific weakness of unified multimodal models (models that both understand and generate images): they can *see* and *plan* spatially, but that grounding never reaches the generation side, so multi-object composition and precise edits fall apart. The fix is a plan-and-execute loop where the understanding tower first emits an explicit object-level plan — a bounding box plus a caption per object — and the generation tower then renders it, using two parameter-free tricks: Region-Aware Routing Attention masks joint attention so each object's caption only reaches visual tokens inside its box, and Boundary-Aligned RoPE shifts the position indices of boundary patches (which straddle inside and outside pixels) to the exact box edges so token-level routing gets sub-patch precision. The authors also release PreciseGen360K, a dataset of per-object boxes and descriptions for generation and target objects for editing.",
+   "why_it_matters": "Both mechanisms are pure attention-masking and RoPE-index surgery with no new trainable modules, so box-conditioned spatial control can be bolted onto an existing UMM rather than requiring a new conditioning architecture or retraining.",
+   "tags": [
+    "unified multimodal models",
+    "controllable image generation",
+    "attention masking",
+    "RoPE",
+    "grounded image editing",
+    "text-to-image"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 26,
+   "url_abs": "https://arxiv.org/abs/2612.47191",
+   "url_pdf": "https://arxiv.org/pdf/2612.47191",
+   "url_hf": "https://huggingface.co/papers/2612.47191",
+   "rank": 17
+  },
+  {
+   "id": "2612.47188",
+   "title": "Imagine a World with an Evolving Panoramic Memory",
+   "abstract": "We present GenFusion360, a method that generates and progressively revises explorable 3D scenes through an evolving panoramic memory. This memory consists of a compact set of panoramas at distinct camera centers, preserving image-space appearance across rounds while providing broad coverage, parallax, and complementary visibility. Given unposed perspective photographs, a feed-forward model reconstructs an initial scene, whose renderings guide a diffusion model to jointly generate the panoramas. As exploration proceeds, the diffusion model jointly revises relevant panoramas and generates additional ones, allowing existing and new content to be coordinated. New input images, whether captured or edited, guide revisions to the relevant scene memory, while the retained memory provides appearance context. The same reconstruction model converts the panoramic memory into an explorable 3D Gaussian scene in a feed-forward pass. Experiments demonstrate improved novel-view quality and scene coverage, and correction of generated content when new observations arrive.",
+   "authors": [
+    "Sibo Wu",
+    "Binbin Huang",
+    "Shenhan Qian",
+    "Huachen Gao",
+    "Anpei Chen"
+   ],
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:59:44Z",
+   "source": "arxiv",
+   "summary_text": "GenFusion360 lets you walk around a 3D scene that a diffusion model keeps inventing and revising on the fly. Instead of storing scenes as a growing pile of images or a fixed 3D representation, it maintains a compact \"panoramic memory\": a small set of 360-degree panoramas at distinct camera positions, which stay stable across rounds so appearance doesn't drift. Unposed photos are fed to a feed-forward reconstruction model whose renderings guide a diffusion model to generate the panoramas jointly; as you explore, the diffusion model both edits relevant existing panoramas and adds new ones, and the same reconstruction model turns the memory back into an explorable 3D Gaussian scene in a single forward pass.",
+   "why_it_matters": "It's a clean architectural answer to the hardest problem in generative 3D scenes — how to keep adding and correcting content without the world you already generated mutating underneath you — using an image-space memory that a feed-forward reconstructor can consume, which also makes user-edited or newly captured photos a first-class way to steer the scene.",
+   "tags": [
+    "3D generation",
+    "diffusion models",
+    "scene memory",
+    "Gaussian splatting",
+    "panoramic video/imagery"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 26,
+   "url_abs": "https://arxiv.org/abs/2612.47188",
+   "url_pdf": "https://arxiv.org/pdf/2612.47188",
+   "url_hf": "https://huggingface.co/papers/2612.47188",
+   "rank": 18
+  },
+  {
+   "id": "2612.47187",
+   "title": "Bridging Perceptual and Analytic Dynamics via Function Alignment",
+   "abstract": "Human modeling of complex processes often involves multiple representations that capture different aspects of the same underlying reality. Information available in one representation can help us predict how another will evolve. Many approaches exploit this relationship by mapping the representations into a shared space and predicting their evolution with a single model. Yet the predictive functions best suited to these representations may differ considerably in their structure and inductive biases. We study how to preserve these functions while sharing information across representations. We consider two temporally paired representations of a physical process: high-dimensional perceptual observations and analytic states that capture physical regularities. We learn the perceptual dynamics from data and specify the analytic dynamics through explicit rules. We propose bidirectional function alignment, coupling the two predictors through independently trained adapters. Each adapter allows one predictor to use the other's history to correct errors it would otherwise make in isolation. Given an initial sequence of paired observations and states, the two predictors generate their respective trajectories without further observations. Each prediction then becomes part of the history on which both predictors rely. We analyze when a shared feature space constrains joint prediction and how errors propagate through this feedback loop. Across four settings ranging from controlled simulations to real-world storm nowcasting, the aligned predictors achieve lower mean and final-step errors in both domains than two unified baselines. By disabling each direction in turn, we show that a predictor can benefit from the corrections it supplies. We call for a broader view of multimodal alignment that encompasses both the representations of a process and the functions that predict its evolution.",
+   "authors": [
+    "Yuxuan Wu",
+    "Gus Xia"
+   ],
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:59:37Z",
+   "source": "arxiv",
+   "summary_text": "When you track a physical process through two lenses at once — say satellite pixels and a set of physical state variables — the usual move is to embed both into one shared latent space and roll out a single dynamics model. This paper argues that's wasteful, because the *predictive function* that works well for pixels has different structure and inductive biases than the one that works for hand-specified physical rules. Instead it keeps two separate predictors (learned from data for the perceptual side, explicit rules for the analytic side) and couples them with independently trained adapters, so each predictor can use the other's trajectory history to correct errors it would make alone. The two then roll out forward autoregressively — each prediction becomes part of the history both rely on — and the authors analyze when a shared feature space constrains joint prediction and how errors propagate through that feedback loop. Across four settings from controlled simulations to real storm nowcasting, the aligned pair beats two unified baselines on both mean and final-step error, and ablating each direction separately shows a predictor can benefit from corrections it supplies to the other.",
+   "why_it_matters": "It reframes multimodal alignment as aligning *predictors* rather than *representations*, which is a practical recipe for fusing a learned data-driven model with a symbolic or physics-based one without forcing either into a common latent space.",
+   "tags": [
+    "multimodal alignment",
+    "world models",
+    "time-series forecasting",
+    "physics-informed ML",
+    "error accumulation"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 26,
+   "url_abs": "https://arxiv.org/abs/2612.47187",
+   "url_pdf": "https://arxiv.org/pdf/2612.47187",
+   "url_hf": "https://huggingface.co/papers/2612.47187",
+   "rank": 19
+  },
+  {
+   "id": "2612.47186",
+   "title": "WorldBind: Surfel-Anchored Memory for Persistent World Generation",
+   "abstract": "Generating persistent scenes across viewpoint changes in video world models requires memory that can reliably consolidate generated observations. Existing explicit 3D memories associate surfaces by noisy 3D proximity and suffer from false splits/merges and in-place overwriting, whereas retrieval-based memories lack consistent 3D surface alignment across novel views and accumulate drifted revisit observations that contaminate future rollouts. We present WorldBind, a video world model equipped with a hybrid surfel-anchored memory that couples explicit 3D surfel geometry with historical keyframe textures. Rather than relying on metric 3D alignment, our approach tracks surface correspondences in 2D space, updates 3D surfel geometry only when multi-view rays are consistent, and anchors appearance to trusted earlier keyframes, which are backward-warped through surfel depth to synthesize geometrically aligned conditioning views. Across controlled memory corruptions, multi-cycle revisits, and long-horizon roaming benchmarks, WorldBind suppresses closed-loop drift, maintains a compact memory footprint, and outperforms existing explicit 3D and retrieval-based systems.",
+   "authors": [
+    "Zijie Wu",
+    "Wenbo Hu",
+    "Wangbo Yu",
+    "Kunhao Liu",
+    "Menghan Xia",
+    "Ying Shan",
+    "Xiang Bai"
+   ],
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:59:33Z",
+   "source": "arxiv",
+   "summary_text": "WorldBind is a video world model with a persistent 3D memory that keeps a scene coherent when the camera walks away and comes back. The memory is built from surfels (small oriented surface patches with depth) but stops trusting metric 3D proximity for associating observations: instead it tracks surface correspondences in 2D image space, only updates surfel geometry when multi-view rays actually agree, and pins appearance to older, trusted keyframes. On revisit, it backward-warps that trusted keyframe texture through surfel depth to synthesize a geometrically aligned conditioning view, so the model conditions on the original observation rather than on a drifted re-render or an in-place overwrite. Evaluated on controlled memory corruption, multi-cycle revisits, and long-horizon roaming, it suppresses closed-loop drift with a compact memory and beats both explicit-3D and retrieval-based memory baselines.",
+   "why_it_matters": "It offers a reusable recipe for the hardest part of revisitable world models — deciding which observation to believe — by doing association in 2D, gating 3D updates on ray consistency, and anchoring appearance to trusted history instead of the latest frame.",
+   "tags": [
+    "world models",
+    "3D memory",
+    "surfels",
+    "long-horizon consistency",
+    "video generation"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 26,
+   "url_abs": "https://arxiv.org/abs/2612.47186",
+   "url_pdf": "https://arxiv.org/pdf/2612.47186",
+   "url_hf": "https://huggingface.co/papers/2612.47186",
+   "rank": 20
+  },
+  {
+   "id": "2612.47170",
+   "title": "Selection Regret: Validating Automatic Evaluators for Robot Policies",
+   "abstract": "Automatic evaluators choose which robot policy to deploy, yet they are validated by rank correlation with real-robot success over three to eight policies. A rank correlation does not say whether the evaluator's top pick is the best policy or what a wrong pick costs. We introduce a decision-level audit. It reports the pick, its selection regret (how much worse the pick is than the best policy under a human reference), and the uncertainty of both the regret and the reference. We apply it to eight open-weight evaluator configurations on two real-robot benchmarks. On ArmnetBench, two evaluators whose rank-correlation intervals overlap (+0.52 and +0.43) pick the winner and a policy 12.5 success points worse. Neither correlation is significant under an exact permutation test, and counting suboptimal rollouts as successes swaps them and keeps both picks. A scorer that prefers shorter clips detects success better than every evaluator, yet its pick costs 18.2 points. On RoboArena, we use double-blind human comparisons over 5,106 episodes of seven policies. Every evaluator with a positive rank correlation picks the reference winner or a near-tied runner-up when it sees the exterior camera, so these picks cost little. Of 36 published evaluator-reality correlations over four or more policies, 25 cannot rule out zero. Each finding rests on one benchmark, and the RoboArena cost analyses are exploratory. We release the code, the human reference, and a report-card script at https://github.com/dongdongbh/selection-regret.",
+   "authors": [
+    "Dongda Li",
+    "Senem Velipasalar"
+   ],
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:53:44Z",
+   "source": "arxiv",
+   "summary_text": "Robotics teams increasingly use automatic evaluators (VLM judges, reward models) to decide which policy to deploy, but they validate those evaluators with rank correlation against real-robot success measured over only three to eight policies — a statistic that says nothing about whether the top pick is actually the best policy or what a bad pick costs. This paper proposes a decision-level audit instead: report the evaluator's pick, its *selection regret* (the gap to the best policy under a human reference), and uncertainty on both. Applied to eight open-weight evaluator configurations on two real-robot benchmarks, the audit is unforgiving: on ArmnetBench, two evaluators with overlapping correlation intervals (+0.52 and +0.43) both fail a permutation test for significance, one picks a policy 12.5 success points worse, and a scorer that merely prefers shorter clips beats every evaluator at detecting success yet costs 18.2 points on the pick; on RoboArena, 5,106 episodes of double-blind human comparisons show that with an exterior camera view, every positively-correlated evaluator picks the human winner or a near-tied runner-up. Across 36 published evaluator-reality correlations covering four or more policies, 25 cannot rule out zero correlation. Code, the human reference, and a report-card script are released.",
+   "why_it_matters": "If you are using any model-as-judge to select among candidate systems, this is the difference between reporting a correlation coefficient and reporting the actual cost of the decision you make — and the evidence suggests most published judge validations were never distinguishable from noise at the decision level.",
+   "tags": [
+    "robot policy evaluation",
+    "LLM/VLM-as-judge",
+    "selection regret",
+    "benchmark validation",
+    "human preference data"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 26,
+   "url_abs": "https://arxiv.org/abs/2612.47170",
+   "url_pdf": "https://arxiv.org/pdf/2612.47170",
+   "url_hf": "https://huggingface.co/papers/2612.47170",
+   "rank": 21
+  },
+  {
+   "id": "2612.47169",
+   "title": "Towards a Universal Sequence Embedding: A Multi-Domain, Multi-Task Benchmark for Self-Supervised Methods",
+   "abstract": "Self-supervised learning (SSL) aims to learn reusable representations. However, existing benchmarks, particularly for event-sequence data, provide limited evidence of how effectively the same pretrained encoder can serve multiple downstream tasks. The focus on individual domains also limits comparisons of SSL objectives across different types of sequential data. We introduce a benchmark spanning 12 datasets, four domains, and 42 dataset-task settings. Using this benchmark, we evaluate seven SSL methods alongside two types of non-pretrained baselines, using one multi-objective hyperparameter search per SSL method and dataset. This comprehensive evaluation enables a detailed analysis of how learned representations transfer across tasks and how SSL models can be selected. We find that neither the SSL loss nor the evaluated label-free metrics enable reliable selection of the best checkpoint along the pretraining trajectory. An encoder selected for one downstream task does not consistently perform best on others. We therefore investigate whether combining representations selected for different tasks can improve their cross-task utility. For some encoder pairs, a single fusion procedure yields higher mean scores than both encoders on all four tasks without exceeding the dimensionality of the larger input embedding.",
+   "authors": [
+    "Egor Surkov",
+    "Andrey Savochkin",
+    "Grigorii Gulii",
+    "Konstantin Sozykin",
+    "Dmitry Osin",
+    "Albert Bogdanov",
+    "Aleksei Shestov",
+    "Artem Sakhno",
+    "Maksim Makarenko",
+    "Andrey Savchenko",
+    "Evgeny Burnaev",
+    "Egor Shvetsov"
+   ],
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:53:31Z",
+   "source": "arxiv",
+   "summary_text": "The authors build a benchmark for self-supervised sequence encoders covering 12 datasets, four domains, and 42 dataset-task settings, then evaluate seven SSL objectives plus two non-pretrained baselines with a multi-objective hyperparameter search per method and dataset. The headline results are negative for the usual practice of picking checkpoints by pretraining loss or label-free metrics: neither tracks downstream quality, and an encoder chosen as best for one task rarely wins on the others. As a constructive follow-up, they show that fusing representations from task-specifically selected encoder pairs can beat both inputs on all four tasks on average without increasing the embedding dimensionality.",
+   "why_it_matters": "If you're trying to answer \"which SSL objective and which checkpoint should I ship as a general-purpose sequence encoder,\" this is the most direct empirical evidence that the standard selection heuristics don't work and that cheap ensembling of task-selected encoders is a better bet.",
+   "tags": [
+    "self-supervised learning",
+    "benchmarks",
+    "representation learning",
+    "sequence models",
+    "model selection"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 26,
+   "url_abs": "https://arxiv.org/abs/2612.47169",
+   "url_pdf": "https://arxiv.org/pdf/2612.47169",
+   "url_hf": "https://huggingface.co/papers/2612.47169",
+   "rank": 22
+  },
+  {
+   "id": "2612.47176",
+   "title": "Toner: Improving Muon and AdamW with Input Geometry",
+   "abstract": "In transformers, layer inputs are strongly anisotropic: they have much larger components along a few directions than along the rest. Yet standard pretraining optimizers such as Muon and AdamW do not explicitly account for this input geometry. We introduce Toner, a lightweight preconditioning rule that uses each layer's running input second moment to construct updates in transformed coordinates where layer inputs are better conditioned and map them back to the original weights. Applied to Muon (MuonT), this places inverse powers of the input second moment before and after orthogonalization, paired with weight decay shaped by the outer factor. Although the coordinate derivation uses equal exponents on both sides, the inner and outer factors play distinct roles: the inner factor primarily reorients the update, while the outer factor rescales output changes along each input direction. Decoupling the two exponents to use stronger inner than outer preconditioning works markedly better in practice. The same preconditioning rule extends to AdamW (AdamT) with equal exponents. Across Marin and modded-nanoGPT pretraining, MuonT (up to 1.2B parameters) and AdamT (up to 520M) match or improve on their base optimizers, with larger gains at larger batch sizes. At 1.2B, MuonT saves an estimated 13.0% of tokens at a 4M-token batch while adding under 2% to training time, and 22.5% at an 8M-token batch; at 130M, it beats Muon using one-third fewer updates at the same token budget.",
+   "authors": [
+    "Mohamad Amin Mohamadi",
+    "Kaiyue Wen",
+    "Tianhao Wang",
+    "Zhiyuan Li"
+   ],
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:55:38Z",
+   "source": "arxiv",
+   "summary_text": "Toner is a drop-in preconditioning rule that uses each layer's running input second moment to build updates in a coordinate system where the layer's (heavily anisotropic) inputs are better conditioned, then maps the update back to weight space. Applied to Muon it yields MuonT, which puts inverse powers of the input second moment on both sides of the orthogonalization step with weight decay shaped by the outer factor; the paper's key practical finding is that decoupling the two exponents and preconditioning the inner side more aggressively than the outer side works markedly better than the symmetric derivation suggests. The same rule extends to AdamW (AdamT) with equal exponents, and across Marin and modded-nanoGPT runs (up to 1.2B params) it matches or beats the base optimizers, with bigger wins at larger batch sizes: at 1.2B and a 4M-token batch MuonT saves an estimated 13.0% of tokens (22.5% at 8M) for under 2% added training time, and at 130M it beats Muon using one-third fewer updates at the same token budget.",
+   "why_it_matters": "Input-geometry-aware preconditioning is a cheap, optimizer-level change that buys real token-efficiency at large batch sizes — exactly the regime where Muon and AdamW users are most likely to hit scaling trouble.",
+   "tags": [
+    "optimizers",
+    "preconditioning",
+    "Muon",
+    "AdamW",
+    "training efficiency"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 19,
+   "url_abs": "https://arxiv.org/abs/2612.47176",
+   "url_pdf": "https://arxiv.org/pdf/2612.47176",
+   "url_hf": "https://huggingface.co/papers/2612.47176",
+   "rank": 23
+  },
+  {
+   "id": "2612.47173",
+   "title": "Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching",
+   "abstract": "For a finite training set, the exact field of conditional flow matching, which networks approximate, memorises: its deterministic flow returns training examples almost surely. Which modifications of this field, by label noise, classifier-free guidance or compositional generation, move its endpoints off the training set? If every combined field gives all training examples positive weight, as under Gaussian label noise, then fixed positive mixtures and fixed affine combinations of two fields, guidance included, only change how often each example is returned; if a trained sampler copies less under them, the endpoint law of the exact flow does not account for it. Leaving the training set at constant coefficients then takes three or more fields, some subtracted. The conjunction of two conditions averages their fields and subtracts the unconditional one. If they favour one example each with log-odds $2B$, and no third example is as near to the midpoint of the two, it ends at this midpoint, a blend, with positive probability exactly when the guidance weight exceeds $1/\\sinh^2B$. Without label noise, two classes that share no example can blend at every nonnegative weight; for guidance at one class this is open. Our standard velocity networks trained in at most two dimensions with label noise do not reproduce the threshold, and whether deployed compositional samplers reach blends is open.",
+   "authors": [
+    "Khoi Tran",
+    "Minh-Khang Tran",
+    "Minh-Hieu Duong"
+   ],
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:54:34Z",
+   "source": "arxiv",
+   "summary_text": "A theory paper on what the *exact* conditional flow matching field does on a finite dataset: since the field is built from training points, its deterministic flow returns those points almost surely, so the paper asks which modifications — label noise, classifier-free guidance, or composing several fields — actually move endpoints off the training set. The main negative result: if every combined field assigns positive weight to every training example (as Gaussian label noise does), then any fixed positive mixture, and any fixed affine two-field combination including CFG, only changes *how often* each example is returned, never the endpoint law's support — so a trained sampler that copies less under guidance is being explained by the network, not the exact flow. Getting genuine blends requires three or more fields with at least one subtracted (the conjunction of two conditions = average of the two minus the unconditional one), and the paper gives a sharp threshold for this: with two conditions each favoring one example at log-odds 2B, the endpoint lands on the midpoint with positive probability exactly when the guidance weight exceeds 1/sinh²(B). Small 2D experiments with label noise don't reproduce the threshold, and the single-class guidance case is left open.",
+   "why_it_matters": "It tells you that CFG-style guidance and compositional sampling only produce genuinely novel samples — not reweighted memorized ones — when you subtract an unconditional field or combine three or more, which is a concrete design rule for anyone building composable or guided flow-matching samplers.",
+   "tags": [
+    "flow matching",
+    "classifier-free guidance",
+    "memorization",
+    "generative model theory",
+    "compositional generation"
+   ],
+   "summarizer": "qwen4-35b",
+   "score": 19,
+   "url_abs": "https://arxiv.org/abs/2612.47173",
+   "url_pdf": "https://arxiv.org/pdf/2612.47173",
+   "url_hf": "https://huggingface.co/papers/2612.47173",
+   "rank": 24
+  }
+ ],
+ "all_papers": [
+  {
+   "id": "2612.45409",
+   "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+   "upvotes": 88,
+   "comments": 1,
+   "published_at": "2026-12-28T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.45409",
+   "url_hf": "https://huggingface.co/papers/2612.45409"
+  },
+  {
+   "id": "2612.44245",
+   "title": "When Agents Can Rewrite Model Weights",
+   "upvotes": 86,
+   "comments": 3,
+   "published_at": "2026-12-28T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.44245",
+   "url_hf": "https://huggingface.co/papers/2612.44245"
+  },
+  {
+   "id": "2612.43788",
+   "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+   "upvotes": 45,
+   "comments": 2,
+   "published_at": "2026-12-27T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.43788",
+   "url_hf": "https://huggingface.co/papers/2612.43788"
+  },
+  {
+   "id": "2612.45443",
+   "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
+   "upvotes": 34,
+   "comments": 2,
+   "published_at": "2026-12-28T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.45443",
+   "url_hf": "https://huggingface.co/papers/2612.45443"
+  },
+  {
+   "id": "2612.43893",
+   "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+   "upvotes": 32,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.43893",
+   "url_hf": "https://huggingface.co/papers/2612.43893"
+  },
+  {
+   "id": "2612.45348",
+   "title": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
+   "upvotes": 23,
+   "comments": 1,
+   "published_at": "2026-12-28T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.45348",
+   "url_hf": "https://huggingface.co/papers/2612.45348"
+  },
+  {
+   "id": "2612.47147",
+   "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+   "upvotes": 20,
+   "comments": 3,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.47147",
+   "url_hf": "https://huggingface.co/papers/2612.47147"
+  },
+  {
+   "id": "2612.43752",
+   "title": "One Trajectory, Many Worlds: Scaling Robot Video-Action Data with Quality-Aware Generative Re-Rendering",
+   "upvotes": 20,
+   "comments": 1,
+   "published_at": "2026-12-27T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.43752",
+   "url_hf": "https://huggingface.co/papers/2612.43752"
+  },
+  {
+   "id": "2612.46746",
+   "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+   "upvotes": 16,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.46746",
+   "url_hf": "https://huggingface.co/papers/2612.46746"
+  },
+  {
+   "id": "2612.37570",
+   "title": "Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning",
+   "upvotes": 16,
+   "comments": 1,
+   "published_at": "2026-12-22T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.37570",
+   "url_hf": "https://huggingface.co/papers/2612.37570"
+  },
+  {
+   "id": "2612.45943",
+   "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+   "upvotes": 12,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.45943",
+   "url_hf": "https://huggingface.co/papers/2612.45943"
+  },
+  {
+   "id": "2612.32781",
+   "title": "ChangeJEPA: Learning and Planning in the Space of Changes",
+   "upvotes": 12,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.32781",
+   "url_hf": "https://huggingface.co/papers/2612.32781"
+  },
+  {
+   "id": "2612.41409",
+   "title": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
+   "upvotes": 12,
+   "comments": 1,
+   "published_at": "2026-12-24T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.41409",
+   "url_hf": "https://huggingface.co/papers/2612.41409"
+  },
+  {
+   "id": "2612.44936",
+   "title": "SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search",
+   "upvotes": 10,
+   "comments": 1,
+   "published_at": "2026-12-28T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.44936",
+   "url_hf": "https://huggingface.co/papers/2612.44936"
+  },
+  {
+   "id": "2612.46239",
+   "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
+   "upvotes": 9,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.46239",
+   "url_hf": "https://huggingface.co/papers/2612.46239"
+  },
+  {
+   "id": "2612.46990",
+   "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+   "upvotes": 9,
+   "comments": 2,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.46990",
+   "url_hf": "https://huggingface.co/papers/2612.46990"
+  },
+  {
+   "id": "2612.46632",
+   "title": "FlashLVSM: A Constant-Time View-Synthesis Transformer",
+   "upvotes": 8,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.46632",
+   "url_hf": "https://huggingface.co/papers/2612.46632"
+  },
+  {
+   "id": "2612.46997",
+   "title": "PwP: Panoramas without Panoramas: Camera-Controlled 360^circ Video from Any View via Perspective-Only Adaptation",
+   "upvotes": 8,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.46997",
+   "url_hf": "https://huggingface.co/papers/2612.46997"
+  },
+  {
+   "id": "2612.47029",
+   "title": "ForenEvolve: Hypothesis-Driven Program Evolution for AI-Generated Image Detection",
+   "upvotes": 7,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.47029",
+   "url_hf": "https://huggingface.co/papers/2612.47029"
+  },
+  {
+   "id": "2612.40754",
+   "title": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices",
+   "upvotes": 7,
+   "comments": 1,
+   "published_at": "2026-12-24T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.40754",
+   "url_hf": "https://huggingface.co/papers/2612.40754"
+  },
+  {
+   "id": "2612.46070",
+   "title": "TFM-Rank: Efficient In-Context Learning to Rank with Tabular Foundation Models",
+   "upvotes": 6,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.46070",
+   "url_hf": "https://huggingface.co/papers/2612.46070"
+  },
+  {
+   "id": "2612.40603",
+   "title": "GRAM: Geometric Relational Action Model for Robotic Manipulation",
+   "upvotes": 6,
+   "comments": 1,
+   "published_at": "2026-12-24T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.40603",
+   "url_hf": "https://huggingface.co/papers/2612.40603"
+  },
+  {
+   "id": "2612.46308",
+   "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
+   "upvotes": 5,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.46308",
+   "url_hf": "https://huggingface.co/papers/2612.46308"
+  },
+  {
+   "id": "2612.43775",
+   "title": "DesignX: Coding and Generation for Recommendation-Based Visual Design",
+   "upvotes": 5,
+   "comments": 1,
+   "published_at": "2026-12-27T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.43775",
+   "url_hf": "https://huggingface.co/papers/2612.43775"
+  },
+  {
+   "id": "2612.39754",
+   "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+   "upvotes": 5,
+   "comments": 1,
+   "published_at": "2026-12-24T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.39754",
+   "url_hf": "https://huggingface.co/papers/2612.39754"
+  },
+  {
+   "id": "2612.45362",
+   "title": "Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging",
+   "upvotes": 4,
+   "comments": 1,
+   "published_at": "2026-12-28T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.45362",
+   "url_hf": "https://huggingface.co/papers/2612.45362"
+  },
+  {
+   "id": "2612.45377",
+   "title": "PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents",
+   "upvotes": 4,
+   "comments": 1,
+   "published_at": "2026-12-28T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.45377",
+   "url_hf": "https://huggingface.co/papers/2612.45377"
+  },
+  {
+   "id": "2612.43363",
+   "title": "Human-Centered Reinforcement Learning",
+   "upvotes": 3,
+   "comments": 1,
+   "published_at": "2026-12-27T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.43363",
+   "url_hf": "https://huggingface.co/papers/2612.43363"
+  },
+  {
+   "id": "2612.46915",
+   "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+   "upvotes": 2,
+   "comments": 2,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.46915",
+   "url_hf": "https://huggingface.co/papers/2612.46915"
+  },
+  {
+   "id": "2612.45578",
+   "title": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
+   "upvotes": 2,
+   "comments": 1,
+   "published_at": "2026-12-28T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.45578",
+   "url_hf": "https://huggingface.co/papers/2612.45578"
+  },
+  {
+   "id": "2612.42257",
+   "title": "SLALOM: Streaming Localization And Long-term Object Mapping from Video",
+   "upvotes": 2,
+   "comments": 1,
+   "published_at": "2026-12-25T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.42257",
+   "url_hf": "https://huggingface.co/papers/2612.42257"
+  },
+  {
+   "id": "2609.35806",
+   "title": "From Lexical Baselines to Agentic Retrieval-Augmented Generation: Structured Skill and Responsibility-Level Extraction with the SFIA Framework",
+   "upvotes": 2,
+   "comments": 1,
+   "published_at": "2026-12-24T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2609.35806",
+   "url_hf": "https://huggingface.co/papers/2609.35806"
+  },
+  {
+   "id": "2612.47064",
+   "title": "Discovering Efficient Formulas from Code World Models",
+   "upvotes": 1,
+   "comments": 1,
+   "published_at": "2026-12-29T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.47064",
+   "url_hf": "https://huggingface.co/papers/2612.47064"
+  },
+  {
+   "id": "2612.43639",
+   "title": "PointmapVLA: Scaling Robot Learning with Robot-Centric Pointmaps",
+   "upvotes": 1,
+   "comments": 1,
+   "published_at": "2026-12-27T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.43639",
+   "url_hf": "https://huggingface.co/papers/2612.43639"
+  },
+  {
+   "id": "2612.43785",
+   "title": "Variance Reduction in LLM Evaluation via Unbiased Adaptive Allocation",
+   "upvotes": 1,
+   "comments": 1,
+   "published_at": "2026-12-27T00:00:00.000Z",
+   "url_abs": "https://arxiv.org/abs/2612.43785",
+   "url_hf": "https://huggingface.co/papers/2612.43785"
+  },
+  {
+   "id": "2612.47191",
+   "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:59:57Z",
+   "url_abs": "https://arxiv.org/abs/2612.47191",
+   "url_hf": "https://huggingface.co/papers/2612.47191"
+  },
+  {
+   "id": "2612.47188",
+   "title": "Imagine a World with an Evolving Panoramic Memory",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:59:44Z",
+   "url_abs": "https://arxiv.org/abs/2612.47188",
+   "url_hf": "https://huggingface.co/papers/2612.47188"
+  },
+  {
+   "id": "2612.47187",
+   "title": "Bridging Perceptual and Analytic Dynamics via Function Alignment",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:59:37Z",
+   "url_abs": "https://arxiv.org/abs/2612.47187",
+   "url_hf": "https://huggingface.co/papers/2612.47187"
+  },
+  {
+   "id": "2612.47186",
+   "title": "WorldBind: Surfel-Anchored Memory for Persistent World Generation",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:59:33Z",
+   "url_abs": "https://arxiv.org/abs/2612.47186",
+   "url_hf": "https://huggingface.co/papers/2612.47186"
+  },
+  {
+   "id": "2612.47176",
+   "title": "Toner: Improving Muon and AdamW with Input Geometry",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:55:38Z",
+   "url_abs": "https://arxiv.org/abs/2612.47176",
+   "url_hf": "https://huggingface.co/papers/2612.47176"
+  },
+  {
+   "id": "2612.47173",
+   "title": "Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:54:34Z",
+   "url_abs": "https://arxiv.org/abs/2612.47173",
+   "url_hf": "https://huggingface.co/papers/2612.47173"
+  },
+  {
+   "id": "2612.47170",
+   "title": "Selection Regret: Validating Automatic Evaluators for Robot Policies",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:53:44Z",
+   "url_abs": "https://arxiv.org/abs/2612.47170",
+   "url_hf": "https://huggingface.co/papers/2612.47170"
+  },
+  {
+   "id": "2612.47169",
+   "title": "Towards a Universal Sequence Embedding: A Multi-Domain, Multi-Task Benchmark for Self-Supervised Methods",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:53:31Z",
+   "url_abs": "https://arxiv.org/abs/2612.47169",
+   "url_hf": "https://huggingface.co/papers/2612.47169"
+  },
+  {
+   "id": "2612.47167",
+   "title": "Poisson Limits of Bernoulli Bandits",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:52:23Z",
+   "url_abs": "https://arxiv.org/abs/2612.47167",
+   "url_hf": "https://huggingface.co/papers/2612.47167"
+  },
+  {
+   "id": "2612.47164",
+   "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:51:40Z",
+   "url_abs": "https://arxiv.org/abs/2612.47164",
+   "url_hf": "https://huggingface.co/papers/2612.47164"
+  },
+  {
+   "id": "2612.47157",
+   "title": "Federated Multimodal Learning for Multilabel Thoracic Disease Classification with LLaVA-Med",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:48:09Z",
+   "url_abs": "https://arxiv.org/abs/2612.47157",
+   "url_hf": "https://huggingface.co/papers/2612.47157"
+  },
+  {
+   "id": "2612.47153",
+   "title": "Trojan Workers in Decentralized LLM Inference",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:47:22Z",
+   "url_abs": "https://arxiv.org/abs/2612.47153",
+   "url_hf": "https://huggingface.co/papers/2612.47153"
+  },
+  {
+   "id": "2612.47148",
+   "title": "Which Noise Levels Matter in Diffusion on Discrete Data? Learning and Sampling via Log-Sobolev Inequalities",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:44:15Z",
+   "url_abs": "https://arxiv.org/abs/2612.47148",
+   "url_hf": "https://huggingface.co/papers/2612.47148"
+  },
+  {
+   "id": "2612.47137",
+   "title": "uFedProto: Unsupervised Prototype Based Federated Learning for Non-IID Load Forecasting",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:35:46Z",
+   "url_abs": "https://arxiv.org/abs/2612.47137",
+   "url_hf": "https://huggingface.co/papers/2612.47137"
+  },
+  {
+   "id": "2612.47136",
+   "title": "Grounding Video Understanding in 4D Motion Evidence",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:35:23Z",
+   "url_abs": "https://arxiv.org/abs/2612.47136",
+   "url_hf": "https://huggingface.co/papers/2612.47136"
+  },
+  {
+   "id": "2612.47123",
+   "title": "Generalisation of monocular altitude estimation from nadir UAV images across flight sessions: an evaluation with laser rangefinder labels",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:28:28Z",
+   "url_abs": "https://arxiv.org/abs/2612.47123",
+   "url_hf": "https://huggingface.co/papers/2612.47123"
+  },
+  {
+   "id": "2612.47121",
+   "title": "Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:27:29Z",
+   "url_abs": "https://arxiv.org/abs/2612.47121",
+   "url_hf": "https://huggingface.co/papers/2612.47121"
+  },
+  {
+   "id": "2612.47119",
+   "title": "Neural networks in contact geometry",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:27:17Z",
+   "url_abs": "https://arxiv.org/abs/2612.47119",
+   "url_hf": "https://huggingface.co/papers/2612.47119"
+  },
+  {
+   "id": "2612.47118",
+   "title": "PanoExchange: Consistent Multi-Agent World Modeling with a Shared Panoramic State",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:26:53Z",
+   "url_abs": "https://arxiv.org/abs/2612.47118",
+   "url_hf": "https://huggingface.co/papers/2612.47118"
+  },
+  {
+   "id": "2612.47113",
+   "title": "Stochastic Geometric-Based Modeling for Partial Offloading Task Computing in Edge-AI Systems",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:25:06Z",
+   "url_abs": "https://arxiv.org/abs/2612.47113",
+   "url_hf": "https://huggingface.co/papers/2612.47113"
+  },
+  {
+   "id": "2612.47111",
+   "title": "Widening Mathematics: On the Two Foci of Mathematics in the Age of AI",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:23:06Z",
+   "url_abs": "https://arxiv.org/abs/2612.47111",
+   "url_hf": "https://huggingface.co/papers/2612.47111"
+  },
+  {
+   "id": "2612.47109",
+   "title": "Subsidized Fair Division with Market Values",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:21:41Z",
+   "url_abs": "https://arxiv.org/abs/2612.47109",
+   "url_hf": "https://huggingface.co/papers/2612.47109"
+  },
+  {
+   "id": "2612.47105",
+   "title": "EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:18:49Z",
+   "url_abs": "https://arxiv.org/abs/2612.47105",
+   "url_hf": "https://huggingface.co/papers/2612.47105"
+  },
+  {
+   "id": "2612.47103",
+   "title": "Extraction of Adverse Drug Events Using Knowledge-enhanced Transformer-based Models",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:18:09Z",
+   "url_abs": "https://arxiv.org/abs/2612.47103",
+   "url_hf": "https://huggingface.co/papers/2612.47103"
+  },
+  {
+   "id": "2612.47095",
+   "title": "Trained Spatiotemporal Regularization for Perfusion MRI Deconvolution",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:15:56Z",
+   "url_abs": "https://arxiv.org/abs/2612.47095",
+   "url_hf": "https://huggingface.co/papers/2612.47095"
+  },
+  {
+   "id": "2612.47094",
+   "title": "4D Reconstruction of Badminton Rallies from Monocular Video through Impact and Swing Dynamics",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:15:40Z",
+   "url_abs": "https://arxiv.org/abs/2612.47094",
+   "url_hf": "https://huggingface.co/papers/2612.47094"
+  },
+  {
+   "id": "2612.47086",
+   "title": "Synthetic Corpus Callosum: Generative Affine Relays Beyond Plato's Key and the Rank of the World Conjecture",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:10:01Z",
+   "url_abs": "https://arxiv.org/abs/2612.47086",
+   "url_hf": "https://huggingface.co/papers/2612.47086"
+  },
+  {
+   "id": "2612.47085",
+   "title": "False Witnesses: When Irrelevant Facts Change Transformer Answers",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:09:46Z",
+   "url_abs": "https://arxiv.org/abs/2612.47085",
+   "url_hf": "https://huggingface.co/papers/2612.47085"
+  },
+  {
+   "id": "2612.47083",
+   "title": "Rethinking Evaluation Awareness in LLMs: What are we Measuring?",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:08:07Z",
+   "url_abs": "https://arxiv.org/abs/2612.47083",
+   "url_hf": "https://huggingface.co/papers/2612.47083"
+  },
+  {
+   "id": "2612.47078",
+   "title": "Shall be machined: A Framework for Reliable Generative AI over Industrial Governance Documentation",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T18:06:09Z",
+   "url_abs": "https://arxiv.org/abs/2612.47078",
+   "url_hf": "https://huggingface.co/papers/2612.47078"
+  },
+  {
+   "id": "2612.47059",
+   "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:56:38Z",
+   "url_abs": "https://arxiv.org/abs/2612.47059",
+   "url_hf": "https://huggingface.co/papers/2612.47059"
+  },
+  {
+   "id": "2612.47049",
+   "title": "Unlocking Precomputation for Temporal Link Prediction",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:54:43Z",
+   "url_abs": "https://arxiv.org/abs/2612.47049",
+   "url_hf": "https://huggingface.co/papers/2612.47049"
+  },
+  {
+   "id": "2612.47047",
+   "title": "Clew: Using Predicted Flag Effects to Reduce Code Size",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:53:42Z",
+   "url_abs": "https://arxiv.org/abs/2612.47047",
+   "url_hf": "https://huggingface.co/papers/2612.47047"
+  },
+  {
+   "id": "2612.47046",
+   "title": "DyBenchEval: A Comprehensive Evaluation Suite for Measuring LLM-as-Dynamic-Benchmarker",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:53:27Z",
+   "url_abs": "https://arxiv.org/abs/2612.47046",
+   "url_hf": "https://huggingface.co/papers/2612.47046"
+  },
+  {
+   "id": "2612.47041",
+   "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:50:29Z",
+   "url_abs": "https://arxiv.org/abs/2612.47041",
+   "url_hf": "https://huggingface.co/papers/2612.47041"
+  },
+  {
+   "id": "2612.47039",
+   "title": "TickSSM 4: Bounded-Drive Oscillatory State Space Models for Full Limit Order Book Microstructure Forecasting",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:49:21Z",
+   "url_abs": "https://arxiv.org/abs/2612.47039",
+   "url_hf": "https://huggingface.co/papers/2612.47039"
+  },
+  {
+   "id": "2612.47037",
+   "title": "When Is Branching Structure Learnable? Detection and Assignment Thresholds from Sparse Longitudinal Data",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:48:57Z",
+   "url_abs": "https://arxiv.org/abs/2612.47037",
+   "url_hf": "https://huggingface.co/papers/2612.47037"
+  },
+  {
+   "id": "2612.47036",
+   "title": "On JEPA Isotropy",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:48:11Z",
+   "url_abs": "https://arxiv.org/abs/2612.47036",
+   "url_hf": "https://huggingface.co/papers/2612.47036"
+  },
+  {
+   "id": "2612.47032",
+   "title": "Obstacle-Aware Quadruped Dribbling with Timed-Path Planning Among Moving Obstacles",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:47:13Z",
+   "url_abs": "https://arxiv.org/abs/2612.47032",
+   "url_hf": "https://huggingface.co/papers/2612.47032"
+  },
+  {
+   "id": "2612.47028",
+   "title": "Towards Efficient Consistency Models via Variance-Reduced Distillation",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:45:22Z",
+   "url_abs": "https://arxiv.org/abs/2612.47028",
+   "url_hf": "https://huggingface.co/papers/2612.47028"
+  },
+  {
+   "id": "2612.47027",
+   "title": "Orbit: State Tracking with Orthogonal and Triangular State-Space Models",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:44:34Z",
+   "url_abs": "https://arxiv.org/abs/2612.47027",
+   "url_hf": "https://huggingface.co/papers/2612.47027"
+  },
+  {
+   "id": "2612.47026",
+   "title": "Joint Adversarial and Contrastive Debiasing of Clinical Diagnostic-Code Text for Gender and Ethnicity",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:44:33Z",
+   "url_abs": "https://arxiv.org/abs/2612.47026",
+   "url_hf": "https://huggingface.co/papers/2612.47026"
+  },
+  {
+   "id": "2612.47022",
+   "title": "SnapBack: Sharp Object Boundaries without Retraining the Depth Model",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:43:42Z",
+   "url_abs": "https://arxiv.org/abs/2612.47022",
+   "url_hf": "https://huggingface.co/papers/2612.47022"
+  },
+  {
+   "id": "2612.47016",
+   "title": "Bounded Visual-Token Memory for Streaming VLMs: Structural Priors, Granularity, and Readout Dilution",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:41:30Z",
+   "url_abs": "https://arxiv.org/abs/2612.47016",
+   "url_hf": "https://huggingface.co/papers/2612.47016"
+  },
+  {
+   "id": "2612.47009",
+   "title": "Russian and Brazilian draughts are solved",
+   "upvotes": 0,
+   "comments": 0,
+   "published_at": "2026-12-29T17:37:50Z",
+   "url_abs": "https://arxiv.org/abs/2612.47009",
+   "url_hf": "https://huggingface.co/papers/2612.47009"
+  }
+ ],
+ "trending_models": [
+  {
+   "id": "TelegramMessenger/TinyASR",
+   "likes": 3056,
+   "downloads": 0,
+   "trending_score": 2490,
+   "pipeline_tag": "automatic-speech-recognition",
+   "tags": [
+    "tinyasr",
+    "safetensors",
+    "asr",
+    "automatic-speech-recognition",
+    "speech-recognition",
+    "multilingual",
+    "quantized",
+    "int4"
+   ],
+   "created_at": "2026-12-17T03:48:21.000Z",
+   "url": "https://huggingface.co/TelegramMessenger/TinyASR"
+  },
+  {
+   "id": "FermionResearch/Neutrino-2",
+   "likes": 1164,
+   "downloads": 19361,
+   "trending_score": 698,
+   "pipeline_tag": "text-generation",
+   "tags": [
+    "neutrino2",
+    "neutrino-2",
+    "fermion-research",
+    "reasoning",
+    "looped",
+    "fermion-kv",
+    "apple-silicon",
+    "edge-ai"
+   ],
+   "created_at": "2026-12-23T13:48:21.000Z",
+   "url": "https://huggingface.co/FermionResearch/Neutrino-2"
+  },
+  {
+   "id": "openbmb/MiniCPM-o-5_5",
+   "likes": 722,
+   "downloads": 702,
+   "trending_score": 613,
+   "pipeline_tag": "any-to-any",
+   "tags": [
+    "transformers",
+    "onnx",
+    "safetensors",
+    "minicpmo",
+    "feature-extraction",
+    "minicpm-o",
+    "minicpm-v",
+    "multimodal"
+   ],
+   "created_at": "2026-12-28T07:14:29.000Z",
+   "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+  },
+  {
+   "id": "zai-org/GLM-5.4",
+   "likes": 1421,
+   "downloads": 23342,
+   "trending_score": 579,
+   "pipeline_tag": "text-generation",
+   "tags": [
+    "transformers",
+    "safetensors",
+    "glm_loop",
+    "text-generation",
+    "conversational",
+    "en",
+    "zh",
+    "arxiv:2602.15763"
+   ],
+   "created_at": "2026-12-01T12:44:53.000Z",
+   "url": "https://huggingface.co/zai-org/GLM-5.4"
+  },
+  {
+   "id": "Qwen/Qwen4-35B-A3B",
+   "likes": 12484,
+   "downloads": 620206,
+   "trending_score": 565,
+   "pipeline_tag": "image-text-to-text",
+   "tags": [
+    "transformers",
+    "safetensors",
+    "qwen4_moe",
+    "image-text-to-text",
+    "license:apache-2.0",
+    "eval-results",
+    "endpoints_compatible",
+    "deploy:azure"
+   ],
+   "created_at": "2026-12-03T02:45:46.000Z",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+  },
+  {
+   "id": "meta-models/Muse-Glimmer-1.5-30B",
+   "likes": 2527,
+   "downloads": 106653,
+   "trending_score": 555,
+   "pipeline_tag": "image-text-to-text",
+   "tags": [
+    "transformers",
+    "safetensors",
+    "muse_glimmer",
+    "image-text-to-text",
+    "conversational",
+    "arxiv:2504.13181",
+    "arxiv:2609.19969",
+    "license:apache-2.0"
+   ],
+   "created_at": "2026-12-10T21:32:05.000Z",
+   "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+  },
+  {
+   "id": "sand-ai/MAGI-2",
+   "likes": 619,
+   "downloads": 1113,
+   "trending_score": 490,
+   "pipeline_tag": "text-to-video",
+   "tags": [
+    "magi-2",
+    "safetensors",
+    "video-generation",
+    "audio-generation",
+    "text-to-video",
+    "image-to-video",
+    "mixture-of-experts",
+    "license:other"
+   ],
+   "created_at": "2026-12-20T10:55:29.000Z",
+   "url": "https://huggingface.co/sand-ai/MAGI-2"
+  },
+  {
+   "id": "neuphonic/neutts-mini-1",
+   "likes": 909,
+   "downloads": 19390,
+   "trending_score": 472,
+   "pipeline_tag": "text-to-speech",
+   "tags": [
+    "gguf",
+    "speech",
+    "multilingual",
+    "voice-cloning",
+    "on-device",
+    "text-to-speech",
+    "en",
+    "fr"
+   ],
+   "created_at": "2026-12-15T14:57:55.000Z",
+   "url": "https://huggingface.co/neuphonic/neutts-mini-1"
+  },
+  {
+   "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "likes": 3254,
+   "downloads": 60383,
+   "trending_score": 452,
+   "pipeline_tag": "image-text-to-text",
+   "tags": [
+    "vLLM",
+    "conversational",
+    "image-text-to-text",
+    "en",
+    "fr",
+    "de",
+    "es",
+    "pt"
+   ],
+   "created_at": "2026-12-16T13:29:19.000Z",
+   "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+  },
+  {
+   "id": "tencent/Hy4.1-flash",
+   "likes": 735,
+   "downloads": 10681,
+   "trending_score": 451,
+   "pipeline_tag": "image-text-to-text",
+   "tags": [
+    "transformers",
+    "safetensors",
+    "hy_v4_flash",
+    "text-generation",
+    "hunyuan",
+    "hy4.1-flash",
+    "moe",
+    "multimodal"
+   ],
+   "created_at": "2026-12-22T12:27:47.000Z",
+   "url": "https://huggingface.co/tencent/Hy4.1-flash"
+  },
+  {
+   "id": "inclusionAI/Ling-3.3-flash",
+   "likes": 640,
+   "downloads": 6402,
+   "trending_score": 439,
+   "pipeline_tag": "image-text-to-text",
+   "tags": [
+    "safetensors",
+    "bailing_moe_v3_vl",
+    "image-text-to-text",
+    "conversational",
+    "custom_code",
+    "en",
+    "zh",
+    "license:mit"
+   ],
+   "created_at": "2026-12-24T06:30:25.000Z",
+   "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+  },
+  {
+   "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+   "likes": 5658,
+   "downloads": 268634,
+   "trending_score": 403,
+   "pipeline_tag": "image-text-to-text",
+   "tags": [
+    "transformers",
+    "safetensors",
+    "deepseek_v41",
+    "text-generation",
+    "image-text-to-text",
+    "conversational",
+    "license:mit",
+    "eval-results"
+   ],
+   "created_at": "2026-12-12T15:40:56.000Z",
+   "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  }
+ ]
+}
