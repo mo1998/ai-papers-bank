@@ -1,9 +1,9 @@
 [
  {
   "issue": "2027-01-01",
-  "generated_at": "2027-01-01T00:00:00.118343+00:00",
+  "generated_at": "2027-01-01T12:00:00.118705+00:00",
   "papers_summarized": 24,
-  "papers_scanned": 99,
+  "papers_scanned": 112,
   "top_titles": [
    "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
    "Omni Agents' Last Exam",
