@@ -1,5 +1,18 @@
 [
  {
+  "issue": "2027-01-02",
+  "generated_at": "2027-01-02T00:00:00.121238+00:00",
+  "papers_summarized": 24,
+  "papers_scanned": 69,
+  "top_titles": [
+   "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+   "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+   "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
+   "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+   "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation"
+  ]
+ },
+ {
   "issue": "2027-01-01",
   "generated_at": "2027-01-01T12:00:00.118705+00:00",
   "papers_summarized": 24,
